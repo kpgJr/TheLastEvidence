@@ -134,11 +134,135 @@ namespace LastEvidence.EditorTools
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             SetupLighting();
             Systems(false);
-            MenuBackdrop(Group("Environment").transform);
+            BuildMenuAffiche(Group("Environment").transform);
             CreateGlobalVolume();
-            PlayerSpawn(new Vector3(0, 0, 0), 0, false);
+            PlayerSpawn(MenuSpawn, 0, false);
             CreateUIRoot(false).AddComponent<MainMenuUI>();
             SaveScene(scene, "MainMenu");
+        }
+
+        // ================================================================== Menu inspiré de l'affiche
+
+        public const string AfficheMaterialPath = "Assets/UI/Affiche/M_Affiche.mat";
+        /// <summary>Point de départ du joueur dans le menu : face au tableau d'enquête, à environ 4,3 m.</summary>
+        public static readonly Vector3 MenuSpawn = new Vector3(1.3f, 0f, -0.4f);
+
+        /// <summary>
+        /// Bureau de détective de nuit inspiré de l'affiche : lampe ambrée et bureau à gauche, étagères de livres,
+        /// tableau d'enquête en liège au fond (porte le menu en post-its), horloge, affiche encadrée.
+        /// Ajoute aussi la séquence titre. Appelé par CreateMainMenu et par Assets/Editor/MenuAfficheSetup.
+        /// </summary>
+        public static void BuildMenuAffiche(Transform env)
+        {
+            // Ambiance très sombre, éclairée surtout par la lampe (clair-obscur de l'affiche).
+            RenderSettings.ambientLight = new Color(0.075f, 0.06f, 0.05f);
+            RenderSettings.fogColor = new Color(0.03f, 0.022f, 0.016f);
+            RenderSettings.fogDensity = 0.03f;
+
+            Floor("Floor", env, -4, 4, -4, 4, M.FloorWood, SurfaceType.Wood);
+            WallX(env, 4, -4, 4, M.WallDark);
+            WallX(env, -4, -4, 4, M.WallDark);
+            WallZ(env, -4, -4, 4, M.WallDark);
+            WallZ(env, 4, -4, 4, M.WallDark);
+
+            // --- Tableau d'enquête au fond (son +Z pointe vers la pièce)
+            var board = Group("TableauEnquete", env).transform;
+            board.SetPositionAndRotation(new Vector3(1.3f, 1.55f, 3.87f), Quaternion.Euler(0, 180, 0));
+            Box("Liege", board, Vector3.zero, new Vector3(1.7f, 1.15f, 0.04f), M.Cork, false, 0, true);
+            Box("Cadre_Haut", board, new Vector3(0, 0.6f, 0), new Vector3(1.8f, 0.05f, 0.06f), M.WoodDark, false, 0, true);
+            Box("Cadre_Bas", board, new Vector3(0, -0.6f, 0), new Vector3(1.8f, 0.05f, 0.06f), M.WoodDark, false, 0, true);
+            Box("Cadre_Gauche", board, new Vector3(-0.875f, 0, 0), new Vector3(0.05f, 1.25f, 0.06f), M.WoodDark, false, 0, true);
+            Box("Cadre_Droit", board, new Vector3(0.875f, 0, 0), new Vector3(0.05f, 1.25f, 0.06f), M.WoodDark, false, 0, true);
+            board.gameObject.AddComponent<PostItMenu>();
+            PointLight("BoardLight", env, new Vector3(1.3f, 2.45f, 3.25f), Warm, 0.9f, 2.6f);
+
+            // --- Horloge murale à droite du tableau
+            Cylinder("Horloge_Cadran", env, new Vector3(2.8f, 2.35f, 3.88f), new Vector3(0.5f, 0.02f, 0.5f), M.Photo, false, new Vector3(90, 0, 0));
+            Cylinder("Horloge_Cerclage", env, new Vector3(2.8f, 2.35f, 3.895f), new Vector3(0.56f, 0.015f, 0.56f), M.Brass, false, new Vector3(90, 0, 0));
+            Box("Aiguille_Heures", env, new Vector3(2.8f, 2.39f, 3.852f), new Vector3(0.02f, 0.1f, 0.005f), M.Black, false)
+                .transform.RotateAround(new Vector3(2.8f, 2.35f, 3.852f), Vector3.forward, -60f);
+            Box("Aiguille_Minutes", env, new Vector3(2.8f, 2.42f, 3.848f), new Vector3(0.014f, 0.15f, 0.005f), M.Black, false)
+                .transform.RotateAround(new Vector3(2.8f, 2.35f, 3.848f), Vector3.forward, 70f);
+
+            // --- Bureau, fauteuil et objets (à gauche, comme sur l'affiche)
+            Box("Bureau_Plateau", env, new Vector3(-1.3f, 0.76f, 2.3f), new Vector3(1.9f, 0.06f, 0.9f), M.WoodDark);
+            Box("Bureau_Corps", env, new Vector3(-1.3f, 0.37f, 2.3f), new Vector3(1.8f, 0.73f, 0.8f), M.WoodDark);
+            Box("Fauteuil_Assise", env, new Vector3(-1.3f, 0.5f, 3.1f), new Vector3(0.6f, 0.1f, 0.55f), M.Leather);
+            Box("Fauteuil_Dossier", env, new Vector3(-1.3f, 0.95f, 3.35f), new Vector3(0.6f, 0.8f, 0.1f), M.Leather);
+
+            Cylinder("Lampe_Pied", env, new Vector3(-2.0f, 0.8f, 2.15f), new Vector3(0.16f, 0.015f, 0.16f), M.Black, false);
+            Box("Lampe_Bras", env, new Vector3(-1.95f, 1.0f, 2.15f), new Vector3(0.03f, 0.4f, 0.03f), M.Black, false);
+            Cylinder("Lampe_Abat-jour", env, new Vector3(-1.8f, 1.2f, 2.1f), new Vector3(0.26f, 0.07f, 0.26f), M.LampShade, false, new Vector3(0, 0, -25));
+            PointLight("Lampe", env, new Vector3(-1.75f, 1.12f, 2.05f), Warm, 2.4f, 4.5f);
+
+            Cylinder("Chapeau_Bord", env, new Vector3(-0.75f, 0.8f, 2.15f), new Vector3(0.38f, 0.008f, 0.38f), M.Door, false);
+            Cylinder("Chapeau_Calotte", env, new Vector3(-0.75f, 0.86f, 2.15f), new Vector3(0.2f, 0.06f, 0.2f), M.Door, false);
+            Cylinder("Chapeau_Ruban", env, new Vector3(-0.75f, 0.835f, 2.15f), new Vector3(0.205f, 0.015f, 0.205f), M.Black, false);
+            Cylinder("Loupe_Cerclage", env, new Vector3(-1.15f, 0.795f, 2.0f), new Vector3(0.11f, 0.004f, 0.11f), M.Brass, false);
+            Cylinder("Loupe_Verre", env, new Vector3(-1.15f, 0.797f, 2.0f), new Vector3(0.09f, 0.004f, 0.09f), M.Glass, false);
+            Box("Loupe_Manche", env, new Vector3(-1.15f, 0.795f, 1.88f), new Vector3(0.025f, 0.02f, 0.13f), M.Black, false);
+            Box("Photo_Bureau_1", env, new Vector3(-1.45f, 0.792f, 2.05f), new Vector3(0.15f, 0.003f, 0.1f), M.Photo, false, 12);
+            Box("Photo_Bureau_2", env, new Vector3(-1.62f, 0.793f, 2.18f), new Vector3(0.15f, 0.003f, 0.1f), M.Photo, false, -8);
+            Box("Appareil_Photo", env, new Vector3(-0.55f, 0.85f, 2.45f), new Vector3(0.2f, 0.12f, 0.09f), M.Black, false, -15);
+            Cylinder("Appareil_Objectif", env, new Vector3(-0.57f, 0.85f, 2.39f), new Vector3(0.07f, 0.03f, 0.07f), M.Metal, false, new Vector3(90, -15, 0));
+            Cylinder("Cendrier", env, new Vector3(-0.95f, 0.8f, 2.6f), new Vector3(0.12f, 0.02f, 0.12f), M.Glass, false);
+            Cylinder("Pot_A_Crayons", env, new Vector3(-2.15f, 0.85f, 2.55f), new Vector3(0.08f, 0.06f, 0.08f), M.MetalDark, false);
+            Box("Livres_Bureau_1", env, new Vector3(-2.05f, 0.82f, 2.6f), new Vector3(0.3f, 0.05f, 0.22f), M.Leather, false, 5);
+            Box("Livres_Bureau_2", env, new Vector3(-2.05f, 0.87f, 2.6f), new Vector3(0.28f, 0.05f, 0.2f), M.Fabric, false, -4);
+
+            // --- Étagères de livres sur le mur de gauche
+            var shelf = Group("Etageres", env).transform;
+            Box("Montant_1", shelf, new Vector3(-3.72f, 1.2f, 0.6f), new Vector3(0.32f, 2.4f, 0.04f), M.WoodDark);
+            Box("Montant_2", shelf, new Vector3(-3.72f, 1.2f, 2.6f), new Vector3(0.32f, 2.4f, 0.04f), M.WoodDark);
+            var livres = new[] { M.Leather, M.Fabric, M.Carpet, M.WoodDark, M.Paper, M.Door };
+            var rng = new System.Random(7);
+            foreach (float y in new[] { 0.05f, 0.6f, 1.15f, 1.7f, 2.25f })
+            {
+                Box("Planche", shelf, new Vector3(-3.72f, y, 1.6f), new Vector3(0.32f, 0.03f, 2.0f), M.WoodDark, false);
+                if (y > 2f) continue;
+                for (float z = 0.66f; z < 2.5f;)
+                {
+                    float w = 0.04f + (float)rng.NextDouble() * 0.04f;
+                    float h = 0.2f + (float)rng.NextDouble() * 0.12f;
+                    if (rng.NextDouble() < 0.12) { z += 0.15f; continue; } // Quelques trous.
+                    Box("Livre", shelf, new Vector3(-3.74f, y + 0.015f + h / 2, z + w / 2), new Vector3(0.22f, h, w),
+                        livres[rng.Next(livres.Length)], false);
+                    z += w + 0.004f;
+                }
+            }
+            Sphere("Sphere_Armillaire", shelf, new Vector3(-3.72f, 1.85f + 0.11f, 2.35f), 0.2f, M.Brass);
+            Cylinder("Sphere_Pied", shelf, new Vector3(-3.72f, 1.74f, 2.35f), new Vector3(0.05f, 0.04f, 0.05f), M.Brass, false);
+            Sphere("Plante", shelf, new Vector3(-3.72f, 2.45f, 1.0f), 0.35f, M.Plant);
+            for (int i = 0; i < 4; i++)
+                Sphere("Plante_Feuilles", shelf, new Vector3(-3.6f, 2.2f - i * 0.25f, 0.85f + (i % 2) * 0.1f), 0.14f, M.Plant);
+
+            // --- L'affiche, encadrée sur le mur de gauche
+            var afficheMat = AssetDatabase.LoadAssetAtPath<Material>(AfficheMaterialPath);
+            if (afficheMat != null)
+            {
+                Box("Affiche_Cadre", env, new Vector3(-3.885f, 1.6f, -1.3f), new Vector3(0.02f, 1.1f, 1.35f), M.WoodDark, false);
+                var poster = GameObject.CreatePrimitive(PrimitiveType.Quad);
+                poster.name = "Affiche";
+                poster.transform.SetParent(env, false);
+                poster.transform.SetPositionAndRotation(new Vector3(-3.872f, 1.6f, -1.3f), Quaternion.Euler(0, -90, 0));
+                poster.transform.localScale = new Vector3(1.25f, 1.0f, 1f); // Proportions de l'affiche (1402 × 1122).
+                Object.DestroyImmediate(poster.GetComponent<Collider>());
+                poster.GetComponent<Renderer>().sharedMaterial = afficheMat;
+                PointLight("AfficheLight", env, new Vector3(-3.2f, 2.3f, -1.3f), Warm, 0.5f, 2.2f);
+            }
+            else Debug.LogWarning($"[SceneFactory] {AfficheMaterialPath} introuvable : affiche non placée.");
+
+            // --- Fenêtre sous la pluie (mur de droite) et faible lumière froide d'appoint
+            Box("Window", env, new Vector3(3.885f, 1.7f, 0.6f), new Vector3(0.02f, 1.2f, 1.4f), M.Window, false);
+            Box("WindowFrame", env, new Vector3(3.89f, 1.7f, 0.6f), new Vector3(0.01f, 1.3f, 1.5f), M.WoodDark, false);
+            var rain = Group("RainSound", env);
+            rain.transform.position = new Vector3(3.7f, 1.7f, 0.6f);
+            rain.AddComponent<AmbientSoundSource>().Configure(AmbienceType.Rain, 0.45f, 12f);
+            PointLight("Fill", env, new Vector3(0.5f, 2.6f, 0f), Cold, 0.25f, 7f);
+
+            // --- Séquence titre (titre, invitation, avancée vers le tableau)
+            var sequence = Group("SequenceTitre", env).AddComponent<TitleSequence>();
+            SetSerialized(sequence, "tableau", board);
         }
 
         public static void CreateEnding()
