@@ -92,6 +92,8 @@ namespace LastEvidence
 
             GameManager.Instance?.SetState(GameState.Inspecting);
             AudioManager.Instance?.PlaySfx(SfxType.Paper, 0.6f);
+            // Examen d'un indice : Loop_jeux2 démarre en fondu (la source suit l'objet tenu devant les yeux).
+            AudioManager3D.EnsureExists().DemarrerLoopIndice(t);
             obj.OnInspected();
             if (uiRoot != null)
             {
@@ -172,6 +174,8 @@ namespace LastEvidence
                 if (disabledColliders != null) foreach (var c in disabledColliders) if (c != null) c.enabled = true;
             }
             target = null;
+            // Objet reposé : fondu de sortie de Loop_jeux2.
+            AudioManager3D.Instance?.ArreterLoopIndice();
             if (uiRoot != null) uiRoot.SetActive(false);
             if (GameManager.Instance != null && GameManager.Instance.State == GameState.Inspecting)
                 GameManager.Instance.SetState(GameState.Playing);

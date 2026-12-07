@@ -29,8 +29,11 @@ namespace LastEvidence
         protected override void OnInteract(PlayerRig player)
         {
             AudioManager.Instance?.PlaySfx(sound);
+            // Lecture d'un indice : Loop_jeux2 démarre en fondu et s'arrête à la fermeture du document.
+            if (DocumentUI.Instance != null) AudioManager3D.EnsureExists().DemarrerLoopIndice(transform);
             DocumentUI.Instance?.Show(title, body, () =>
             {
+                AudioManager3D.Instance?.ArreterLoopIndice();
                 // La preuve est enregistrée à la fermeture pour ne pas masquer le texte par une notification.
                 if (evidence != null) EvidenceManager.Instance?.Discover(evidence);
                 if (givesItem != null) InventoryManager.Instance?.Add(givesItem);

@@ -48,6 +48,8 @@ namespace LastEvidence
             UIFactory.CreateButton(buttons, "Menu principal", SceneLoader.LoadMainMenu, 28);
             UIFactory.CreateButton(buttons, "Nouvelle enquête", SceneLoader.NewGame, 28);
             panel.Open();
+            // Fin du jeu : Menu_and_pause en boucle.
+            AudioManager3D.EnsureExists().JouerMenu(panel.transform);
         }
     }
 }

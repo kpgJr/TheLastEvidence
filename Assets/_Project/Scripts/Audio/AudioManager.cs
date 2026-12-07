@@ -24,6 +24,9 @@ namespace LastEvidence
     {
         public static AudioManager Instance { get; private set; }
 
+        /// <summary>Musique d'ambiance du jeu principal (Resources/Audio/Loop_jeux.mp3).</summary>
+        public const string CheminMusiqueJeu = "Audio/Loop_jeux";
+
         [SerializeField] private AudioMixer mixer;
         [SerializeField] private AudioMixerGroup musicGroup;
         [SerializeField] private AudioMixerGroup sfxGroup;
@@ -52,6 +55,15 @@ namespace LastEvidence
             if (Instance != null && Instance != this) { Destroy(gameObject); return; }
             Instance = this;
             DontDestroyOnLoad(gameObject);
+            // Principe 6 : si le mixer du projet existe, les sons existants passent par ses groupes
+            // « Effets » et « Musique » (réglés en dB). Le champ « mixer » reste vide : les curseurs
+            // de volume continuent d'agir directement sur les sources, comme avant.
+            var mixerProjet = Resources.Load<AudioMixer>(AudioManager3D.CheminMixer);
+            if (mixerProjet != null)
+            {
+                if (sfxGroup == null) sfxGroup = PremierGroupe(mixerProjet, "Effets");
+                if (musicGroup == null) musicGroup = PremierGroupe(mixerProjet, "Musique");
+            }
             sfxSource = gameObject.AddComponent<AudioSource>();
             sfxSource.playOnAwake = false;
             sfxSource.outputAudioMixerGroup = sfxGroup;
@@ -85,7 +97,10 @@ namespace LastEvidence
         {
             if (!ambienceCache.TryGetValue(type, out var clip))
             {
-                clip = ProceduralAudio.CreateAmbience(type);
+                // La musique du jeu principal est désormais Loop_jeux (en boucle) ;
+                // la nappe synthétique ne sert plus que si le fichier est absent.
+                if (type == AmbienceType.Music) clip = Resources.Load<AudioClip>(CheminMusiqueJeu);
+                if (clip == null) clip = ProceduralAudio.CreateAmbience(type);
                 ambienceCache[type] = clip;
             }
             return clip;
@@ -118,13 +133,39 @@ namespace LastEvidence
         public void PlayMusic(AmbienceType type = AmbienceType.Music)
         {
             var clip = GetAmbience(type);
-            if (musicSource.clip == clip && musicSource.isPlaying) return;
+            if (musicSource.clip == clip && (musicSource.isPlaying || musiqueSuspendue)) return;
             musicSource.clip = clip;
-            musicSource.Play();
+            // Pendant Menu_and_pause ou Loop_jeux2, la nappe reste en attente (pas deux musiques à la fois).
+            if (!musiqueSuspendue) musicSource.Play();
             ApplyVolumes();
         }
 
         public void StopMusic() => musicSource.Stop();
+
+        private bool musiqueSuspendue;
+
+        /// <summary>
+        /// Met la nappe musicale en attente (true) ou la relance là où elle s'était arrêtée (false).
+        /// Appelé par AudioManager3D quand Menu_and_pause ou Loop_jeux2 démarre ou s'arrête.
+        /// </summary>
+        public void SuspendreMusique(bool suspendre)
+        {
+            if (musiqueSuspendue == suspendre) return;
+            musiqueSuspendue = suspendre;
+            if (musicSource == null || musicSource.clip == null) return;
+            if (suspendre) musicSource.Pause();
+            else
+            {
+                musicSource.UnPause();
+                if (!musicSource.isPlaying) musicSource.Play();
+            }
+        }
+
+        private static AudioMixerGroup PremierGroupe(AudioMixer mixer, string nom)
+        {
+            var groupes = mixer.FindMatchingGroups(nom);
+            return groupes != null && groupes.Length > 0 ? groupes[0] : null;
+        }
 
         private void ApplyVolumes()
         {
@@ -134,7 +175,8 @@ namespace LastEvidence
                 mixer.SetFloat("MusicVolume", ToDecibel(GameSettings.MusicVolume));
                 mixer.SetFloat("SfxVolume", ToDecibel(GameSettings.SfxVolume));
             }
-            if (musicSource != null) musicSource.volume = 0.5f * MusicVolumeFactor;
+            // Musique du jeu (Loop_jeux) : 0,9 pour rester audible par-dessus la pluie et le vent.
+            if (musicSource != null) musicSource.volume = 0.9f * MusicVolumeFactor;
         }
 
         private static float ToDecibel(float linear) => linear <= 0.0001f ? -80f : Mathf.Log10(linear) * 20f;

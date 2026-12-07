@@ -17,6 +17,12 @@ namespace LastEvidence
         /// <summary>Source audio créée au démarrage (null avant Start).</summary>
         public AudioSource Source => source;
 
+        /// <summary>
+        /// Atténuation de la pluie, presque inaudible (0,05 ≈ −26 dB) pour laisser la place aux musiques.
+        /// Principe 6 : gain en dB = 20·log10(facteur). Mettre 1 pour retrouver le niveau d'origine.
+        /// </summary>
+        public const float FacteurPluie = 0.05f;
+
         public void Configure(AmbienceType ambience, float volume, float distance, string flag = null)
         {
             type = ambience; baseVolume = volume; maxDistance = distance; requiredFlag = flag;
@@ -68,7 +74,8 @@ namespace LastEvidence
         private void ApplyVolume()
         {
             if (source != null && AudioManager.Instance != null)
-                source.volume = baseVolume * AudioManager.Instance.SfxVolumeFactor;
+                source.volume = baseVolume * AudioManager.Instance.SfxVolumeFactor
+                                * (type == AmbienceType.Rain ? FacteurPluie : 1f);
         }
     }
 }

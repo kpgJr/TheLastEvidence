@@ -1,0 +1,38 @@
+surfaces : parquet (hall, pièce secrète), moquette (bureau), carrelage (archives), béton (surveillance, porche), plâtre beige (murs, teinté gris-bleu dans les pièces sombres), pierre (porche), plafond
+porche : lanterne murale + lumière chaude, murets en pierre
+rangé : Bench
+rangé : ReceptionDesk
+rangé : PlantPot
+rangé : Plant
+hall : canapé, commode d'accueil (tiroir conservé), plante, vase, tableau
+rangé : Desk
+rangé : Chair
+rangé : Chair
+habillé : DeskLamp → desk_lamp_arm_01
+bureau : lampe articulée (hauteur 0,92 m), Spot chaude à l'ampoule (-2,19; 1,62; 13,96)
+rangé : Bookshelf
+rangé : Books
+rangé : Books
+rangé : Books
+rangé : Books
+bureau : bibliothèque décalée de 10 cm pour que la photo de famille repose sur une étagère
+bureau : bureau métallique, fauteuils, bibliothèque + livres, horloge comtoise, meuble à bouteilles, étui à cigarettes
+rangé : ArchiveBox
+rangé : ArchiveBox
+rangé : ArchiveBox
+rangé : ArchiveBox
+rangé : ArchiveBox
+archives : 4 rayonnages, 14 cartons, 2 caisses, escabeau, cartes postales (classeurs à tiroirs conservés)
+habillé : Monitor_Cameras → Television_01
+habillé : Monitor_Feed2 → Television_01
+habillé : Monitor_Registry → Television_01
+habillé : Monitor_Feed3 → Television_01
+habillé : Monitor_Security → Television_01
+habillé : Monitor_Feed4 → Television_01
+habillé : FuseBox → power_box_01
+rangé : Chair
+surveillance : 6 télés cathodiques (écrans du jeu replacés), coffret électrique, chaises, bidon, servante
+pièce secrète : vieux lit, tableau, vase
+✓ 53 objets interactifs (indices, tiroirs, portes, terminaux) : aucun déplacé ni désactivé
+✓ matériaux manquants ou roses : 0
+triangles ajoutés par le décor (toute la maison) : 627 216

@@ -1,0 +1,73 @@
+# Crédits : The Last Evidence
+
+## Décor 3D (branche `decor-assets`)
+
+Tous les modèles et toutes les textures du décor viennent de **[Poly Haven](https://polyhaven.com)**, sous licence **CC0** (domaine public). Ni attribution ni autorisation ne sont obligatoires, mais nous créditons les auteurs.
+
+Les fichiers sont téléchargés en **FBX 2K** par `Tools/TelechargerDecor.ps1` et rangés dans `Assets/Art/Decor/`. Les originaux `.blend` en 4K, qui exigent Blender, restent dans `Textures/`.
+
+### Modèles
+
+| Asset Poly Haven | Utilisé pour | Auteur(s) | Licence |
+|---|---|---|---|
+| [Television 01](https://polyhaven.com/a/Television_01) | 6 écrans de la salle de surveillance | Gabriel Radić | CC0 |
+| [Metal Office Desk](https://polyhaven.com/a/metal_office_desk) | Bureau de Victor | Ulan Cabanilla | CC0 |
+| [Vintage Wooden Drawer 01](https://polyhaven.com/a/vintage_wooden_drawer_01) | Commode d'accueil du hall | James Ray Cock | CC0 |
+| [Painted Wooden Cabinet](https://polyhaven.com/a/painted_wooden_cabinet) | Meuble à bouteilles du bureau | Kirill Sannikov | CC0 |
+| [Mid Century Lounge Chair](https://polyhaven.com/a/mid_century_lounge_chair) | Fauteuil visiteur du bureau | Kuutti Siitonen | CC0 |
+| [Modern Arm Chair 01](https://polyhaven.com/a/modern_arm_chair_01) | Fauteuil de Victor | Vibrant Nordic | CC0 |
+| [Plastic Monobloc Chair 01](https://polyhaven.com/a/plastic_monobloc_chair_01) | Chaises de la surveillance | Kuutti Siitonen | CC0 |
+| [Sofa 03](https://polyhaven.com/a/sofa_03) | Canapé du hall | Fran Calvente | CC0 |
+| [Desk Lamp Arm 01](https://polyhaven.com/a/desk_lamp_arm_01) | Lampe de bureau | Yann Kervran, Kuutti Siitonen | CC0 |
+| [Vintage Grandfather Clock 01](https://polyhaven.com/a/vintage_grandfather_clock_01) | Horloge comtoise du bureau | Yann Kervran, James Ray Cock | CC0 |
+| [Fancy Picture Frame 01](https://polyhaven.com/a/fancy_picture_frame_01) | Tableaux (hall, pièce secrète) | Rob Tuytel, Rico Cilliers | CC0 |
+| [Postcard Set 01](https://polyhaven.com/a/postcard_set_01) | Cartes postales des archives | James Ray Cock, Jurita Burger | CC0 |
+| [Cigarette Case](https://polyhaven.com/a/cigarette_case) | Étui à cigarettes sur le bureau | Michał Wiśniewski | CC0 |
+| [Ceramic Vase 02](https://polyhaven.com/a/ceramic_vase_02) | Vases (hall, pièce secrète) | James Ray Cock | CC0 |
+| [Potted Plant 04](https://polyhaven.com/a/potted_plant_04) | Plante de l'accueil | James Ray Cock | CC0 |
+| [Wine Bottles 01](https://polyhaven.com/a/wine_bottles_01) | Bouteilles du bureau | Rico Cilliers, Jurita Burger | CC0 |
+| [Book Encyclopedia Set 01](https://polyhaven.com/a/book_encyclopedia_set_01) | Livres de la bibliothèque | John Malcolm | CC0 |
+| [Wooden Bookshelf Worn](https://polyhaven.com/a/wooden_bookshelf_worn) | Bibliothèque du bureau | Ulan Cabanilla | CC0 |
+| [Steel Frame Shelves 01](https://polyhaven.com/a/steel_frame_shelves_01) | Rayonnages des archives | James Ray Cock | CC0 |
+| [Cardboard Box 01](https://polyhaven.com/a/cardboard_box_01) | Cartons des archives | Rahul Chaudhary | CC0 |
+| [Plastic Crate 03](https://polyhaven.com/a/plastic_crate_03) | Caisses des archives | Pacific Penguin | CC0 |
+| [Wooden Ladder](https://polyhaven.com/a/wooden_ladder) | Escabeau des archives | Miroslav Turura | CC0 |
+| [Metal Tool Chest](https://polyhaven.com/a/metal_tool_chest) | Servante de la surveillance | Yann Kervran, John Hutcheson | CC0 |
+| [Power Box 01](https://polyhaven.com/a/power_box_01) | Boîte à fusibles | Rico Cilliers, Yann Kervran | CC0 |
+| [Plastic Bottle Gallon](https://polyhaven.com/a/plastic_bottle_gallon) | Bidon d'eau du gardien | Rahul Chaudhary | CC0 |
+| [Street Lamp 02](https://polyhaven.com/a/street_lamp_02) | Lanterne du porche | Josh Dean | CC0 |
+| [Old Bed Frame](https://polyhaven.com/a/old_bed_frame) | Lit de la pièce secrète | Luca B | CC0 |
+| [Office Notepads](https://polyhaven.com/a/office_notepads) | *Prefab prêt, non placé* | Ulan Cabanilla | CC0 |
+
+### Textures de surface
+
+| Asset Poly Haven | Utilisé pour | Auteur(s) | Licence |
+|---|---|---|---|
+| [Plank Flooring 02](https://polyhaven.com/a/plank_flooring_02) | Parquet (hall, pièce secrète) | Dario Barresi, Dimitrios Savva | CC0 |
+| [Dirty Carpet](https://polyhaven.com/a/dirty_carpet) | Moquette (bureau) | Rohit Seervi | CC0 |
+| [Floor Tiles 06](https://polyhaven.com/a/floor_tiles_06) | Carrelage (archives) | Rob Tuytel | CC0 |
+| [Concrete Floor Worn 001](https://polyhaven.com/a/concrete_floor_worn_001) | Béton (surveillance, porche) | Dimitrios Savva, Rico Cilliers | CC0 |
+| [Beige Wall 001](https://polyhaven.com/a/beige_wall_001) | Murs intérieurs | Dimitrios Savva, Rico Cilliers | CC0 |
+| [Ceiling Interior](https://polyhaven.com/a/ceiling_interior) | Plafonds | Dimitrios Savva | CC0 |
+| [Stone Block Wall](https://polyhaven.com/a/stone_block_wall) | Murets du porche | Amal Kumar | CC0 |
+
+Les assets du dossier `Textures/` qui ne sont pas utilisés n'ont pas été importés dans Unity :
+- `treasure_chest` (103 000 polygones, hors sujet) ;
+- `decorative_book_set_01` (112 000 polygones, 640 Mo) ;
+- `portable_welding_cart` (hors sujet) ;
+- `garden_hose_wall_mounted_01` (extérieur).
+
+## Polices (branche `menu-affiche`)
+
+| Police | Auteur(s) | Licence |
+|---|---|---|
+| Caveat | Impallari Type | SIL Open Font License 1.1 (`Assets/_Project/UI/Fonts/`) |
+| Playfair Display | Claus Eggers Sørensen | SIL Open Font License 1.1 (`Assets/_Project/UI/Fonts/`) |
+
+## Musiques et sons (branches `audio-3d`, `menu-affiche`)
+
+`Menu_and_pause`, `Loop_jeux`, `Loop_jeux2` et `footsteps.wav` ont été fournis par l'équipe, dans le dossier `Audio/`. **Source et licence à vérifier.**
+
+## Affiche
+
+`Affiche.png` a été fournie par l'équipe. **Source et licence à vérifier.**

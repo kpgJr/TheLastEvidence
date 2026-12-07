@@ -14,6 +14,9 @@ namespace LastEvidence
             panel = UIPanel.Create("Pause", new Vector2(700, 760), false);
             if (panel == null) return;
             panel.PausesGame = true;
+            // Mise en pause : Menu_and_pause en boucle ; reprise : fondu de sortie.
+            panel.Opened += () => AudioManager3D.EnsureExists().JouerMenu(panel.transform);
+            panel.Closed += () => AudioManager3D.Instance?.ArreterMenu();
             UIFactory.AddVerticalLayout(panel.Body.gameObject, 18, 20);
             UIFactory.CreateButton(panel.Body, "Reprendre", panel.Close, 32);
             UIFactory.CreateButton(panel.Body, "Paramètres", () => SettingsUI.Instance?.Open(), 32);
