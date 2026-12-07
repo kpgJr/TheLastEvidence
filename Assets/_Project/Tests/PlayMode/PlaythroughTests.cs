@@ -184,8 +184,8 @@ namespace LastEvidence.Tests
 
             Assert.AreEqual(AccusationOutcome.Bad, AccusationManager.Instance.Accuse(2, 2));
 
-            // Nouvelle partie : tout est réinitialisé.
-            SceneLoader.NewGame();
+            // Nouvelle partie (sans l'introduction) : tout est réinitialisé.
+            SceneLoader.NewGameSkipIntro();
             for (int i = 0; i < 10; i++) yield return null;
             Assert.IsFalse(InventoryManager.Instance.Has("key_office"));
             Assert.IsTrue(Door("door_office").IsLocked);

@@ -7,10 +7,12 @@ namespace LastEvidence
     public enum SfxType
     {
         Click, KeypadBeep, Success, Error, Locked, Pickup, Evidence, DoorOpen, DoorClose,
-        Drawer, Switch, Footstep, Paper, Computer, Electric
+        Drawer, Switch, Footstep, Paper, Computer, Electric,
+        // Introduction cinématique (ajoutés en fin d'énumération : l'ordre sert aux clips de remplacement).
+        Thunder, PhoneRing, PhonePickup, RadioSquelch, DoorSlam, LockClick, Keys
     }
 
-    public enum AmbienceType { Rain, Wind, Clock, Hum, Music }
+    public enum AmbienceType { Rain, Wind, Clock, Hum, Music, Engine, RadioStatic, Tension, Wipers }
 
     /// <summary>
     /// Gestion centralisée du son : effets 2D, musique, et volumes par catégorie

@@ -26,6 +26,7 @@ namespace LastEvidence
             UIFactory.CreateButton(menu.Body, "Nouvelle partie", NewGame, 32);
             var cont = UIFactory.CreateButton(menu.Body, "Continuer", SceneLoader.ContinueGame, 32);
             cont.interactable = SaveManager.HasSave();
+            UIFactory.CreateButton(menu.Body, "Revoir l'introduction", SceneLoader.ReplayIntro, 32);
             UIFactory.CreateButton(menu.Body, "Paramètres", () => SettingsUI.Instance?.Open(), 32);
             UIFactory.CreateButton(menu.Body, "Crédits", () => credits.Open(), 32);
             UIFactory.CreateButton(menu.Body, "Quitter", Quit, 32);
@@ -49,8 +50,16 @@ namespace LastEvidence
         {
             if (SaveManager.HasSave())
                 ConfirmDialog.Instance?.Show("Commencer une nouvelle partie ?\nLa sauvegarde existante sera effacée.",
-                    "Nouvelle partie", "Annuler", SceneLoader.NewGame, null);
-            else SceneLoader.NewGame();
+                    "Nouvelle partie", "Annuler", AskIntro, null);
+            else AskIntro();
+        }
+
+        /// <summary>Propose de voir ou de passer l'introduction cinématique avant l'enquête.</summary>
+        private static void AskIntro()
+        {
+            ConfirmDialog.Instance?.Show("Voir l'introduction de l'affaire ?\n<size=80%><color=#9C9384>Elle peut aussi être passée à tout moment " +
+                                         "ou revue depuis le menu principal.</color></size>",
+                "Voir l'introduction", "Passer l'introduction", SceneLoader.NewGame, SceneLoader.NewGameSkipIntro);
         }
 
         private static void Quit()

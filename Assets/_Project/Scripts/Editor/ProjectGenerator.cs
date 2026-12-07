@@ -49,6 +49,7 @@ namespace LastEvidence.EditorTools
             var content = ContentFactory.CreateAll();
             SceneFactory.CreateMainMenu();
             SceneFactory.CreateEnding();
+            SceneFactory.CreateIntro();
             SceneFactory.CreateInvestigation(content);
             ConfigureBuildScenes();
             AssetDatabase.SaveAssets();
@@ -89,7 +90,7 @@ namespace LastEvidence.EditorTools
         {
             string[] folders =
             {
-                "Animations", "Audio/Music", "Audio/SFX", "Audio/Ambience", "Materials", "Models",
+                "Animations", "Audio/Music", "Audio/SFX", "Audio/Ambience", "Audio/Voice", "Materials", "Models",
                 "Prefabs/Player", "Prefabs/Interactables", "Prefabs/Puzzles", "Prefabs/Environment", "Prefabs/UI",
                 "Scenes", "ScriptableObjects/Items", "ScriptableObjects/Evidence", "ScriptableObjects/Suspects",
                 "ScriptableObjects/Puzzles", "Settings", "Textures", "UI", "Resources", "Tests"
@@ -208,14 +209,43 @@ namespace LastEvidence.EditorTools
             EditorUtility.SetDirty(feature);
         }
 
+        /// <summary>Scènes du jeu, dans l'ordre de build (MainMenu en premier).</summary>
+        public static string[] BuildScenes => new[]
+        {
+            $"{ScenesFolder}/MainMenu.unity",
+            $"{ScenesFolder}/Intro.unity",
+            $"{ScenesFolder}/Investigation.unity",
+            $"{ScenesFolder}/Ending.unity",
+        };
+
         private static void ConfigureBuildScenes()
         {
-            EditorBuildSettings.scenes = new[]
+            EditorBuildSettings.scenes = System.Array.ConvertAll(BuildScenes, path => new EditorBuildSettingsScene(path, true));
+        }
+
+        [MenuItem("The Last Evidence/Générer la scène d'introduction", priority = 2)]
+        public static void GenerateIntro()
+        {
+            EnsureFolders();
+            SceneFactory.CreateIntro();
+            ConfigureBuildScenes();
+            AssetDatabase.SaveAssets();
+            AssetDatabase.Refresh();
+            Debug.Log("[The Last Evidence] Scène d'introduction générée.");
+        }
+
+        public static void GenerateIntroBatch()
+        {
+            try
             {
-                new EditorBuildSettingsScene($"{ScenesFolder}/MainMenu.unity", true),
-                new EditorBuildSettingsScene($"{ScenesFolder}/Investigation.unity", true),
-                new EditorBuildSettingsScene($"{ScenesFolder}/Ending.unity", true),
-            };
+                GenerateIntro();
+                EditorApplication.Exit(0);
+            }
+            catch (System.Exception e)
+            {
+                Debug.LogException(e);
+                EditorApplication.Exit(1);
+            }
         }
 
         [MenuItem("The Last Evidence/3. Construire l'APK Meta Quest", priority = 20)]
@@ -224,7 +254,7 @@ namespace LastEvidence.EditorTools
             Directory.CreateDirectory("Builds/Android");
             var options = new BuildPlayerOptions
             {
-                scenes = new[] { $"{ScenesFolder}/MainMenu.unity", $"{ScenesFolder}/Investigation.unity", $"{ScenesFolder}/Ending.unity" },
+                scenes = BuildScenes,
                 locationPathName = "Builds/Android/TheLastEvidence.apk",
                 target = BuildTarget.Android,
                 targetGroup = BuildTargetGroup.Android,

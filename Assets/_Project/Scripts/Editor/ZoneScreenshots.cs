@@ -111,6 +111,60 @@ namespace LastEvidence.EditorTools
             EditorApplication.Exit(0);
         }
 
+        /// <summary>Captures des trois décors de l'introduction cinématique (scène Intro).</summary>
+        [MenuItem("The Last Evidence/Outils/Captures de l'introduction")]
+        public static void CaptureIntro()
+        {
+            EditorSceneManager.OpenScene($"{ProjectGenerator.ScenesFolder}/Intro.unity");
+            string dir = "Logs/Screenshots";
+            Directory.CreateDirectory(dir);
+            var go = new GameObject("ShotCamera");
+            var cam = go.AddComponent<Camera>();
+            cam.fieldOfView = 70;
+            cam.nearClipPlane = 0.03f;
+            cam.clearFlags = CameraClearFlags.SolidColor;
+            cam.backgroundColor = UIStyle.DeepBlack;
+            go.AddComponent<UniversalAdditionalCameraData>().renderPostProcessing = true;
+            var rt = new RenderTexture(1280, 720, 24);
+            cam.targetTexture = rt;
+            var shots = new (string, Vector3, Vector3)[]
+            {
+                ("intro_1_office", new Vector3(0, 1.68f, 0.05f), new Vector3(28, 0, 0)),
+                ("intro_1_keys", new Vector3(0, 1.68f, 0.05f), new Vector3(48, -37.6f, 0)),
+                ("intro_1_office_wide", new Vector3(1.5f, 1.8f, -2.2f), new Vector3(15, -25, 0)),
+                ("intro_2_car", new Vector3(40, 1.62f, 0), new Vector3(6, 0, 0)),
+                ("intro_3_facade", new Vector3(80, 1.68f, 0.2f), new Vector3(-6, 0, 0)),
+                ("intro_3_facade_back", new Vector3(80, 1.68f, 2.2f), new Vector3(5, 200, 0)),
+            };
+            // Comme en jeu (IntroDirector.ShowSet), un seul décor est actif à la fois : sinon les lumières des autres
+            // décors comptent dans la limite de lumières de URP et certaines lumières visibles sont coupées.
+            var sets = new[] { GameObject.Find("Set_Office"), GameObject.Find("Set_Car"), GameObject.Find("Set_Facade") };
+            foreach (var (name, pos, euler) in shots)
+            {
+                int active = pos.x < 20 ? 0 : pos.x < 60 ? 1 : 2;
+                for (int i = 0; i < sets.Length; i++) if (sets[i] != null) sets[i].SetActive(i == active);
+                go.transform.SetPositionAndRotation(pos, Quaternion.Euler(euler));
+                cam.Render(); // la première image après un changement de décor sort trop sombre : on la jette
+                cam.Render();
+                RenderTexture.active = rt;
+                var tex = new Texture2D(rt.width, rt.height, TextureFormat.RGB24, false);
+                tex.ReadPixels(new Rect(0, 0, rt.width, rt.height), 0, 0);
+                tex.Apply();
+                File.WriteAllBytes($"{dir}/{name}.png", tex.EncodeToPNG());
+                Object.DestroyImmediate(tex);
+            }
+            RenderTexture.active = null;
+            cam.targetTexture = null;
+            Object.DestroyImmediate(rt);
+            Object.DestroyImmediate(go);
+        }
+
+        public static void CaptureIntroBatch()
+        {
+            CaptureIntro();
+            EditorApplication.Exit(0);
+        }
+
         public static void CaptureBatch()
         {
             Capture();

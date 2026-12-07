@@ -10,7 +10,7 @@ using M = LastEvidence.EditorTools.MaterialLibrary;
 namespace LastEvidence.EditorTools
 {
     /// <summary>Construit les trois scènes : MainMenu, Investigation (5 zones) et Ending.</summary>
-    public static class SceneFactory
+    public static partial class SceneFactory
     {
         private static readonly Color Warm = new Color(1f, 0.78f, 0.52f);
         private static readonly Color Cold = new Color(0.7f, 0.82f, 1f);

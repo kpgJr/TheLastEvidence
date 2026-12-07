@@ -103,6 +103,80 @@ namespace LastEvidence
                 case SfxType.Electric:
                     return Make("electric", 0.8f, (t, i, r) =>
                         (Mathf.Sign(Sine(50, t)) * 0.15f + Noise(r) * 0.25f * (r.NextDouble() < 0.02 ? 1 : 0.15f)) * Mathf.Exp(-t * 2.5f), 17);
+                case SfxType.Thunder:
+                {
+                    float brown = 0, lp = 0;
+                    return Make("thunder", 4.5f, (t, i, r) =>
+                    {
+                        brown = Mathf.Clamp(brown + Noise(r) * 0.05f, -1f, 1f) * 0.997f;
+                        lp += (Noise(r) - lp) * 0.25f;
+                        float attack = Mathf.Clamp01(t / 0.06f);
+                        float rumble = brown * 2.2f * attack * Mathf.Exp(-t * 0.75f) *
+                                       (0.65f + 0.35f * Mathf.Sin(t * 5.3f) * Mathf.Sin(t * 1.7f + 1f));
+                        return rumble + lp * 0.9f * Mathf.Exp(-t * 9f);
+                    }, 31);
+                }
+                case SfxType.PhoneRing:
+                    // Sonnerie de téléphone fixe : deux salves de 0,4 s puis silence (boucle de 3 s).
+                    return Make("phone_ring", 3f, (t, i, r) =>
+                    {
+                        bool on = t < 0.4f || (t > 0.6f && t < 1.0f);
+                        if (!on) return 0f;
+                        float tremolo = Sine(20, t) > 0 ? 1f : 0.35f;
+                        return (Sine(440, t) + Sine(480, t)) * 0.22f * tremolo;
+                    });
+                case SfxType.PhonePickup:
+                {
+                    float lp = 0;
+                    return Make("phone_pickup", 0.35f, (t, i, r) =>
+                    {
+                        lp += (Noise(r) - lp) * 0.2f;
+                        return lp * 1.5f * Mathf.Exp(-t * 30f) + Sine(1400, t) * 0.2f * Mathf.Exp(-t * 120f) +
+                               (t > 0.12f ? lp * 1.2f * Mathf.Exp(-(t - 0.12f) * 35f) : 0f);
+                    }, 37);
+                }
+                case SfxType.RadioSquelch:
+                {
+                    float prev = 0;
+                    return Make("radio_squelch", 0.45f, (t, i, r) =>
+                    {
+                        float n = Noise(r);
+                        float hp = n - prev * 0.6f;
+                        prev = n;
+                        float burst = t < 0.28f ? hp * 0.32f * (1f - t / 0.28f * 0.4f) : 0f;
+                        float beep = t > 0.3f && t < 0.4f ? Sine(1050, t) * 0.2f : 0f;
+                        return burst + beep;
+                    }, 41);
+                }
+                case SfxType.DoorSlam:
+                {
+                    float lp = 0;
+                    return Make("door_slam", 1.4f, (t, i, r) =>
+                    {
+                        lp += (Noise(r) - lp) * 0.06f;
+                        return lp * 3.2f * Mathf.Exp(-t * 9f) + Sine(55, t) * 0.7f * Mathf.Exp(-t * 10f) +
+                               Noise(r) * 0.05f * Mathf.Exp(-t * 3f);
+                    }, 43);
+                }
+                case SfxType.LockClick:
+                    return Make("lock_click", 0.35f, (t, i, r) =>
+                    {
+                        float a = Mathf.Exp(-t * 90f);
+                        float b = t > 0.14f ? Mathf.Exp(-(t - 0.14f) * 70f) : 0f;
+                        return (Sine(3100, t) * 0.3f + Noise(r) * 0.35f) * a + (Sine(2300, t) * 0.35f + Noise(r) * 0.4f) * b;
+                    }, 47);
+                case SfxType.Keys:
+                {
+                    float[] offsets = { 0f, 0.06f, 0.13f, 0.21f, 0.3f };
+                    float[] freqs = { 3200f, 4100f, 3600f, 4700f, 3900f };
+                    return Make("keys", 0.7f, (t, i, r) =>
+                    {
+                        float s = 0;
+                        for (int k = 0; k < offsets.Length; k++)
+                            if (t >= offsets[k]) s += Sine(freqs[k], t) * 0.12f * Mathf.Exp(-(t - offsets[k]) * 28f);
+                        return s + Noise(r) * 0.04f * Mathf.Exp(-t * 10f);
+                    }, 53);
+                }
                 default:
                     return Make("silence", 0.05f, (t, i, r) => 0);
             }
@@ -150,6 +224,51 @@ namespace LastEvidence
                                       + Sine(174.6f, t) * 0.15f * (1 - lfo);
                         return chord * 0.22f;
                     });
+                case AmbienceType.Engine:
+                {
+                    float brown = 0;
+                    return Make("engine", 4f, (t, i, r) =>
+                    {
+                        brown = Mathf.Clamp(brown + Noise(r) * 0.03f, -1, 1) * 0.996f;
+                        float wobble = 0.85f + 0.15f * Mathf.Sin(2 * Mathf.PI * t / 4f);
+                        return (Sine(38, t) * 0.32f + Sine(76, t) * 0.18f + Sine(114, t) * 0.06f + brown * 0.35f) * wobble;
+                    }, 59);
+                }
+                case AmbienceType.RadioStatic:
+                {
+                    float prev = 0;
+                    return Make("radio_static", 3f, (t, i, r) =>
+                    {
+                        float n = Noise(r);
+                        float hp = n - prev * 0.8f;
+                        prev = n;
+                        float crackle = r.NextDouble() < 0.0008 ? Noise(r) * 0.5f : 0f;
+                        return hp * 0.1f + crackle;
+                    }, 61);
+                }
+                case AmbienceType.Tension:
+                    return Make("tension", 16f, (t, i, r) =>
+                    {
+                        // Nappe grave légèrement dissonante et battement de cœur lent (boucle de 16 s).
+                        float lfo = 0.5f + 0.5f * Mathf.Sin(2 * Mathf.PI * t / 16f);
+                        float drone = Sine(55f, t) * 0.28f + Sine(58.25f, t) * 0.06f + Sine(82.5f, t) * 0.12f * lfo
+                                      + Sine(110f, t) * 0.05f * (1 - lfo);
+                        float local = t % 1.6f;
+                        float pulse = Mathf.Exp(-local * 22f) + (local > 0.28f ? 0.7f * Mathf.Exp(-(local - 0.28f) * 22f) : 0f);
+                        return (drone + Sine(48f, t) * pulse * 0.5f) * 0.6f;
+                    });
+                case AmbienceType.Wipers:
+                {
+                    float lp = 0;
+                    return Make("wipers", 1.6f, (t, i, r) =>
+                    {
+                        // Un aller-retour complet en 1,6 s (synchronisé avec WiperSwing).
+                        lp += (Noise(r) - lp) * 0.35f;
+                        float env = Mathf.Abs(Mathf.Sin(2 * Mathf.PI * t / 1.6f));
+                        float thunk = Mathf.Exp(-(t % 0.8f) * 60f) * Sine(90, t) * 0.2f;
+                        return lp * 0.25f * env * env + thunk;
+                    }, 67);
+                }
                 default:
                     return Make("silence", 1f, (t, i, r) => 0);
             }

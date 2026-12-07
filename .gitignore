@@ -26,3 +26,7 @@
 crashlytics-buildid.txt
 sysinfo.txt
 *.unitypackage
+
+# Synthèse vocale (Tools/generate_voices.py)
+.venv-voices/
+Tools/voices/

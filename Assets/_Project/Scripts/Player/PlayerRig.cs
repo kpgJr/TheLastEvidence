@@ -19,6 +19,12 @@ namespace LastEvidence
         public abstract float HorizontalSpeed { get; }
         public abstract bool IsGrounded { get; }
 
+        /// <summary>
+        /// Bloque les déplacements (marche, course, accroupissement) tout en laissant le joueur regarder,
+        /// tourner et interagir : utilisé par l'introduction cinématique.
+        /// </summary>
+        public bool LocomotionLocked { get; set; }
+
         public abstract void GetPose(out Vector3 position, out float yaw, out float pitch);
         public abstract void SetPose(Vector3 position, float yaw, float pitch);
 

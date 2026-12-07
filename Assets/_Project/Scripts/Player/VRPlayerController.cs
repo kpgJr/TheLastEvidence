@@ -85,12 +85,16 @@ namespace LastEvidence
             Vector3 move = Vector3.zero;
             if (GameplayActive && LocomotionEnabled)
             {
-                if (GameInput.Run.WasPressedThisFrame()) running = !running;
-                Vector2 input = Vector2.ClampMagnitude(GameInput.Move.ReadValue<Vector2>(), 1f);
-                if (input.sqrMagnitude < 0.01f) running = false;
-                Vector3 forward = headCamera.transform.forward; forward.y = 0; forward.Normalize();
-                Vector3 right = headCamera.transform.right; right.y = 0; right.Normalize();
-                move = (right * input.x + forward * input.y) * (running ? runSpeed : moveSpeed);
+                if (!LocomotionLocked)
+                {
+                    if (GameInput.Run.WasPressedThisFrame()) running = !running;
+                    Vector2 input = Vector2.ClampMagnitude(GameInput.Move.ReadValue<Vector2>(), 1f);
+                    if (input.sqrMagnitude < 0.01f) running = false;
+                    Vector3 forward = headCamera.transform.forward; forward.y = 0; forward.Normalize();
+                    Vector3 right = headCamera.transform.right; right.y = 0; right.Normalize();
+                    move = (right * input.x + forward * input.y) * (running ? runSpeed : moveSpeed);
+                }
+                // La rotation par paliers reste possible pendant l'introduction (confort VR).
                 HandleSnapTurn();
             }
 

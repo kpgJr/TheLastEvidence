@@ -47,7 +47,7 @@ namespace LastEvidence
         {
             UpdateCrouch();
             Vector3 move = Vector3.zero;
-            if (GameplayActive)
+            if (GameplayActive && !LocomotionLocked)
             {
                 Vector2 input = GameInput.Move.ReadValue<Vector2>();
                 input = Vector2.ClampMagnitude(input, 1f);
@@ -63,7 +63,7 @@ namespace LastEvidence
 
         private void UpdateCrouch()
         {
-            bool wantsCrouch = GameplayActive && GameInput.Crouch.IsPressed();
+            bool wantsCrouch = GameplayActive && !LocomotionLocked && GameInput.Crouch.IsPressed();
             // On ne se relève pas si un plafond bloque.
             if (!wantsCrouch && crouching)
             {

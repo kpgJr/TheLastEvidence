@@ -7,15 +7,50 @@ namespace LastEvidence
     public static class SceneLoader
     {
         public const string MainMenuScene = "MainMenu";
+        public const string IntroScene = "Intro";
         public const string InvestigationScene = "Investigation";
         public const string EndingScene = "Ending";
 
         /// <summary>Vrai lorsque la scène d'enquête doit charger la dernière sauvegarde.</summary>
         public static bool ContinueRequested { get; set; }
 
+        /// <summary>Vrai si l'introduction a été relancée depuis le menu principal (retour au menu à la fin).</summary>
+        public static bool IntroReplay { get; private set; }
+
+        /// <summary>Nouvelle partie : introduction cinématique, puis la scène de crime.</summary>
         public static void NewGame()
         {
             SaveManager.DeleteSave();
+            ContinueRequested = false;
+            IntroReplay = false;
+            Load(IntroScene);
+        }
+
+        /// <summary>Nouvelle partie sans l'introduction : directement sur la scène de crime.</summary>
+        public static void NewGameSkipIntro()
+        {
+            SaveManager.DeleteSave();
+            ContinueRequested = false;
+            IntroReplay = false;
+            Load(InvestigationScene);
+        }
+
+        /// <summary>Revoir l'introduction depuis le menu principal, sans toucher à la sauvegarde.</summary>
+        public static void ReplayIntro()
+        {
+            IntroReplay = true;
+            Load(IntroScene);
+        }
+
+        /// <summary>Fin (ou saut) de l'introduction : scène de crime, ou retour au menu si c'était une rediffusion.</summary>
+        public static void CompleteIntro()
+        {
+            if (IntroReplay)
+            {
+                IntroReplay = false;
+                Load(MainMenuScene);
+                return;
+            }
             ContinueRequested = false;
             Load(InvestigationScene);
         }

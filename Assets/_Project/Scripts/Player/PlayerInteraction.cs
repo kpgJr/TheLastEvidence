@@ -59,7 +59,7 @@ namespace LastEvidence
         {
             Transform origin = rig.InteractionOrigin;
             var ray = new Ray(origin.position, origin.forward);
-            if (Physics.Raycast(ray, out RaycastHit hit, maxDistance, interactionMask, QueryTriggerInteraction.Collide))
+            if (RaycastIgnoringPlayer(ray, out RaycastHit hit))
             {
                 LastHitDistance = hit.distance;
                 if (hit.collider != currentCollider)
@@ -80,6 +80,30 @@ namespace LastEvidence
                 ClearTarget();
             }
             RefreshPrompt(false);
+        }
+
+        private readonly RaycastHit[] hits = new RaycastHit[16];
+
+        /// <summary>
+        /// Premier objet touché par le rayon, en ignorant les colliders du joueur lui-même : en regardant vers le bas,
+        /// le rayon partant de la caméra heurterait sinon la capsule du CharacterController (objets posés sur un bureau).
+        /// </summary>
+        private bool RaycastIgnoringPlayer(Ray ray, out RaycastHit closest)
+        {
+            closest = default;
+            int count = Physics.RaycastNonAlloc(ray, hits, maxDistance, interactionMask, QueryTriggerInteraction.Collide);
+            float best = float.MaxValue;
+            for (int i = 0; i < count; i++)
+            {
+                var c = hits[i].collider;
+                if (c == null || c.transform.IsChildOf(rig.transform)) continue;
+                if (hits[i].distance < best)
+                {
+                    best = hits[i].distance;
+                    closest = hits[i];
+                }
+            }
+            return best < float.MaxValue;
         }
 
         private void RefreshPrompt(bool force)

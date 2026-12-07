@@ -14,6 +14,9 @@ namespace LastEvidence
 
         private AudioSource source;
 
+        /// <summary>Source audio créée au démarrage (null avant Start).</summary>
+        public AudioSource Source => source;
+
         public void Configure(AmbienceType ambience, float volume, float distance, string flag = null)
         {
             type = ambience; baseVolume = volume; maxDistance = distance; requiredFlag = flag;
