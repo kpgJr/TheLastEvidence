@@ -36,6 +36,9 @@ namespace LastEvidence.EditorTools
             BuildIntroOffice(Group("Set_Office").transform, setup);
             BuildIntroCar(Group("Set_Car").transform, new Vector3(40, 0, 0), setup);
             BuildIntroFacade(Group("Set_Facade").transform, new Vector3(80, 0, 0), setup);
+            // L'orage est au cœur de l'intro : sa pluie échappe à l'atténuation du reste du jeu (FacteurPluie).
+            foreach (var ambient in Object.FindObjectsByType<AmbientSoundSource>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                ambient.PluiePleinVolume();
 
             foreach (var line in IntroScript.AllLines())
             {

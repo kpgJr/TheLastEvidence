@@ -11,6 +11,8 @@ namespace LastEvidence
         [SerializeField] private bool playOnStart = true;
         [Tooltip("Ne joue que si ce drapeau est actif (ex. courant rétabli).")]
         [SerializeField] private string requiredFlag;
+        [Tooltip("Pluie à plein volume, sans FacteurPluie (introduction cinématique : l'orage y est au premier plan).")]
+        [SerializeField] private bool pluiePleinVolume;
 
         private AudioSource source;
 
@@ -27,6 +29,9 @@ namespace LastEvidence
         {
             type = ambience; baseVolume = volume; maxDistance = distance; requiredFlag = flag;
         }
+
+        /// <summary>Ignore l'atténuation de la pluie (FacteurPluie) pour cette source uniquement.</summary>
+        public void PluiePleinVolume() => pluiePleinVolume = true;
 
         private void Start()
         {
@@ -75,7 +80,7 @@ namespace LastEvidence
         {
             if (source != null && AudioManager.Instance != null)
                 source.volume = baseVolume * AudioManager.Instance.SfxVolumeFactor
-                                * (type == AmbienceType.Rain ? FacteurPluie : 1f);
+                                * (type == AmbienceType.Rain && !pluiePleinVolume ? FacteurPluie : 1f);
         }
     }
 }
