@@ -89,8 +89,22 @@ Assets **[Poly Haven](https://polyhaven.com)**, licence **CC0**. Ils sont télé
 |---|---|---|---|
 | [Dark Paneled Wood](https://polyhaven.com/a/dark_paneled_wood) | Lambris du bureau | Dimitrios Savva | CC0 |
 | [Decrepit Wallpaper](https://polyhaven.com/a/decrepit_wallpaper) | Papier peint du bureau | Rob Tuytel | CC0 |
-| [Brown Leather](https://polyhaven.com/a/brown_leather) | Sièges de la voiture | Rob Tuytel | CC0 |
-| [Cobblestone Street Night](https://polyhaven.com/a/cobblestone_street_night) (HDRI) | Ciel de nuit de l'extérieur | Greg Zaal, Jenelle van Heerden | CC0 |
+| [Brown Leather](https://polyhaven.com/a/brown_leather) | Sièges et tableau de bord de la voiture | Rob Tuytel | CC0 |
+| [Cobblestone Street Night](https://polyhaven.com/a/cobblestone_street_night) (HDRI) | Ciel de nuit du trajet et de la façade (scène Intro) | Greg Zaal, Jenelle van Heerden | CC0 |
+
+### Trajet en voiture et arrivée (scène Intro, `Assets/Editor/DecorIntro.cs`)
+
+| Asset | Source | Utilisé pour | Auteur | Licence |
+|---|---|---|---|---|
+| Car Kit 3.1 : `police.fbx` | [kenney.nl/assets/car-kit](https://kenney.nl/assets/car-kit) | Voiture de patrouille devant la façade (vitres rendues transparentes, intérieur ajouté) | Kenney | CC0 |
+| City Kit Commercial 2.1 : `building-a` à `n`, `building-skyscraper-a` à `c` | [kenney.nl/assets/city-kit-commercial](https://kenney.nl/assets/city-kit-commercial) | Immeubles le long de la route et tours à l'horizon (fenêtres éclairées) | Kenney | CC0 |
+
+Les licences d'origine sont copiées à côté des modèles (`Assets/Art/Kenney/*/License.txt`). Seuls les FBX utilisés et leur palette `colormap.png` ont été intégrés.
+
+Créés pour le projet, sans asset tiers :
+- les **gouttes sur le pare-brise** (`WindshieldRain.cs`) sont générées par le code. Le dépôt GitHub envisagé (ATG-Simulator/RealTimeDynamicWindshieldWaterFX) n'a pas été utilisé : aucun code ni texture tiers ;
+- l'habitacle (sièges, volant, compteurs), la carte des fenêtres allumées (`colormap_fenetres.png`) et le cadran des compteurs (`Cadran_Compteur.png`) sont générés par l'outil d'éditeur ;
+- le **vestibule** derrière la porte est une copie du hall de la scène `Investigation` : mêmes modèles Poly Haven, déjà crédités plus haut.
 
 ### Photo du détective
 

@@ -335,7 +335,10 @@ namespace LastEvidence.EditorTools
 
             PointLight("DashGlow", root, c + new Vector3(0, 1.35f, 0.55f), new Color(1f, 0.6f, 0.25f), 0.18f, 1.2f);
             PointLight("SkyFill", root, c + new Vector3(0, 8, 20), Cold, 0.6f, 30f);
-            Rain(root, c + new Vector3(0, 9, 10), new Vector2(14, 24), 650);
+            // Pluie autour de l'habitacle (et devant le pare-brise), jamais dedans : trois zones au lieu d'une.
+            Rain(root, c + new Vector3(-4f, 9, 10), new Vector2(6, 24), 280);
+            Rain(root, c + new Vector3(4f, 9, 10), new Vector2(6, 24), 280);
+            Rain(root, c + new Vector3(0, 9, 11.45f), new Vector2(2, 21.1f), 90);
             Ambient(root, "Engine", c + new Vector3(0, 0.8f, 1.2f), AmbienceType.Engine, 0.45f, 6f);
             Ambient(root, "Rain_Roof", c + new Vector3(0, 2.1f, 0), AmbienceType.Rain, 0.4f, 5f);
 
@@ -496,7 +499,8 @@ namespace LastEvidence.EditorTools
             sky.shadows = LightShadows.None;
             setup.facadeLightning = Lightning(lightningGo, 3.2f, 9f, 18f);
 
-            Rain(root, f + new Vector3(0, 9, 1), new Vector2(16, 14), 900);
+            // Pluie sur la rue et le trottoir seulement (z < 4) : le hall recopié derrière la porte reste sec (DecorIntro).
+            Rain(root, f + new Vector3(0, 9, -0.6f), new Vector2(16, 9.2f), 900);
             Ambient(root, "Rain_Street", f + new Vector3(0, 2, 1), AmbienceType.Rain, 0.65f, 14f);
             Ambient(root, "Wind_Street", f + new Vector3(-5, 3, 0), AmbienceType.Wind, 0.3f, 12f);
 
