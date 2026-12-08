@@ -1,0 +1,55 @@
+# Audit Quest (salon_apres), 2026-12-08 06:17
+
+## MainMenu
+- rendus actifs : 187 (136 en batching statique), triangles : 214,580, matériaux distincts : 44
+- colliders : 87 dont 0 MeshCollider (0 non convexes)
+- lumières temps réel actives au chargement : 6 (avec ombres : 0) ; dans la scène, décors inactifs compris : 6
+
+## Intro
+- rendus actifs : 376 (261 en batching statique), triangles : 108,984, matériaux distincts : 84
+- colliders : 27 dont 0 MeshCollider (0 non convexes)
+- lumières temps réel actives au chargement : 24 (avec ombres : 0) ; dans la scène, décors inactifs compris : 24
+
+## Investigation
+- rendus actifs : 527 (191 en batching statique), triangles : 1,291,103, matériaux distincts : 92
+- colliders : 305 dont 0 MeshCollider (0 non convexes)
+- lumières temps réel actives au chargement : 12 (avec ombres : 0) ; dans la scène, décors inactifs compris : 13
+
+## Ending
+- rendus actifs : 9 (6 en batching statique), triangles : 108, matériaux distincts : 6
+- colliders : 7 dont 0 MeshCollider (0 non convexes)
+- lumières temps réel actives au chargement : 2 (avec ombres : 0) ; dans la scène, décors inactifs compris : 2
+
+## Textures utilisées par les scènes du build : 219
+- fichiers sources : 764.5 Mo ; mémoire GPU estimée sur Quest : 356.7 Mo
+- lisibles par le CPU (copie en mémoire) : 0 ; non compressées : 2 ; au-delà de 2048 px : 0
+- les 25 plus lourdes en mémoire :
+     2.37 Mo  2048×2048  ASTC_6x6  Assets/Art/Decor/Modeles/hanging_picture_frame_01/textures/hanging_picture_frame_01_artwork_nor_gl_2k.png
+     2.37 Mo  2048×2048  ASTC_6x6  Assets/Art/Decor/Modeles/fancy_picture_frame_01/textures/fancy_picture_frame_01_canvas_nor_gl_2k.png
+     2.37 Mo  2048×2048  ASTC_6x6  Assets/Materials/Decor/Textures/dining_table_MetalSmooth.png
+     2.37 Mo  2048×2048  ASTC_6x6  Assets/Art/Decor/Surfaces/brown_leather/brown_leather_diff_2k.jpg
+     2.37 Mo  2048×2048  ASTC_6x6  Assets/Materials/Decor/Textures/drawer_cabinet_MetalSmooth.png
+     2.37 Mo  2048×2048  ASTC_6x6  Assets/Materials/Decor/Textures/Chandelier_03_MetalSmooth.png
+     2.37 Mo  2048×2048  ASTC_6x6  Assets/Art/Decor/Modeles/fancy_picture_frame_02/textures/fancy_picture_frame_02_diff_2k.jpg
+     2.37 Mo  2048×2048  ASTC_6x6  Assets/Materials/Decor/Textures/fancy_picture_frame_02_canvas_MetalSmooth.png
+     2.37 Mo  2048×2048  ASTC_6x6  Assets/Materials/Decor/Textures/dark_paneled_wood_MetalSmooth.png
+     2.37 Mo  2048×2048  ASTC_6x6  Assets/Art/Decor/Modeles/vintage_grandfather_clock_01/textures/vintage_grandfather_clock_01_nor_gl_2k.png
+     2.37 Mo  2048×2048  ASTC_6x6  Assets/Art/Decor/Modeles/modern_arm_chair_01/textures/modern_arm_chair_01_pillow_diff_2k.png
+     2.37 Mo  2048×2048  ASTC_6x6  Assets/Art/Decor/Modeles/sofa_03/textures/sofa_03_nor_gl_2k.png
+     2.37 Mo  2048×2048  ASTC_6x6  Assets/Art/Decor/Modeles/Television_01/textures/Television_01_nor_gl_2k.png
+     2.37 Mo  2048×2048  ASTC_6x6  Assets/Art/Decor/Modeles/wooden_bookshelf_worn/textures/wooden_bookshelf_worn_nor_gl_2k.png
+     2.37 Mo  2048×2048  ASTC_6x6  Assets/Materials/Decor/Textures/dining_chair_02_MetalSmooth.png
+     2.37 Mo  2048×2048  ASTC_6x6  Assets/Materials/Decor/Textures/decrepit_wallpaper_MetalSmooth.png
+     2.37 Mo  2048×2048  ASTC_6x6  Assets/Art/Decor/Modeles/fancy_picture_frame_02/textures/fancy_picture_frame_02_canvas_nor_gl_2k.png
+     2.37 Mo  2048×2048  ASTC_6x6  Assets/Materials/Decor/Textures/brown_leather_MetalSmooth.png
+     2.37 Mo  2048×2048  ASTC_6x6  Assets/Art/Decor/Surfaces/floor_tiles_06/floor_tiles_06_nor_gl_2k.png
+     2.37 Mo  2048×2048  ASTC_6x6  Assets/Art/Decor/Modeles/plastic_monobloc_chair_01/textures/plastic_monobloc_chair_01_nor_gl_2k.png
+     2.37 Mo  2048×2048  ASTC_6x6  Assets/Art/Decor/Modeles/wine_bottles_01/textures/wine_bottles_01_nor_gl_2k.png
+     2.37 Mo  2048×2048  ASTC_6x6  Assets/Art/Decor/Modeles/wooden_ladder/textures/wooden_ladder_diff_2k.jpg
+     2.37 Mo  2048×2048  ASTC_6x6  Assets/Art/Decor/Surfaces/dirty_carpet/dirty_carpet_diff_2k.jpg
+     2.37 Mo  2048×2048  ASTC_6x6  Assets/Materials/Decor/Textures/concrete_floor_worn_001_MetalSmooth.png
+     2.37 Mo  2048×2048  ASTC_6x6  Assets/Materials/Decor/Textures/street_lamp_02_MetalSmooth.png
+
+## Modèles (FBX) utilisés : 72, fichiers 44.6 Mo ; compression de maillage : 69 ; lisibles (Read/Write) : 0
+
+Pipeline : LastEvidence_URP ; batching statique Android : statique oui, dynamique non

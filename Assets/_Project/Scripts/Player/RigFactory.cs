@@ -35,7 +35,7 @@ namespace LastEvidence
             if (rig is VRPlayerController vr)
             {
                 vr.LocomotionEnabled = true;
-                flashlight.Init(CreateFlashlight(vr.LeftController, new Vector3(0, 0, 0.05f)));
+                SetupTorch(flashlight, vr.LeftController, rig.ViewCamera.transform, true);
                 var pointer = rig.GetComponentInChildren<VRPointer>(true);
                 if (pointer != null) pointer.SetInteraction(interaction);
             }
@@ -44,7 +44,7 @@ namespace LastEvidence
                 rig.enabled = true;
                 var look = rig.ViewCamera.GetComponent<PlayerCamera>();
                 if (look != null) look.enabled = true;
-                flashlight.Init(CreateFlashlight(rig.ViewCamera.transform, new Vector3(0.15f, -0.15f, 0.1f)));
+                SetupTorch(flashlight, rig.ViewCamera.transform, rig.ViewCamera.transform, false);
             }
             rig.gameObject.AddComponent<FootstepController>();
             GrabController.Ensure(rig); // objets physiques du mode histoire (prendre, poser, lancer, pousser)
@@ -66,6 +66,14 @@ namespace LastEvidence
             data.renderPostProcessing = !PlatformMode.IsVR;
             data.antialiasing = PlatformMode.IsVR ? AntialiasingMode.None : AntialiasingMode.FastApproximateAntialiasing;
             return cam;
+        }
+
+        /// <summary>Torche à la ceinture : main droite en bas de l'image (bureau), manette gauche (VR).</summary>
+        private static void SetupTorch(FlashlightController flashlight, Transform hand, Transform head, bool vr)
+        {
+            var light = CreateFlashlight(flashlight.transform, Vector3.zero);
+            if (vr) flashlight.Setup(light, hand, new Vector3(0f, -0.015f, 0.05f), Quaternion.identity, head, true);
+            else flashlight.Setup(light, hand, new Vector3(0.2f, -0.2f, 0.36f), Quaternion.Euler(-3f, -5f, 0f), head, false);
         }
 
         private static Light CreateFlashlight(Transform parent, Vector3 localPos)
@@ -119,7 +127,7 @@ namespace LastEvidence
             var interaction = root.AddComponent<PlayerInteraction>();
             interaction.Init(controller);
             var flashlight = root.AddComponent<FlashlightController>();
-            flashlight.Init(CreateFlashlight(cam.transform, new Vector3(0.15f, -0.15f, 0.1f)));
+            SetupTorch(flashlight, cam.transform, cam.transform, false);
             root.AddComponent<FootstepController>();
             return controller;
         }
@@ -198,7 +206,7 @@ namespace LastEvidence
                 interaction = root.AddComponent<PlayerInteraction>();
                 interaction.Init(controller);
                 var flashlight = root.AddComponent<FlashlightController>();
-                flashlight.Init(CreateFlashlight(left.transform, new Vector3(0, 0, 0.05f)));
+                SetupTorch(flashlight, left.transform, cam.transform, true);
                 root.AddComponent<FootstepController>();
             }
 

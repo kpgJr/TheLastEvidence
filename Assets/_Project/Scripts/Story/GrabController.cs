@@ -170,6 +170,7 @@ namespace LastEvidence
         private void TryGripGrab(Hand h)
         {
             if (h.held != null) return;
+            if (h == left && FlashlightController.LeftHandBusy) return; // la main gauche tient la torche
             Vector3 p = h.transform.position + h.transform.forward * 0.03f;
             int n = Physics.OverlapSphereNonAlloc(p, HandRadius, overlap, ~0, QueryTriggerInteraction.Ignore);
             GrabbableObject best = null; float bestD = float.MaxValue;

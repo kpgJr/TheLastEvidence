@@ -1,27 +1,30 @@
 surfaces : parquet (hall, pièce secrète), moquette (bureau), carrelage (archives), béton (surveillance, porche), plâtre beige (murs, teinté gris-bleu dans les pièces sombres), pierre (porche), plafond
 porche : lanterne murale + lumière chaude, murets en pierre
-rangé : Bench
-rangé : ReceptionDesk
-rangé : PlantPot
-rangé : Plant
 hall : canapé, commode d'accueil (tiroir conservé), plante, vase, tableau
-rangé : Desk
-rangé : Chair
-rangé : Chair
+salon : papier peint decrepit_wallpaper (motif à l'échelle, 1,5 m), lambris dark_paneled_wood (0,9 m), cimaise, ouvertures des portes et fenêtres conservées
+salon : lustre Chandelier_03 au centre (bas à 1.96 m), 1 lumière ponctuelle chaude sans ombre ; plafonnier Ceiling_A rangé
+salon : 3 œuvres murales (fancy_picture_frame_01 à l'ouest, fancy_picture_frame_02 à l'est, hanging_picture_frame_01 au sud), ombres portées
+salon : bibliothèque, 5 planches garnies (3 séries d'encyclopédies)
+salon : étagères cubiques garnies (buste, statuettes, vases)
+salon : meuble télé (2 tiroirs) et télévision, table basse, fauteuil, pouf ; table à manger et 4 chaises ; bibliothèque et étagères (3 tiroirs) remplies
+✓ salon : 16 meubles, chevauchements : 0
+✓ salon : 18 objets posés, en l'air : 0
+salon : tiroir de la commode « vintage_wooden_drawer_01_drawer02 » fusionné avec le tiroir de l'indice (carte de visite)
+salon : horloge wall_clock décrochable (aiguilles à l'heure réelle), clé du bureau sur un clou derrière ; ancienne horloge masquée
+salon : 19 objets saisissables (3 vases cassables), 7 meubles déplaçables (frottement), 11 tiroirs, interrupteur du lustre
+salon : souris (street_rat, 15 cm) qui traverse toutes les 45 à 75 s à 2,6 m/s, sans collider, bruit de pas
+torche : prefab Assets/_Project/Resources/Props/Torche.prefab (tête +Z dans le modèle, rayons tête/culot 4.9/4.3 cm)
+caméra : pièces security_camera_01 [5.34..5.89]
+salon : caméra de surveillance au coin nord-est (haut à 2.88 m), balayage ±35° en 10 s, voyant et moteur
+mur déjà percé en (-6.00, 1.60, 6.40)
+mur déjà percé en (6.00, 1.60, 5.50)
+salon : 2 fenêtres refaites (murs percés : 2/2), vitre transparente, gouttes, pluie, rue de nuit ; plus de surfaces coplanaires (fin du scintillement)
+salon : télévision (photo du détective, bandeau, lueur, voix du détective JR en boucle) commandée par la télécommande de la table basse
+salon : Mesh LOD forcé sur 66 rendus (petits objets, livres), biais sur 14 ; triangles du salon 669,470 → 405,649 au plus près
 habillé : DeskLamp → desk_lamp_arm_01
-bureau : lampe articulée (hauteur 0,92 m), Spot chaude à l'ampoule (-2,19; 1,62; 13,96)
-rangé : Bookshelf
-rangé : Books
-rangé : Books
-rangé : Books
-rangé : Books
+bureau : lampe articulée (hauteur 0.92 m), Spot chaude à l'ampoule (-2.19; 1.62; 13.96)
 bureau : bibliothèque décalée de 10 cm pour que la photo de famille repose sur une étagère
 bureau : bureau métallique, fauteuils, bibliothèque + livres, horloge comtoise, meuble à bouteilles, étui à cigarettes
-rangé : ArchiveBox
-rangé : ArchiveBox
-rangé : ArchiveBox
-rangé : ArchiveBox
-rangé : ArchiveBox
 archives : 4 rayonnages, 14 cartons, 2 caisses, escabeau, cartes postales (classeurs à tiroirs conservés)
 habillé : Monitor_Cameras → Television_01
 habillé : Monitor_Feed2 → Television_01
@@ -30,9 +33,8 @@ habillé : Monitor_Feed3 → Television_01
 habillé : Monitor_Security → Television_01
 habillé : Monitor_Feed4 → Television_01
 habillé : FuseBox → power_box_01
-rangé : Chair
 surveillance : 6 télés cathodiques (écrans du jeu replacés), coffret électrique, chaises, bidon, servante
 pièce secrète : vieux lit, tableau, vase
 ✓ 53 objets interactifs (indices, tiroirs, portes, terminaux) : aucun déplacé ni désactivé
 ✓ matériaux manquants ou roses : 0
-triangles ajoutés par le décor (toute la maison) : 627 216
+triangles ajoutés par le décor (toute la maison) : 1,262,703

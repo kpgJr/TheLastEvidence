@@ -36,7 +36,16 @@ CAST = {
     "Dispatcher":   ("fr_FR-upmc-medium",  0,    0.95, "radio"),   # jessica
     "Patrol":       ("fr_FR-upmc-medium",  1,    0.95, "radio"),   # pierre : l'agent Côté, à la radio
     "Officer":      ("fr_FR-upmc-medium",  1,    1.0,  "room"),    # pierre
+    "TvHost":       ("fr_FR-tom-medium",   None, 1.05, "tv"),      # détective JR à la télévision (salon)
 }
+
+# Répliques hors de l'introduction : (identifiant, personnage, texte, silence final en secondes).
+EXTRA_LINES = [
+    ("tv_detective_jr", "TvHost",
+     "Bonsoir. Je suis le détective J R, le meilleur détective de la ville. "
+     "En ce moment, je résous une très grosse affaire, la plus importante de ma carrière. "
+     "Je ne peux pas vous en dire plus... mais croyez-moi : le coupable ne m'échappera pas.", 4.0),
+]
 
 # Filtres ffmpeg : téléphone (bande 300-3400 Hz), radio de police (bande étroite, saturation, souffle).
 EFFECTS = {
@@ -45,6 +54,8 @@ EFFECTS = {
     "phone":     "highpass=f=300,lowpass=f=3400,acompressor=threshold=0.15:ratio=4,volume=1.6",
     "radio":     "highpass=f=450,lowpass=f=2700,acrusher=bits=10:mix=0.35,"
                  "acompressor=threshold=0.1:ratio=6,volume=1.5",
+    # Haut-parleur de télévision : bande moyenne, petite caisse de résonance.
+    "tv":        "highpass=f=160,lowpass=f=6500,acompressor=threshold=0.2:ratio=3,aecho=0.8:0.4:12:0.15,volume=1.4",
 }
 
 LINE = re.compile(r'L\("(?P<id>[a-z0-9_]+)",\s*IntroSpeaker\.(?P<speaker>\w+),\s*"(?P<text>(?:[^"\\]|\\.)*)"\)')
@@ -53,7 +64,8 @@ LINE = re.compile(r'L\("(?P<id>[a-z0-9_]+)",\s*IntroSpeaker\.(?P<speaker>\w+),\s
 def read_lines():
     with open(SCRIPT, encoding="utf-8") as f:
         source = f.read()
-    return [(m["id"], m["speaker"], m["text"].replace('\\"', '"')) for m in LINE.finditer(source)]
+    lines = [(m["id"], m["speaker"], m["text"].replace('\\"', '"'), 0.15) for m in LINE.finditer(source)]
+    return lines + EXTRA_LINES
 
 
 def for_speech(text):
@@ -79,7 +91,7 @@ def main():
     if not lines:
         sys.exit(f"Aucune réplique trouvée dans {SCRIPT}")
 
-    for line_id, speaker, text in lines:
+    for line_id, speaker, text, pad in lines:
         if only and line_id not in only:
             continue
         model, speaker_id, speed, effect = CAST[speaker]
@@ -94,7 +106,7 @@ def main():
         with wave.open(raw, "wb") as wav:
             models[model].synthesize_wav(for_speech(text), wav, syn_config=config)
         out = os.path.join(OUT_DIR, line_id + ".wav")
-        filters = EFFECTS[effect] + ",apad=pad_dur=0.15"
+        filters = EFFECTS[effect] + f",apad=pad_dur={pad}"
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af", filters,
                         "-ac", "1", "-ar", "22050", out], check=True)
         os.remove(raw)

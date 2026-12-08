@@ -19,6 +19,8 @@ namespace LastEvidence
         [SerializeField] private float dropsPerSecond = 120f;
         [SerializeField] private float updatesPerSecond = 24f;
         [SerializeField] private int seed = 7;
+        [Tooltip("Vitre de fenêtre (sans essuie-glace) : les gouttes sèchent et coulent (0 = pare-brise, l'eau reste).")]
+        [SerializeField] private float dryPerSecond = 0f;
 
         private static readonly int BaseMap = Shader.PropertyToID("_BaseMap");
 
@@ -39,6 +41,12 @@ namespace LastEvidence
         public void Configure(Transform[] wiperPivots, float blade)
         {
             wipers = wiperPivots; bladeLength = blade;
+        }
+
+        /// <summary>Vitre de fenêtre : pas d'essuie-glace, texture plus petite, gouttes qui sèchent et coulent.</summary>
+        public void ConfigureWindow(int textureWidth, float drops, float dry, float updates)
+        {
+            wipers = new Transform[0]; width = textureWidth; dropsPerSecond = drops; dryPerSecond = dry; updatesPerSecond = updates;
         }
 
         private void Awake()
@@ -119,6 +127,7 @@ namespace LastEvidence
             if (timer < 1f / updatesPerSecond) return;
             timer = 0f;
 
+            if (dryPerSecond > 0f) Dry(1f / updatesPerSecond);
             while (pendingDrops >= 1f) { AddDrop(); pendingDrops -= 1f; }
             for (int w = 0; w < (wipers != null ? wipers.Length : 0); w++)
             {
@@ -130,6 +139,29 @@ namespace LastEvidence
                 maxSeen[w] = Mathf.Max(maxSeen[w], a);
             }
             Upload();
+        }
+
+        /// <summary>Séchage et ruissellement (vitre) : l'eau s'estompe, les grosses gouttes descendent d'un pixel.</summary>
+        private void Dry(float dt)
+        {
+            float loss = dryPerSecond * dt;
+            for (int y = 0; y < height; y++)
+                for (int x = 0; x < width; x++)
+                {
+                    int k = y * width + x;
+                    float v = water[k];
+                    if (v <= 0f) continue;
+                    if (v > 0.9f && v < 1.5f && y > 0 && random.NextDouble() < 0.12)
+                    {
+                        // La goutte glisse vers le bas en laissant une traînée plus fine.
+                        int below = k - width;
+                        water[below] = Mathf.Max(water[below], v);
+                        water[k] = v * 0.55f;
+                        continue;
+                    }
+                    v -= loss;
+                    water[k] = v < 0.08f ? 0f : v;
+                }
         }
 
         private void AddDrop()

@@ -11,10 +11,12 @@ namespace LastEvidence
         // Introduction cinématique (ajoutés en fin d'énumération : l'ordre sert aux clips de remplacement).
         Thunder, PhoneRing, PhonePickup, RadioSquelch, DoorSlam, LockClick, Keys,
         // Mode histoire.
-        GlassBreak
+        GlassBreak,
+        // Salon (scène 1) : bris de céramique, impacts selon la matière, clic de télécommande.
+        CeramicBreak, ImpactWood, ImpactMetal, ImpactSoft, ImpactCeramic, RemoteClick
     }
 
-    public enum AmbienceType { Rain, Wind, Clock, Hum, Music, Engine, RadioStatic, Tension, Wipers }
+    public enum AmbienceType { Rain, Wind, Clock, Hum, Music, Engine, RadioStatic, Tension, Wipers, Scrape, MouseSteps, Servo }
 
     /// <summary>
     /// Gestion centralisée du son : effets 2D, musique, et volumes par catégorie
@@ -115,7 +117,10 @@ namespace LastEvidence
         }
 
         /// <summary>Joue un effet spatialisé (3D) à une position du monde.</summary>
-        public void PlaySfxAt(SfxType type, Vector3 position, float volume = 1f)
+        public void PlaySfxAt(SfxType type, Vector3 position, float volume = 1f) => PlaySfxAt(type, position, volume, 1f);
+
+        /// <summary>Effet 3D avec hauteur (pitch) : chaque tiroir, chaque matière garde un son qui lui est propre.</summary>
+        public void PlaySfxAt(SfxType type, Vector3 position, float volume, float pitch)
         {
             if (SaveManager.IsRestoring) return;
             var go = new GameObject("Sfx3D_" + type);
@@ -128,8 +133,9 @@ namespace LastEvidence
             src.rolloffMode = AudioRolloffMode.Linear;
             src.volume = volume * SfxVolumeFactor;
             src.outputAudioMixerGroup = sfxGroup;
+            src.pitch = pitch;
             src.Play();
-            Destroy(go, src.clip.length + 0.1f);
+            Destroy(go, src.clip.length / Mathf.Max(0.1f, pitch) + 0.1f);
         }
 
         public void PlayMusic(AmbienceType type = AmbienceType.Music)

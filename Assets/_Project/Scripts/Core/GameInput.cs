@@ -24,7 +24,10 @@ namespace LastEvidence
         public static InputAction Run { get; private set; }
         public static InputAction Crouch { get; private set; }
         public static InputAction Interact { get; private set; }
+        /// <summary>Allumer / éteindre la torche sortie (clic droit, gâchette gauche).</summary>
         public static InputAction Flashlight { get; private set; }
+        /// <summary>Sortir / ranger la torche (F). En VR : poignée gauche, main à la ceinture.</summary>
+        public static InputAction FlashlightHolster { get; private set; }
         public static InputAction Inventory { get; private set; }
         public static InputAction Journal { get; private set; }
         public static InputAction Examine { get; private set; }
@@ -60,7 +63,7 @@ namespace LastEvidence
             get
             {
                 EnsureCreated();
-                return new[] { Interact, Run, Crouch, Flashlight, Inventory, Journal, Examine };
+                return new[] { Interact, Run, Crouch, FlashlightHolster, Flashlight, Inventory, Journal, Examine };
             }
         }
 
@@ -93,8 +96,9 @@ namespace LastEvidence
             Interact.AddBinding("<XRController>{RightHand}/{TriggerButton}");
             // Le bouton de poignée droit permet aussi de « prendre » / interagir (geste naturel en VR).
             Interact.AddBinding("<XRController>{RightHand}/{GripButton}");
-            Flashlight = player.AddAction("Flashlight", InputActionType.Button, "<Keyboard>/f");
+            Flashlight = player.AddAction("Flashlight", InputActionType.Button, "<Mouse>/rightButton");
             Flashlight.AddBinding("<XRController>{LeftHand}/{TriggerButton}");
+            FlashlightHolster = player.AddAction("FlashlightHolster", InputActionType.Button, "<Keyboard>/f");
             Inventory = player.AddAction("Inventory", InputActionType.Button, "<Keyboard>/tab");
             Inventory.AddBinding("<XRController>{RightHand}/{PrimaryButton}");
             Journal = player.AddAction("Journal", InputActionType.Button, "<Keyboard>/j");

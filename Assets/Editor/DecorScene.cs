@@ -21,7 +21,7 @@ namespace LastEvidence.EditorTools
     /// Relançable : le nouveau décor (« Decor_Nouveau ») est reconstruit à chaque fois.
     /// La scène MainMenu (intro, menu) et la scène Ending ne sont pas touchées.
     /// </summary>
-    public static class DecorScene
+    public static partial class DecorScene
     {
         private const string Scene = "Assets/_Project/Scenes/Investigation.unity";
         private const string DossierMaillages = "Assets/Art/Decor/Maillages";
@@ -37,6 +37,7 @@ namespace LastEvidence.EditorTools
         public static void Amenager()
         {
             journal.Clear();
+            salonOk = true;
             alea = new System.Random(42);
             var scene = EditorSceneManager.OpenScene(Scene, OpenSceneMode.Single);
             env = scene.GetRootGameObjects().First(g => g.name == "Environment").transform;
@@ -61,7 +62,7 @@ namespace LastEvidence.EditorTools
             Surveillance();
             PieceSecrete();
 
-            bool ok = Verifier(scene, reference);
+            bool ok = Verifier(scene, reference) & salonOk;
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
             File.WriteAllLines("Tools/decor_scene.txt", journal);
@@ -86,7 +87,12 @@ namespace LastEvidence.EditorTools
             {
                 var m = kv.Key;
                 if (m == null) { journal.Add("✗ objet du jeu supprimé"); ok = false; continue; }
-                if ((m.transform.position - kv.Value.pos).sqrMagnitude > 1e-6f) { journal.Add($"✗ objet du jeu déplacé : {m.name}"); deplaces++; ok = false; }
+                if ((m.transform.position - kv.Value.pos).sqrMagnitude > 1e-6f)
+                {
+                    if (DeplacementsAutorises.TryGetValue(m.name, out var raison) && (m.transform.position - kv.Value.pos).magnitude < 0.15f)
+                        journal.Add($"• objet du jeu déplacé volontairement : {m.name} ({raison})");
+                    else { journal.Add($"✗ objet du jeu déplacé : {m.name}"); deplaces++; ok = false; }
+                }
                 if (m.gameObject.activeInHierarchy != kv.Value.actif) { journal.Add($"✗ objet du jeu activé/désactivé : {m.name}"); ok = false; }
                 if (m.transform.IsChildOf(ancien)) { journal.Add($"✗ objet du jeu rangé par erreur : {m.name}"); ok = false; }
             }
@@ -310,12 +316,15 @@ namespace LastEvidence.EditorTools
 
             // Banc → canapé contre le mur est (face vers l'ouest). Fenêtre est à z = 5,5 : le canapé reste entre z = 1,6 et 4,4.
             Ranger(Trouver(zone, "Bench"));
-            Poser("sofa_03", z, new Vector3(5.9f - 0.925f / 2f, 0f, 3.0f), 90f);
+            // Salon : le canapé fait face à la télévision (mur sud), voir DecorScene.Salon.cs.
+            mobilierSalon.Clear();
+            mobilierSalon.Add(Poser("sofa_03", z, new Vector3(3.9f, 0f, 2.85f + 0.925f / 2f), 0f));
 
             // Comptoir d'accueil → commode ancienne. Sa façade (z = 4,90) est juste derrière la façade du tiroir interactif (z = 4,88),
             // qui reste en place avec la carte de visite : il s'ouvre toujours de 0,4 m vers le joueur.
             Ranger(Trouver(zone, "ReceptionDesk"));
             var commode = Poser("vintage_wooden_drawer_01", z, new Vector3(-3f, 0f, 4.905f + 1.007f / 2f), 0f);
+            mobilierSalon.Add(commode);
             float dessus = DecorAssets.BoundsDe(commode).max.y;
             Poser("potted_plant_04", z, new Vector3(-3.55f, dessus, 5.45f), 20f);
             Poser("ceramic_vase_02", z, new Vector3(-2.35f, dessus, 5.5f), 0f);
@@ -325,8 +334,10 @@ namespace LastEvidence.EditorTools
             Ranger(Trouver(zone, "Plant"));
 
             // Tableau au mur ouest, entre l'entrée et le tableau d'affichage.
-            Poser("fancy_picture_frame_01", z, new Vector3(-5.9f + 0.011f, 1.35f, 1.55f), -90f);
+            // Centre à 1,6 m, devant le papier peint du salon (8 mm).
+            Poser("fancy_picture_frame_01", z, new Vector3(-5.9f + 0.008f + 0.011f + 0.005f, 1.6f - 0.464f / 2f, 1.55f), -90f);
             journal.Add("hall : canapé, commode d'accueil (tiroir conservé), plante, vase, tableau");
+            Salon(zone, z);
         }
 
         // ================================================================== Bureau

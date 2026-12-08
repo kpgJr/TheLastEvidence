@@ -44,6 +44,8 @@ namespace LastEvidence
 
         private Transform holder;
         private bool wasMoving, released;
+        private Vector3 spawnPos;
+        private Quaternion spawnRot;
         private float settleCheck;
 
         public void Configure(string name, bool isFurniture, bool kinematicUntilTaken = false, float distance = 0.55f)
@@ -54,6 +56,7 @@ namespace LastEvidence
         protected virtual void Awake()
         {
             Body = GetComponent<Rigidbody>();
+            spawnPos = transform.position; spawnRot = transform.rotation;
             Body.interpolation = RigidbodyInterpolation.Interpolate;
             if (kinematicUntilGrabbed) Body.isKinematic = true;
             if (furniture) Body.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
@@ -71,7 +74,12 @@ namespace LastEvidence
 
         protected override string GetAvailablePrompt()
         {
-            if (IsHeld) return furniture ? $"Lâcher : {displayName}" : $"Poser : {displayName}";
+            if (IsHeld)
+            {
+                string action = GetComponent<IHeldAction>() is IHeldAction h && !string.IsNullOrEmpty(h.HeldActionPrompt)
+                    ? $"   {GameInput.GetKeyboardDisplay(GameInput.Examine)} : {h.HeldActionPrompt}" : "";
+                return (furniture ? $"Lâcher : {displayName}" : $"Poser : {displayName}") + action;
+            }
             if (!GrabEnabled) return string.Empty;
             return furniture ? $"Déplacer : {displayName}" : $"Prendre : {displayName}";
         }
@@ -89,6 +97,7 @@ namespace LastEvidence
         {
             var paper = GetComponent<ReadablePaper>();
             if (paper != null) { paper.Read(); return; }
+            if (GetComponent<IHeldAction>() != null) return; // l'objet gère lui-même la touche d'examen quand il est tenu
             if (IsHeld) GrabController.Ensure(player)?.Flip(this);
         }
 
@@ -149,7 +158,9 @@ namespace LastEvidence
 
         public string CaptureState()
         {
-            if (!WasGrabbed && !wasMoving) return string.Empty; // jamais déplacé : position d'origine
+            // Jamais déplacé (ni pris, ni bousculé, ni poussé) : position d'origine.
+            bool moved = (transform.position - spawnPos).sqrMagnitude > 0.0001f || Quaternion.Angle(transform.rotation, spawnRot) > 1f;
+            if (!WasGrabbed && !wasMoving && !moved) return string.Empty;
             Vector3 p = transform.position; Quaternion q = transform.rotation;
             return string.Join(";", Array.ConvertAll(new[] { p.x, p.y, p.z, q.x, q.y, q.z, q.w }, f => f.ToString("R", CultureInfo.InvariantCulture)));
         }
@@ -170,5 +181,11 @@ namespace LastEvidence
             Body.angularVelocity = Vector3.zero;
             Body.Sleep();
         }
+    }
+
+    /// <summary>Objet tenu qui a sa propre action (touche d'examen R / X) : par exemple le bouton de la télécommande.</summary>
+    public interface IHeldAction
+    {
+        string HeldActionPrompt { get; }
     }
 }

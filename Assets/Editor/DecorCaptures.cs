@@ -102,6 +102,44 @@ namespace LastEvidence.EditorTools
             ("Zoom_ChaiseVictor", new Vector3(-1.6f, 1.7f, 15.6f), new Vector3(-3f, 0.5f, 14.3f)),
         };
 
+        /// <summary>Vues du salon (scène 1) : entrée, salon, salle à manger, mur nord, plafond.</summary>
+        public static readonly (string nom, Vector3 pos, Vector3 cible)[] VuesSalon =
+        {
+            ("Salon_Entree", new Vector3(0, 1.6f, 0.6f), new Vector3(0f, 1.3f, 7f)),
+            ("Salon_Est", new Vector3(-1.5f, 1.6f, 4.5f), new Vector3(5.9f, 1.2f, 2.5f)),
+            ("Salon_Ouest", new Vector3(2f, 1.6f, 4f), new Vector3(-5.9f, 1.2f, 2f)),
+            ("Salon_Nord", new Vector3(1f, 1.6f, 1.2f), new Vector3(1f, 1.4f, 7.9f)),
+            ("Salon_Sud", new Vector3(0f, 1.6f, 6.5f), new Vector3(-1f, 1.3f, 0f)),
+            ("Salon_Lustre", new Vector3(-2.2f, 1.5f, 2.2f), new Vector3(0f, 2.4f, 3.8f)),
+            ("Zoom_TableauSud", new Vector3(-3f, 1.6f, 1.3f), new Vector3(-3f, 1.6f, 0.1f)),
+            ("Zoom_Tele", new Vector3(3.9f, 1.2f, 2.4f), new Vector3(3.9f, 0.6f, 0.3f)),
+            ("Zoom_Horloge", new Vector3(2.8f, 1.8f, 7.35f), new Vector3(2.8f, 1.8f, 7.9f)),
+            ("Zoom_Commode", new Vector3(-3f, 1.3f, 3.4f), new Vector3(-3f, 0.7f, 5.2f)),
+            ("Zoom_FenetreEst", new Vector3(4.2f, 1.65f, 4.6f), new Vector3(6.2f, 1.55f, 5.6f)),
+            ("Zoom_FenetreOuest", new Vector3(-4.3f, 1.65f, 5.6f), new Vector3(-6.2f, 1.55f, 6.4f)),
+            ("Zoom_Camera", new Vector3(3.6f, 1.9f, 5.2f), new Vector3(5.6f, 2.55f, 7.45f)),
+            ("Zoom_Bibliotheque", new Vector3(-0.3f, 1.5f, 5.9f), new Vector3(-0.3f, 1.0f, 7.9f)),
+            ("Zoom_SalleAManger", new Vector3(-1.0f, 1.7f, 4.0f), new Vector3(-2.8f, 0.6f, 2.2f)),
+        };
+
+        public static void Salon()
+        {
+            Directory.CreateDirectory("Captures/Salon");
+            EditorSceneManager.OpenScene("Assets/_Project/Scenes/Investigation.unity", OpenSceneMode.Single);
+            var cam = new GameObject("CamCapture").AddComponent<Camera>();
+            cam.fieldOfView = 80; cam.nearClipPlane = 0.05f;
+            cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = Color.black;
+            foreach (var v in VuesSalon)
+            {
+                cam.transform.position = v.pos;
+                cam.transform.LookAt(v.cible);
+                var t = Photo(cam);
+                File.WriteAllBytes($"Captures/Salon/{v.nom}.png", t.EncodeToPNG());
+                Object.DestroyImmediate(t);
+            }
+            Object.DestroyImmediate(cam.gameObject);
+        }
+
         public static void PiecesAvant() => Pieces("Avant");
         public static void PiecesApres() => Pieces("Apres");
 

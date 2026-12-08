@@ -190,6 +190,47 @@ namespace LastEvidence
                         return s;
                     }, 61);
                 }
+                case SfxType.CeramicBreak:
+                {
+                    // Choc mat (céramique épaisse) puis morceaux qui roulent : plus grave et plus sec que le verre.
+                    float[] offsets = { 0f, 0.05f, 0.11f, 0.18f, 0.27f, 0.36f, 0.5f };
+                    float[] freqs = { 2300f, 3100f, 1900f, 2700f, 3500f, 2100f, 2900f };
+                    float lp = 0;
+                    return Make("ceramic_break", 0.8f, (t, i, r) =>
+                    {
+                        lp += (Noise(r) - lp) * 0.35f;
+                        float s = lp * 1.6f * Mathf.Exp(-t * 30f);
+                        for (int k = 0; k < offsets.Length; k++)
+                            if (t >= offsets[k]) s += (Sine(freqs[k], t) * 0.12f + Noise(r) * 0.06f) * Mathf.Exp(-(t - offsets[k]) * 35f);
+                        return s;
+                    }, 67);
+                }
+                case SfxType.ImpactWood:
+                {
+                    float lp = 0;
+                    return Make("impact_wood", 0.18f, (t, i, r) =>
+                    {
+                        lp += (Noise(r) - lp) * 0.25f;
+                        return (lp * 1.2f + Sine(180, t) * 0.5f + Sine(410, t) * 0.25f) * Mathf.Exp(-t * 32f);
+                    }, 71);
+                }
+                case SfxType.ImpactMetal:
+                    return Make("impact_metal", 0.5f, (t, i, r) =>
+                        (Sine(1320, t) * 0.35f + Sine(2210, t) * 0.25f + Sine(3470, t) * 0.12f) * Mathf.Exp(-t * 9f) + Noise(r) * 0.3f * Mathf.Exp(-t * 80f), 73);
+                case SfxType.ImpactSoft:
+                {
+                    float lp = 0;
+                    return Make("impact_soft", 0.16f, (t, i, r) =>
+                    {
+                        lp += (Noise(r) - lp) * 0.06f;
+                        return (lp * 2.5f + Sine(70, t) * 0.4f) * Mathf.Exp(-t * 28f);
+                    }, 79);
+                }
+                case SfxType.ImpactCeramic:
+                    return Make("impact_ceramic", 0.3f, (t, i, r) =>
+                        (Sine(1850, t) * 0.3f + Sine(2950, t) * 0.18f) * Mathf.Exp(-t * 18f) + Noise(r) * 0.35f * Mathf.Exp(-t * 90f), 83);
+                case SfxType.RemoteClick:
+                    return Make("remote_click", 0.05f, (t, i, r) => (Noise(r) * 0.4f + Sine(2400, t) * 0.2f) * Mathf.Exp(-t * 150f), 89);
                 default:
                     return Make("silence", 0.05f, (t, i, r) => 0);
             }
@@ -282,6 +323,33 @@ namespace LastEvidence
                         return lp * 0.25f * env * env + thunk;
                     }, 67);
                 }
+                case AmbienceType.Scrape:
+                {
+                    // Frottement d'un pied de meuble sur le parquet : bruit filtré granuleux (boucle, volume réglé par la vitesse).
+                    float lp = 0, lp2 = 0;
+                    return Make("scrape", 2f, (t, i, r) =>
+                    {
+                        lp += (Noise(r) - lp) * 0.22f;
+                        lp2 += (lp - lp2) * 0.5f;
+                        float grain = 0.7f + 0.3f * Mathf.Sin(2 * Mathf.PI * 23f * t) * Mathf.Sin(2 * Mathf.PI * 3f * t);
+                        float chatter = r.NextDouble() < 0.004 ? Noise(r) * 0.4f : 0f;
+                        return (lp2 * 0.9f * grain + chatter) * 0.8f;
+                    }, 97);
+                }
+                case AmbienceType.MouseSteps:
+                    // Petites pattes sur le parquet : clics secs et rapides, irréguliers (boucle de 1 s).
+                    return Make("mouse_steps", 1f, (t, i, r) =>
+                    {
+                        float pas = (t * 22f) % 1f;            // ~22 appuis par seconde (4 pattes)
+                        float jitter = (float)(r.NextDouble() * 0.15);
+                        float clic = Mathf.Exp(-Mathf.Max(0f, pas - jitter) * 90f);
+                        return (Noise(r) * 0.5f + Sine(3200, t) * 0.2f) * clic * 0.6f;
+                    }, 101);
+                case AmbienceType.Servo:
+                    // Moteur de caméra de surveillance : bourdonnement aigu légèrement modulé.
+                    return Make("servo", 1f, (t, i, r) =>
+                        (Sine(410, t) * 0.18f + Sine(820, t) * 0.08f + Mathf.Sign(Sine(205, t)) * 0.04f + Noise(r) * 0.03f)
+                        * (0.85f + 0.15f * Sine(6f, t)), 103);
                 default:
                     return Make("silence", 1f, (t, i, r) => 0);
             }

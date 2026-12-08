@@ -72,6 +72,17 @@ namespace LastEvidence.EditorTools
             { "binder_notebook", new Vector3(0.584f, 0.025f, 0.200f) },
             { "standing_picture_frame_01", new Vector3(0.201f, 0.250f, 0.100f) },
             { "hanging_picture_frame_01", new Vector3(0.594f, 0.841f, 0.016f) },
+            // Salon de la maison (scène 1)
+            { "Chandelier_03", new Vector3(0.780f, 1.041f, 0.785f) },
+            { "Ottoman_01", new Vector3(0.885f, 0.624f, 0.621f) },
+            { "dining_table", new Vector3(2.256f, 0.877f, 1.390f) },
+            { "dining_chair_02", new Vector3(0.434f, 0.973f, 0.576f) },
+            { "modern_coffee_table_01", new Vector3(1.202f, 0.390f, 0.600f) },
+            { "fancy_picture_frame_02", new Vector3(0.661f, 0.771f, 0.089f) },
+            { "wooden_display_shelves_01", new Vector3(1.078f, 1.556f, 0.372f) },
+            { "small_plastic_torch", new Vector3(0.100f, 0.055f, 0.227f) },
+            { "security_camera_01", new Vector3(0.170f, 0.286f, 0.554f) },
+            { "street_rat", new Vector3(0.032f, 0.034f, 0.148f) },
         };
 
         /// <summary>Petits objets : textures limitées à 1K.</summary>
@@ -81,7 +92,7 @@ namespace LastEvidence.EditorTools
             "wine_bottles_01", "book_encyclopedia_set_01", "plastic_crate_03", "plastic_bottle_gallon", "potted_plant_04", "power_box_01",
             "wall_clock", "brass_vase_03", "ceramic_vase_01", "concrete_cat_statue", "horse_statue_01", "magnifying_glass_01",
             "binder_notebook", "standing_picture_frame_01", "classic_laptop", "boombox", "korean_public_payphone_01",
-            "marble_bust_01",
+            "marble_bust_01", "small_plastic_torch", "security_camera_01", "street_rat",
         };
 
         /// <summary>Matériaux répétés dans les pièces : GPU Instancing.</summary>
@@ -395,8 +406,12 @@ namespace LastEvidence.EditorTools
             Vector3 taille = m * mi.globalScale;
 
             int tris = AssetDatabase.LoadAllAssetsAtPath(fbx).OfType<Mesh>().Sum(m => (int)Enumerable.Range(0, m.subMeshCount).Sum(s => (long)m.GetIndexCount(s)) / 3);
+            // Modèles lourds (plus de 10 000 triangles) : niveaux de détail générés à l'import (Mesh LOD d'Unity 6),
+            // choisis automatiquement selon la taille à l'écran. Le modèle complet n'est dessiné que de près.
+            bool lod = tris > 10000;
+            if (mi.generateMeshLods != lod) { mi.generateMeshLods = lod; mi.SaveAndReimport(); }
             rapport.Add($"{id,-30} mesuré {taille.x:0.00} × {taille.y:0.00} × {taille.z:0.00} m | attendu {attendu.x:0.00} × {attendu.y:0.00} × {attendu.z:0.00} | " +
-                        $"échelle {mi.globalScale:0.###}{(redresser ? " | redressé" : "")} | {tris} triangles | emplacements : {string.Join(", ", slots)}");
+                        $"échelle {mi.globalScale:0.###}{(redresser ? " | redressé" : "")} | {tris} triangles{(lod ? " (LOD)" : "")} | emplacements : {string.Join(", ", slots)}");
         }
 
         /// <summary>Modèles à redresser (−90° en X) dans leur prefab, déterminés à la préparation.</summary>
@@ -406,7 +421,7 @@ namespace LastEvidence.EditorTools
         private static readonly HashSet<string> Retournes = new HashSet<string>
         {
             "modern_arm_chair_01", "plastic_bottle_gallon", "plastic_monobloc_chair_01", "sofa_03", "painted_wooden_chair_01",
-            "concrete_cat_statue", "horse_statue_01", "marble_bust_01",
+            "concrete_cat_statue", "horse_statue_01", "marble_bust_01", "Chandelier_03", "dining_chair_02", "modern_coffee_table_01", "street_rat",
         };
 
         /// <summary>Échelle imposée quand les dimensions Poly Haven ne décrivent pas la pose du modèle (horloge, boîtier, bras articulé).</summary>
@@ -467,6 +482,26 @@ namespace LastEvidence.EditorTools
             if (Redresses.TryGetValue(id, out bool aRedresser) && aRedresser) inst.transform.localRotation = Quaternion.Euler(Retournes.Contains(id) ? 90f : -90f, 0f, 0f);
             var b = BoundsDe(inst);
             inst.transform.localPosition = new Vector3(-b.center.x, -b.min.y, -b.center.z);
+            // Horloge murale : le FBX n'a qu'un emplacement de matériau, la vitre (2e sous-maillage) recevait donc la texture
+            // du cadran et le masquait. On lui donne un verre clair presque invisible.
+            if (id == "wall_clock")
+            {
+                var r = inst.GetComponentsInChildren<MeshRenderer>().FirstOrDefault(x => x.name == "wall_clock");
+                var mats = r != null ? r.sharedMaterials : new Material[0];
+                if (mats.Length > 1)
+                {
+                    var verre = Materiau("wall_clock_glass");
+                    verre.shader = Shader.Find("Universal Render Pipeline/Lit");
+                    Transparent(verre);
+                    verre.SetColor("_BaseColor", new Color(0.9f, 0.95f, 1f, 0.08f));
+                    verre.SetFloat("_Smoothness", 0.9f);
+                    verre.SetFloat("_EnvironmentReflections", 0f);
+                    verre.EnableKeyword("_ENVIRONMENTREFLECTIONS_OFF");
+                    EditorUtility.SetDirty(verre);
+                    mats[1] = verre;
+                    r.sharedMaterials = mats;
+                }
+            }
 
             var col = racine.AddComponent<BoxCollider>();
             col.center = new Vector3(0, b.size.y / 2, 0);

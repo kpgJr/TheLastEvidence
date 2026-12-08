@@ -114,6 +114,40 @@ Les trois photos du détective (cadre mural, cadre sur le bureau, cadre sur l'é
 
 La sonnerie, le décrochage, la radio et le verre brisé sont **synthétisés par le code** (`ProceduralAudio.cs`) : aucun fichier tiers.
 
+## Salon de la maison, scène 1 (branche `feature/mode-histoire`)
+
+Hall de la scène `Investigation`, habillé par `Assets/Editor/DecorScene.Salon.cs`. Assets **[Poly Haven](https://polyhaven.com)**, licence **CC0**, téléchargés en **FBX 2K** par `Tools/telecharger_assets.py salon` (mêmes assets que les ZIP fournis, voir `Tools/inventaire_zips.md`). Liste complète : `Tools/polyhaven_credits_salon.csv`.
+
+### Modèles
+
+| Asset Poly Haven | Utilisé pour | Auteur(s) | Licence |
+|---|---|---|---|
+| [Chandelier 03](https://polyhaven.com/a/Chandelier_03) | Lustre | Kirill Sannikov | CC0 |
+| [Ottoman 01](https://polyhaven.com/a/Ottoman_01) | Pouf | Caspian Fortune | CC0 |
+| [Dining Table](https://polyhaven.com/a/dining_table) | Table à manger | Aron Łyczek | CC0 |
+| [Dining Chair 02](https://polyhaven.com/a/dining_chair_02) | 4 chaises | James Ray Cock | CC0 |
+| [Modern Coffee Table 01](https://polyhaven.com/a/modern_coffee_table_01) | Table basse | Amin | CC0 |
+| [Fancy Picture Frame 02](https://polyhaven.com/a/fancy_picture_frame_02) | Tableau du mur est | Rob Tuytel, Rico Cilliers | CC0 |
+| [Wooden Display Shelves 01](https://polyhaven.com/a/wooden_display_shelves_01) | Étagères cubiques (3 tiroirs) | James Ray Cock | CC0 |
+| [Small Plastic Torch](https://polyhaven.com/a/small_plastic_torch) | Torche du joueur | Abiyyu Panggalih | CC0 |
+| [Security Camera 01](https://polyhaven.com/a/security_camera_01) | Caméra de surveillance | Alexander Otterbeck, Yann Kervran | CC0 |
+| [Street Rat](https://polyhaven.com/a/street_rat) | Souris (réduite à 15 cm) | Sean Buckley | CC0 |
+
+Réutilisés (déjà crédités plus haut) : `wall_clock` (nouvelle horloge), `mid_century_lounge_chair`, `sofa_03`, `vintage_wooden_drawer_01`, `wooden_bookshelf_worn`, `Television_01`, `book_encyclopedia_set_01`, `horse_statue_01`, `concrete_cat_statue`, `marble_bust_01`, `brass_vase_03`, `ceramic_vase_01/02`, `binder_notebook`, `fancy_picture_frame_01`, `hanging_picture_frame_01`, `plank_flooring_02`, textures `decrepit_wallpaper` (papier peint) et `dark_paneled_wood` (lambris).
+
+### Fenêtres
+
+La rue de nuit derrière les fenêtres (`Assets/Art/Decor/Ciels/Fenetre_Rue_Est.png`, `..._Ouest.png`) est un recadrage de l'HDRI **Cobblestone Street Night** (Greg Zaal, Jenelle van Heerden, CC0), déjà crédité plus haut. Les gouttes (`WindshieldRain.cs`, mode vitre) et la pluie (particules) sont créées par le code.
+
+### Voix et sons
+
+- **Voix du détective JR à la télévision** (`Assets/_Project/Audio/Voice/tv_detective_jr.wav`) : synthèse vocale **[Piper](https://github.com/rhasspy/piper)** (licence MIT), voix `fr_FR-tom-medium` (jeu de données « tom », dépôt Hugging Face `rhasspy/piper-voices` ; **licence du modèle de voix à vérifier** dans sa fiche `MODEL_CARD`, comme pour les voix de l'intro), générée par `Tools/generate_voices.py` avec un filtre « haut-parleur de télé ». Texte écrit pour le projet.
+- Frottement des meubles, petits pas de la souris, moteur de la caméra, chocs (bois, métal, céramique, tissu), céramique brisée et clic de télécommande : **synthétisés par le code** (`ProceduralAudio.cs`).
+
+### Créés pour le projet
+
+Clé du bureau (maillage généré), télécommande, interrupteur du lustre, ombres portées des tableaux (`Ombre_Cadre.png`), châssis des fenêtres : générés par l'outil d'éditeur, sans asset tiers. La photo à l'écran de la télé est un recadrage de `Affiche.png`.
+
 ## Polices (branche `menu-affiche`)
 
 | Police | Auteur(s) | Licence |

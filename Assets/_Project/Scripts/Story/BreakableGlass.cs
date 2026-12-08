@@ -13,19 +13,23 @@ namespace LastEvidence
         [SerializeField] private float breakSpeed = 2.2f;
         [SerializeField] private int shardCount = 14;
         [SerializeField] private Material shardMaterial;
+        [Tooltip("Son du bris : verre (tintements aigus) ou céramique (choc mat, morceaux).")]
+        [SerializeField] private SfxType breakSound = SfxType.GlassBreak;
 
         public bool IsBroken { get; private set; }
         private Vector3 brokenAt;
         private static Mesh shardMesh;
 
-        public void Configure(Material material, float speed = 2.2f, int shards = 14)
+        public void Configure(Material material, float speed = 2.2f, int shards = 14, SfxType sound = SfxType.GlassBreak)
         {
-            shardMaterial = material; breakSpeed = speed; shardCount = shards;
+            shardMaterial = material; breakSpeed = speed; shardCount = shards; breakSound = sound;
         }
+
+        public SfxType BreakSound => breakSound;
 
         private void OnCollisionEnter(Collision collision)
         {
-            if (IsBroken || StorySaveManager.IsRestoring) return;
+            if (IsBroken || StorySaveManager.IsRestoring || SaveManager.IsRestoring) return;
             var g = GetComponent<GrabbableObject>();
             if (g != null && g.IsHeld) return; // tenu en main : on ne casse pas en frôlant le bureau
             if (collision.relativeVelocity.magnitude >= breakSpeed) Break(GetComponent<Rigidbody>().linearVelocity, true);
@@ -39,7 +43,7 @@ namespace LastEvidence
             brokenAt = transform.position;
             var bounds = new Bounds(transform.position, Vector3.one * 0.05f);
             foreach (var r in GetComponentsInChildren<Renderer>()) bounds.Encapsulate(r.bounds);
-            if (withSound) AudioManager.Instance?.PlaySfxAt(SfxType.GlassBreak, transform.position);
+            if (withSound) AudioManager.Instance?.PlaySfxAt(breakSound, transform.position);
             SpawnShards(bounds, velocity, withSound);
             gameObject.SetActive(false);
             StorySaveManager.RequestSave();

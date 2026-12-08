@@ -149,7 +149,7 @@ namespace LastEvidence.EditorTools
         }
 
         /// <summary>Meuble à tiroirs : MeshCollider sur le corps, un collider et un DrawerController par tiroir (façade vers −Z du prefab).</summary>
-        private static void Tiroirs(GameObject meuble, string corps, string prefixeTiroir, float course, string idBase)
+        internal static void Tiroirs(GameObject meuble, string corps, string prefixeTiroir, float course, string idBase)
         {
             Object.DestroyImmediate(meuble.GetComponent<BoxCollider>());
             var noeudCorps = meuble.GetComponentsInChildren<MeshFilter>().First(m => m.name == corps);
@@ -177,7 +177,7 @@ namespace LastEvidence.EditorTools
         ///  - s'il y a des étagères ouvertes, un fond et deux côtés.
         /// Remplace le MeshCollider non convexe du corps (coûteux, déconseillé sur Quest).
         /// </summary>
-        private static void CollidersSimples(GameObject meuble, Bounds corps, List<Bounds> tiroirs)
+        internal static void CollidersSimples(GameObject meuble, Bounds corps, List<Bounds> tiroirs)
         {
             var racine = new GameObject("Colliders").transform;
             racine.SetParent(meuble.transform, false);

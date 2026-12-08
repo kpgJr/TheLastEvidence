@@ -51,7 +51,7 @@ namespace LastEvidence
         {
             string K(UnityEngine.InputSystem.InputAction a) => GameInput.GetKeyboardDisplay(a);
             return $"{K(GameInput.Inventory)} Inventaire   {K(GameInput.Journal)} Journal   " +
-                   $"{K(GameInput.Flashlight)} Lampe   {K(GameInput.Examine)} Examiner   Échap Pause";
+                   $"{K(GameInput.FlashlightHolster)} Torche ({K(GameInput.Flashlight)} allumer)   {K(GameInput.Examine)} Examiner   Échap Pause";
         }
 
         private void OnEnable()

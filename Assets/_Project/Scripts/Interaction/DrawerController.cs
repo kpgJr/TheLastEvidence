@@ -19,6 +19,10 @@ namespace LastEvidence
         [SerializeField] private bool openAutomaticallyWhenAvailable;
         [SerializeField] private bool interactable = true;
         [SerializeField] private SfxType sound = SfxType.Drawer;
+        [Tooltip("Hauteur du son (1 = normale) : chaque tiroir a son propre bruit de glissement.")]
+        [SerializeField] private float soundPitch = 1f;
+
+        public float SoundPitch { get => soundPitch; set => soundPitch = value; }
         [SerializeField] private string flagOnOpen;
         [SerializeField] private string messageOnAutoOpen;
 
@@ -98,7 +102,7 @@ namespace LastEvidence
                 movingPart.localRotation = targetRot;
                 return;
             }
-            AudioManager.Instance?.PlaySfxAt(sound, transform.position);
+            AudioManager.Instance?.PlaySfxAt(sound, transform.position, 1f, soundPitch);
             anim = StartCoroutine(Animate(targetPos, targetRot));
         }
 

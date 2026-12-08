@@ -834,6 +834,8 @@ namespace LastEvidence.EditorTools
                     if (mf == null || mf.sharedMesh == null) continue;
                     var bb = r.bounds;
                     if (!zone.Contains(bb.center) || bb.size.x > 12.8f || bb.size.z > 8.8f || Chemin(r.transform).Contains("door_main")) continue;
+                    // Vu seulement par la porte : ni petits objets (livres, bibelots, vases, tiroirs), ni modèles lourds.
+                    if (Mathf.Max(bb.size.x, bb.size.y, bb.size.z) < 0.6f || mf.sharedMesh.GetIndexCount(0) / 3 > 12000) continue;
 
                     var go = new GameObject(r.name);
                     go.transform.SetParent(racine, false);

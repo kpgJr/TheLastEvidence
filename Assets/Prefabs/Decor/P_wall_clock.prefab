@@ -52,8 +52,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.320491, y: 0.32049105, z: 0.047223136}
-  m_Center: {x: 0, y: 0.16024552, z: 0}
+  m_Size: {x: 0.32050076, y: 0.32050082, z: 0.04723292}
+  m_Center: {x: 0, y: 0.16025041, z: 0}
 --- !u!1001 &6911947871002585257
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -68,11 +68,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 6eea05b0370668c719fbf352fbe60dce, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.16024552
+      value: 0.16025041
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 6eea05b0370668c719fbf352fbe60dce, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.02361153
+      value: 0.023611534
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 6eea05b0370668c719fbf352fbe60dce, type: 3}
       propertyPath: m_LocalRotation.w
@@ -126,6 +126,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 87
       objectReference: {fileID: 0}
+    - target: {fileID: 8030263320015430457, guid: 6eea05b0370668c719fbf352fbe60dce, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 9f8d928551e738a45a57387a355393b2, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
