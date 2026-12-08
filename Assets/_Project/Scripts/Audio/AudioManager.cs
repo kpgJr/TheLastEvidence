@@ -9,7 +9,9 @@ namespace LastEvidence
         Click, KeypadBeep, Success, Error, Locked, Pickup, Evidence, DoorOpen, DoorClose,
         Drawer, Switch, Footstep, Paper, Computer, Electric,
         // Introduction cinématique (ajoutés en fin d'énumération : l'ordre sert aux clips de remplacement).
-        Thunder, PhoneRing, PhonePickup, RadioSquelch, DoorSlam, LockClick, Keys
+        Thunder, PhoneRing, PhonePickup, RadioSquelch, DoorSlam, LockClick, Keys,
+        // Mode histoire.
+        GlassBreak
     }
 
     public enum AmbienceType { Rain, Wind, Clock, Hum, Music, Engine, RadioStatic, Tension, Wipers }

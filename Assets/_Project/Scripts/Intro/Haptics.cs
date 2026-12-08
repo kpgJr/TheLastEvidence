@@ -17,6 +17,13 @@ namespace LastEvidence
             if (bothHands) Send(XRNode.LeftHand, amplitude, duration);
         }
 
+        /// <summary>Impulsion sur une seule main (prise d'objet).</summary>
+        public static void PulseHand(bool rightHand, float amplitude, float duration)
+        {
+            if (!PlatformMode.IsVR) return;
+            Send(rightHand ? XRNode.RightHand : XRNode.LeftHand, amplitude, duration);
+        }
+
         private static void Send(XRNode node, float amplitude, float duration)
         {
             var device = InputDevices.GetDeviceAtXRNode(node);

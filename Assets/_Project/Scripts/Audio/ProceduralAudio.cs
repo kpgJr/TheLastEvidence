@@ -177,6 +177,19 @@ namespace LastEvidence
                         return s + Noise(r) * 0.04f * Mathf.Exp(-t * 10f);
                     }, 53);
                 }
+                case SfxType.GlassBreak:
+                {
+                    // Impact sec puis tintements aigus irréguliers (éclats qui retombent).
+                    float[] offsets = { 0f, 0.03f, 0.07f, 0.12f, 0.19f, 0.26f, 0.35f, 0.47f };
+                    float[] freqs = { 5200f, 6900f, 4300f, 7600f, 5800f, 8300f, 6400f, 4900f };
+                    return Make("glass_break", 0.9f, (t, i, r) =>
+                    {
+                        float s = Noise(r) * 0.8f * Mathf.Exp(-t * 45f);
+                        for (int k = 0; k < offsets.Length; k++)
+                            if (t >= offsets[k]) s += Sine(freqs[k], t) * 0.13f * Mathf.Exp(-(t - offsets[k]) * 22f);
+                        return s;
+                    }, 61);
+                }
                 default:
                     return Make("silence", 0.05f, (t, i, r) => 0);
             }

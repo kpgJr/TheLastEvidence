@@ -57,6 +57,49 @@ Les assets du dossier `Textures/` qui ne sont pas utilisés n'ont pas été impo
 - `portable_welding_cart` (hors sujet) ;
 - `garden_hose_wall_mounted_01` (extérieur).
 
+## Bureau du mode histoire (branche `feature/mode-histoire`)
+
+Assets **[Poly Haven](https://polyhaven.com)**, licence **CC0**. Ils sont téléchargés en **FBX 2K** (et non en glTF) par `Tools/telecharger_assets.py`, depuis l'API officielle de Poly Haven : l'import FBX est natif dans Unity, alors que le glTF exigerait un paquet de plus. La liste complète (auteurs, polygones) est dans `Tools/polyhaven_credits_histoire.csv`.
+
+### Modèles
+
+| Asset Poly Haven | Utilisé pour | Auteur(s) | Licence |
+|---|---|---|---|
+| [Wall Clock](https://polyhaven.com/a/wall_clock) | Horloge murale (aiguilles à l'heure réelle) | PierreB3D | CC0 |
+| [Korean Public Payphone 01](https://polyhaven.com/a/korean_public_payphone_01) | Téléphone mural (combiné détaché du maillage) | UM JOORIN | CC0 |
+| [Boombox](https://polyhaven.com/a/boombox) | Radio de police | Thomas Paul Mouilleron | CC0 |
+| [Classic Laptop](https://polyhaven.com/a/classic_laptop) | Ordinateur du bureau | Arrangemonk | CC0 |
+| [Drawer Cabinet](https://polyhaven.com/a/drawer_cabinet) | Meuble à tiroirs | Ulan Cabanilla | CC0 |
+| [Painted Wooden Chair 01](https://polyhaven.com/a/painted_wooden_chair_01) | Chaises déplaçables | Kuutti Siitonen | CC0 |
+| [Brass Vase 03](https://polyhaven.com/a/brass_vase_03) | Bibelot (étagère) | Rico Cilliers | CC0 |
+| [Ceramic Vase 01](https://polyhaven.com/a/ceramic_vase_01) | Bibelot (étagère) | James Ray Cock | CC0 |
+| [Concrete Cat Statue](https://polyhaven.com/a/concrete_cat_statue) | Bibelot (étagère) | Rico Cilliers, Riley Queen | CC0 |
+| [Horse Statue 01](https://polyhaven.com/a/horse_statue_01) | Bibelot (bibliothèque) | Rico Cilliers | CC0 |
+| [Marble Bust 01](https://polyhaven.com/a/marble_bust_01) | Buste (bibliothèque) | Rico Cilliers | CC0 |
+| [Magnifying Glass 01](https://polyhaven.com/a/magnifying_glass_01) | Loupe saisissable | Nazar Borodavka | CC0 |
+| [Binder Notebook](https://polyhaven.com/a/binder_notebook) | Dossier confidentiel lisible | DaDrood | CC0 |
+| [Standing Picture Frame 01](https://polyhaven.com/a/standing_picture_frame_01) | Cadres posés (photo du détective) | James Ray Cock | CC0 |
+| [Hanging Picture Frame 01](https://polyhaven.com/a/hanging_picture_frame_01) | Cadre mural (photo du détective) | James Ray Cock | CC0 |
+
+`lion_head` a été téléchargé puis écarté : 47 000 polygones pour un simple bibelot.
+
+### Textures et ciel
+
+| Asset Poly Haven | Utilisé pour | Auteur(s) | Licence |
+|---|---|---|---|
+| [Dark Paneled Wood](https://polyhaven.com/a/dark_paneled_wood) | Lambris du bureau | Dimitrios Savva | CC0 |
+| [Decrepit Wallpaper](https://polyhaven.com/a/decrepit_wallpaper) | Papier peint du bureau | Rob Tuytel | CC0 |
+| [Brown Leather](https://polyhaven.com/a/brown_leather) | Sièges de la voiture | Rob Tuytel | CC0 |
+| [Cobblestone Street Night](https://polyhaven.com/a/cobblestone_street_night) (HDRI) | Ciel de nuit de l'extérieur | Greg Zaal, Jenelle van Heerden | CC0 |
+
+### Photo du détective
+
+Les trois photos du détective (cadre mural, cadre sur le bureau, cadre sur l'étagère) sont des **recadrages de `Affiche.png`** (voir plus bas). Les matériaux `M_Portrait0-2` existants n'étaient que des couleurs unies.
+
+### Sons du bureau
+
+La sonnerie, le décrochage, la radio et le verre brisé sont **synthétisés par le code** (`ProceduralAudio.cs`) : aucun fichier tiers.
+
 ## Polices (branche `menu-affiche`)
 
 | Police | Auteur(s) | Licence |

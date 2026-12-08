@@ -56,6 +56,22 @@ namespace LastEvidence.EditorTools
             { "wooden_bookshelf_worn", new Vector3(1.374f, 2.063f, 0.581f) },
             { "modern_arm_chair_01", new Vector3(0.820f, 1.023f, 0.987f) },
             { "potted_plant_04", new Vector3(0.170f, 0.268f, 0.186f) },
+            // Mode histoire : bureau du détective (Tools/telecharger_assets.py)
+            { "wall_clock", new Vector3(0.320f, 0.320f, 0.047f) },
+            { "korean_public_payphone_01", new Vector3(0.401f, 0.740f, 0.301f) },
+            { "boombox", new Vector3(0.724f, 0.470f, 0.186f) },
+            { "classic_laptop", new Vector3(0.652f, 0.543f, 0.486f) },
+            { "drawer_cabinet", new Vector3(1.141f, 1.881f, 0.488f) },
+            { "painted_wooden_chair_01", new Vector3(0.432f, 0.956f, 0.540f) },
+            { "brass_vase_03", new Vector3(0.083f, 0.200f, 0.083f) },
+            { "ceramic_vase_01", new Vector3(0.205f, 0.401f, 0.206f) },
+            { "concrete_cat_statue", new Vector3(0.153f, 0.283f, 0.250f) },
+            { "horse_statue_01", new Vector3(0.164f, 0.220f, 0.108f) },
+            { "marble_bust_01", new Vector3(0.272f, 0.515f, 0.300f) },
+            { "magnifying_glass_01", new Vector3(0.132f, 0.272f, 0.027f) },
+            { "binder_notebook", new Vector3(0.584f, 0.025f, 0.200f) },
+            { "standing_picture_frame_01", new Vector3(0.201f, 0.250f, 0.100f) },
+            { "hanging_picture_frame_01", new Vector3(0.594f, 0.841f, 0.016f) },
         };
 
         /// <summary>Petits objets : textures limitées à 1K.</summary>
@@ -63,6 +79,9 @@ namespace LastEvidence.EditorTools
         {
             "Television_01", "fancy_picture_frame_01", "postcard_set_01", "office_notepads", "cigarette_case", "ceramic_vase_02",
             "wine_bottles_01", "book_encyclopedia_set_01", "plastic_crate_03", "plastic_bottle_gallon", "potted_plant_04", "power_box_01",
+            "wall_clock", "brass_vase_03", "ceramic_vase_01", "concrete_cat_statue", "horse_statue_01", "magnifying_glass_01",
+            "binder_notebook", "standing_picture_frame_01", "classic_laptop", "boombox", "korean_public_payphone_01",
+            "marble_bust_01",
         };
 
         /// <summary>Matériaux répétés dans les pièces : GPU Instancing.</summary>
@@ -94,6 +113,7 @@ namespace LastEvidence.EditorTools
         {
             "plank_flooring_02", "stone_block_wall", "beige_wall_001", "ceiling_interior",
             "dirty_carpet", "floor_tiles_06", "concrete_floor_worn_001",
+            "dark_paneled_wood", "decrepit_wallpaper", "brown_leather",
         };
 
         // ------------------------------------------------------------------ Textures
@@ -285,10 +305,18 @@ namespace LastEvidence.EditorTools
             if (alpha != null)
             {
                 // Verre (bouteilles, vitre de l'horloge) : transparent. Franges, étiquettes, lampadaire : découpe.
-                bool verre = prefixe == "wine_bottles_01" || prefixe == "vintage_grandfather_clock_01";
+                bool verre = prefixe == "wine_bottles_01" || prefixe == "vintage_grandfather_clock_01" || prefixe == "wall_clock_glass";
                 if (verre) Transparent(mat); else Decoupe(mat);
+                // Vitre sans texture couleur (horloge murale) : verre clair presque invisible, les aiguilles restent lisibles.
+                if (verre && diff == null)
+                {
+                    mat.SetColor("_BaseColor", new Color(0.9f, 0.95f, 1f, 0.08f));
+                    // Sans reflets du ciel (pièce sombre) : seuls les reflets des lampes restent.
+                    mat.SetFloat("_EnvironmentReflections", 0f);
+                    mat.EnableKeyword("_ENVIRONMENTREFLECTIONS_OFF");
+                }
             }
-            if (diff == null) Debug.LogWarning($"[Decor] {id} : pas de texture couleur pour l'emplacement « {slot} ».");
+            if (diff == null && alpha == null) Debug.LogWarning($"[Decor] {id} : pas de texture couleur pour l'emplacement « {slot} ».");
             return mat;
         }
 
@@ -330,8 +358,10 @@ namespace LastEvidence.EditorTools
             if (reimport) mi.SaveAndReimport();
 
             // Matériaux : chaque emplacement du FBX est remappé vers un matériau URP propre (aucun matériau rose).
-            var slots = AssetDatabase.LoadAllAssetsAtPath(fbx).OfType<Material>().Select(m => m.name).Distinct().ToList();
+            // Emplacements intégrés + emplacements déjà remappés (une fois remappés, ils ne sont plus des sous-assets du FBX).
             var existants = mi.GetExternalObjectMap();
+            var slots = AssetDatabase.LoadAllAssetsAtPath(fbx).OfType<Material>().Select(m => m.name)
+                .Concat(existants.Keys.Where(k => k.type == typeof(Material)).Select(k => k.name)).Distinct().ToList();
             foreach (var slot in slots)
             {
                 var mat = MateriauModele(id, slot);
@@ -365,7 +395,8 @@ namespace LastEvidence.EditorTools
         /// <summary>Modèles couchés dans l'autre sens : redressés à +90° en X (vérifié sur Captures/Prefabs).</summary>
         private static readonly HashSet<string> Retournes = new HashSet<string>
         {
-            "modern_arm_chair_01", "plastic_bottle_gallon", "plastic_monobloc_chair_01", "sofa_03",
+            "modern_arm_chair_01", "plastic_bottle_gallon", "plastic_monobloc_chair_01", "sofa_03", "painted_wooden_chair_01",
+            "concrete_cat_statue", "horse_statue_01", "marble_bust_01",
         };
 
         /// <summary>Échelle imposée quand les dimensions Poly Haven ne décrivent pas la pose du modèle (horloge, boîtier, bras articulé).</summary>

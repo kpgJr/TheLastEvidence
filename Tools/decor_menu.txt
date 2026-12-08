@@ -1,0 +1,34 @@
+surfaces : papier peint (decrepit_wallpaper) au-dessus d'un lambris (dark_paneled_wood) + cimaise, parquet, plafond
+retiré (remplacé) : Bureau_Plateau, Bureau_Corps
+Bureau : 6 tiroirs (course 0.30 m), corps en MeshCollider
+retiré (remplacé) : Lampe_Pied, Lampe_Bras, Lampe_Abat-jour
+lampe articulée : Spot + halo chauds à l'ampoule (-1.90; 1.47; 2.26), interrupteur sauvegardé
+retiré (remplacé) : Horloge_Cadran, Horloge_Cerclage, Aiguille_Heures, Aiguille_Minutes
+horloge murale (aiguilles à l'heure réelle), angles de repos h/m/s = 305° / 58° / 172°
+téléphone mural : combiné détaché du modèle (6388 triangles), cordon dynamique, sonnerie 3D
+saisissable : le verre (0.25 kg)
+saisissable : le verre (0.25 kg)
+buffet (dessus à 1.18 m) : radio de police allumable (grésillement + communications), deux verres
+MeubleTiroirs : 4 tiroirs (course 0.28 m), corps en MeshCollider
+meuble à tiroirs : étagères à 1.45, 1.76 m
+saisissable : le vase en laiton (1.2 kg)
+saisissable : le chat en béton (2.5 kg)
+saisissable : le vase en céramique (0.6 kg)
+saisissable : le portrait (0.4 kg)
+saisissable : la note (0.02 kg)
+retiré (remplacé) : Photo_Bureau_1, Photo_Bureau_2, Loupe_Cerclage, Loupe_Verre, Loupe_Manche, Appareil_Photo, Appareil_Objectif, Cendrier
+ordinateur portable : écran allumable (texte du dossier), lueur 1,3 m
+saisissable : le portrait (0.4 kg)
+photos du détective (recadrages de l'affiche) : mur (buste), bureau (visage), étagère (plan large)
+saisissable : le dossier confidentiel (0.6 kg)
+saisissable : la loupe (0.3 kg)
+saisissable : le verre (0.25 kg)
+saisissable : le mémo (0.02 kg)
+saisissable : les clés de voiture (0.08 kg)
+saisissable : le buste en marbre (3 kg)
+saisissable : le cheval cabré (1.5 kg)
+étagères : planches avec collider, buste et cheval sur la planche du haut
+saisissable : la chaise (5 kg, meuble)
+saisissable : la chaise (5 kg, meuble)
+clair de lune (fenêtre) : point bleuté, portée 5,5 m
+déroulement : téléphone → appel (15 voix enregistrées) → raccrocher → clés ; place du joueur (-1,30 ; 1,20)

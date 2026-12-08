@@ -47,6 +47,7 @@ namespace LastEvidence
                 flashlight.Init(CreateFlashlight(rig.ViewCamera.transform, new Vector3(0.15f, -0.15f, 0.1f)));
             }
             rig.gameObject.AddComponent<FootstepController>();
+            GrabController.Ensure(rig); // objets physiques du mode histoire (prendre, poser, lancer, pousser)
         }
 
         private static Camera CreateCamera(Transform parent, string name, float nearClip)

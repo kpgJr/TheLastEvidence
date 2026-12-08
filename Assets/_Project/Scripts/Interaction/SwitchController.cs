@@ -26,6 +26,7 @@ namespace LastEvidence
             isOn = !isOn;
             AudioManager.Instance?.PlaySfxAt(SfxType.Switch, transform.position);
             Apply();
+            StorySaveManager.RequestSave();
         }
 
         private void Apply()

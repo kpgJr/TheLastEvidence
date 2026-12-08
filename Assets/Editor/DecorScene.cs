@@ -137,7 +137,7 @@ namespace LastEvidence.EditorTools
             journal.Add($"rangé : {go.name}");
         }
 
-        private static GameObject Prefab(string id)
+        internal static GameObject Prefab(string id)
         {
             var p = AssetDatabase.LoadAssetAtPath<GameObject>($"{DecorAssets.DossierPrefabs}/P_{id}.prefab");
             if (p == null) throw new System.Exception($"Prefab absent : P_{id} (lancer DecorAssets.Preparer)");
@@ -145,7 +145,7 @@ namespace LastEvidence.EditorTools
         }
 
         /// <summary>Pose un prefab : position au sol (pivot en bas, centré), orientation en degrés autour de Y (0 = face avant vers −Z).</summary>
-        private static GameObject Poser(string id, Transform parent, Vector3 pos, float yaw, float echelle = 1f, string nom = null)
+        internal static GameObject Poser(string id, Transform parent, Vector3 pos, float yaw, float echelle = 1f, string nom = null)
         {
             var go = (GameObject)PrefabUtility.InstantiatePrefab(Prefab(id), parent);
             go.name = nom ?? id;
@@ -189,7 +189,7 @@ namespace LastEvidence.EditorTools
         }
 
         /// <summary>Hauteurs des plateaux d'un meuble sous un point (x, z) : rayons verticaux sur des colliders temporaires.</summary>
-        private static List<float> Plateaux(GameObject meuble, float x, float z)
+        internal static List<float> Plateaux(GameObject meuble, float x, float z)
         {
             var temp = new List<MeshCollider>();
             foreach (var mf in meuble.GetComponentsInChildren<MeshFilter>()) { var c = mf.gameObject.AddComponent<MeshCollider>(); c.sharedMesh = mf.sharedMesh; temp.Add(c); }
@@ -261,7 +261,7 @@ namespace LastEvidence.EditorTools
         }
 
         /// <summary>Cube unité dont les UV sont exprimées en mètres réels (taille / tuile) : la texture garde sa taille sur chaque face.</summary>
-        private static Mesh BoiteUV(Vector3 taille, float tuile)
+        internal static Mesh BoiteUV(Vector3 taille, float tuile)
         {
             if (!AssetDatabase.IsValidFolder(DossierMaillages)) AssetDatabase.CreateFolder("Assets/Art/Decor", "Maillages");
             string nom = $"Boite_{taille.x:0.###}x{taille.y:0.###}x{taille.z:0.###}_t{tuile:0.##}".Replace(',', '.');

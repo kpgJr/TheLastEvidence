@@ -148,6 +148,8 @@ namespace LastEvidence.EditorTools
                     Object.DestroyImmediate(racine);
                 var env = new GameObject("Environment");
                 construire.Invoke(null, new object[] { env.transform });
+                // Bureau du détective du mode histoire (modèles, objets interactifs) : DecorAssets.Preparer doit avoir été lancé.
+                DecorMenu.Amenager(env.transform);
 
                 var joueur = scene.GetRootGameObjects().FirstOrDefault(g => g.name == "PlayerSpawn");
                 if (joueur == null) throw new Exception("PlayerSpawn introuvable dans MainMenu.");
@@ -191,9 +193,13 @@ namespace LastEvidence.EditorTools
             Test(seq != null && new SerializedObject(seq).FindProperty("tableau").objectReferenceValue != null, "TitleSequence relié au tableau");
             Test(objets.Any(g => g.GetComponentInChildren<MainMenuUI>(true) != null), "MainMenuUI conservé");
             Test(objets.Any(g => g.GetComponentInChildren<PlayerRigBootstrap>(true) != null), "PlayerSpawn conservé");
+            Test(objets.SelectMany(g => g.GetComponentsInChildren<DetectiveOffice>(true)).Count() == 1, "bureau du mode histoire (DetectiveOffice)");
+            Test(objets.SelectMany(g => g.GetComponentsInChildren<WallPhone>(true)).Count() == 1, "téléphone mural");
+            Test(objets.SelectMany(g => g.GetComponentsInChildren<GrabbableObject>(true)).Count() >= 10, "objets saisissables");
             Test(EditorBuildSettings.scenes.Select(s => s.path).SequenceEqual(new[]
             {
-                "Assets/_Project/Scenes/MainMenu.unity", "Assets/_Project/Scenes/Investigation.unity", "Assets/_Project/Scenes/Ending.unity"
+                "Assets/_Project/Scenes/MainMenu.unity", "Assets/_Project/Scenes/Intro.unity",
+                "Assets/_Project/Scenes/Investigation.unity", "Assets/_Project/Scenes/Ending.unity"
             }), "Build Settings inchangés");
             return ok;
         }

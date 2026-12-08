@@ -82,6 +82,7 @@ namespace LastEvidence
         {
             if (!CanInteract()) return;
             SetOpen(!isOpen, true);
+            StorySaveManager.RequestSave();
         }
 
         public void SetOpen(bool open, bool animate)

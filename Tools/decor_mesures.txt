@@ -1,28 +1,44 @@
-Television_01                  mesuré 0,60 × 0,46 × 0,47 m | attendu 0,60 × 0,46 × 0,47 | échelle 1 | redressé | 1918 triangles | emplacements : 
-metal_office_desk              mesuré 2,00 × 0,79 × 0,95 m | attendu 2,00 × 0,79 × 0,95 | échelle 1 | 6898 triangles | emplacements : 
-vintage_wooden_drawer_01       mesuré 1,72 × 1,09 × 1,01 m | attendu 1,72 × 1,09 × 1,01 | échelle 1 | 5184 triangles | emplacements : 
-painted_wooden_cabinet         mesuré 1,19 × 1,18 × 0,62 m | attendu 1,20 × 1,18 × 0,62 | échelle 1 | 2227 triangles | emplacements : 
-mid_century_lounge_chair       mesuré 1,01 × 1,19 × 1,17 m | attendu 1,01 × 1,17 × 1,19 | échelle 1 | 6148 triangles | emplacements : 
-plastic_monobloc_chair_01      mesuré 0,64 × 0,88 × 0,63 m | attendu 0,64 × 0,88 × 0,63 | échelle 1 | redressé | 3356 triangles | emplacements : 
-sofa_03                        mesuré 2,73 × 1,12 × 0,93 m | attendu 2,73 × 1,12 × 0,93 | échelle 1 | redressé | 8004 triangles | emplacements : 
-desk_lamp_arm_01               mesuré 0,71 × 0,92 × 0,47 m | attendu 0,62 × 0,88 × 0,41 | échelle 1 | 26286 triangles | emplacements : 
-vintage_grandfather_clock_01   mesuré 0,63 × 2,19 × 0,43 m | attendu 1,00 × 2,19 × 0,80 | échelle 1 | 8582 triangles | emplacements : 
-fancy_picture_frame_01         mesuré 0,60 × 0,46 × 0,02 m | attendu 0,60 × 0,46 × 0,02 | échelle 1 | 938 triangles | emplacements : 
-postcard_set_01                mesuré 0,68 × 0,55 × 0,00 m | attendu 0,68 × 0,55 × 0,00 | échelle 1 | 2720 triangles | emplacements : 
-office_notepads                mesuré 1,10 × 0,02 × 0,66 m | attendu 1,10 × 0,02 × 0,66 | échelle 1 | 666 triangles | emplacements : 
-cigarette_case                 mesuré 0,32 × 0,02 × 0,10 m | attendu 0,32 × 0,02 × 0,10 | échelle 1 | 16912 triangles | emplacements : 
-ceramic_vase_02                mesuré 0,22 × 0,31 × 0,22 m | attendu 0,22 × 0,31 × 0,22 | échelle 1 | redressé | 11128 triangles | emplacements : 
-wine_bottles_01                mesuré 0,68 × 0,33 × 0,08 m | attendu 0,68 × 0,33 × 0,08 | échelle 1 | 28848 triangles | emplacements : 
-book_encyclopedia_set_01       mesuré 0,55 × 0,24 × 0,16 m | attendu 0,55 × 0,24 × 0,16 | échelle 1 | 67282 triangles | emplacements : 
-cardboard_box_01               mesuré 0,39 × 0,34 × 0,52 m | attendu 0,39 × 0,34 × 0,52 | échelle 1 | redressé | 16952 triangles | emplacements : 
-plastic_crate_03               mesuré 0,48 × 0,26 × 0,27 m | attendu 0,48 × 0,27 × 0,27 | échelle 1 | 21740 triangles | emplacements : 
-wooden_ladder                  mesuré 0,96 × 1,33 × 0,50 m | attendu 0,96 × 1,34 × 0,50 | échelle 1 | 8492 triangles | emplacements : 
-metal_tool_chest               mesuré 0,69 × 0,65 × 0,41 m | attendu 0,69 × 0,65 × 0,41 | échelle 1 | 13360 triangles | emplacements : 
-power_box_01                   mesuré 0,35 × 0,50 × 0,11 m | attendu 0,38 × 0,50 × 0,42 | échelle 1 | 21272 triangles | emplacements : 
-plastic_bottle_gallon          mesuré 0,17 × 0,27 × 0,13 m | attendu 0,17 × 0,27 × 0,13 | échelle 1 | redressé | 13728 triangles | emplacements : 
-street_lamp_02                 mesuré 0,39 × 1,68 × 0,81 m | attendu 0,39 × 1,68 × 0,81 | échelle 1 | redressé | 20338 triangles | emplacements : 
-old_bed_frame                  mesuré 0,90 × 1,20 × 2,00 m | attendu 0,91 × 1,20 × 2,00 | échelle 1 | redressé | 49990 triangles | emplacements : 
-steel_frame_shelves_01         mesuré 1,10 × 2,14 × 0,50 m | attendu 1,10 × 2,14 × 0,50 | échelle 1 | redressé | 4348 triangles | emplacements : 
-wooden_bookshelf_worn          mesuré 1,37 × 2,06 × 0,58 m | attendu 1,37 × 2,06 × 0,58 | échelle 1 | redressé | 10106 triangles | emplacements : 
-modern_arm_chair_01            mesuré 0,82 × 1,02 × 0,99 m | attendu 0,82 × 1,02 × 0,99 | échelle 1 | redressé | 8916 triangles | emplacements : 
-potted_plant_04                mesuré 0,17 × 0,27 × 0,18 m | attendu 0,17 × 0,27 × 0,19 | échelle 1 | 8929 triangles | emplacements : 
+Television_01                  mesuré 0.60 × 0.46 × 0.47 m | attendu 0.60 × 0.46 × 0.47 | échelle 1 | redressé | 1918 triangles | emplacements : Television_01
+metal_office_desk              mesuré 2.00 × 0.79 × 0.95 m | attendu 2.00 × 0.79 × 0.95 | échelle 1 | 6898 triangles | emplacements : metal_office_desk
+vintage_wooden_drawer_01       mesuré 1.72 × 1.09 × 1.01 m | attendu 1.72 × 1.09 × 1.01 | échelle 1 | 5184 triangles | emplacements : vintage_wooden_drawer_01
+painted_wooden_cabinet         mesuré 1.19 × 1.18 × 0.62 m | attendu 1.20 × 1.18 × 0.62 | échelle 1 | 2227 triangles | emplacements : painted_wooden_cabinet
+mid_century_lounge_chair       mesuré 1.01 × 1.19 × 1.17 m | attendu 1.01 × 1.17 × 1.19 | échelle 1 | 6148 triangles | emplacements : mid_century_lounge_chair
+plastic_monobloc_chair_01      mesuré 0.64 × 0.88 × 0.63 m | attendu 0.64 × 0.88 × 0.63 | échelle 1 | redressé | 3356 triangles | emplacements : plastic_monobloc_chair_01
+sofa_03                        mesuré 2.73 × 1.12 × 0.93 m | attendu 2.73 × 1.12 × 0.93 | échelle 1 | redressé | 8004 triangles | emplacements : sofa_03, sofa_03_fringe
+desk_lamp_arm_01               mesuré 0.71 × 0.92 × 0.47 m | attendu 0.62 × 0.88 × 0.41 | échelle 1 | 26286 triangles | emplacements : desk_lamp_arm_01, desk_lamp_arm_01_light
+vintage_grandfather_clock_01   mesuré 0.63 × 2.19 × 0.43 m | attendu 1.00 × 2.19 × 0.80 | échelle 1 | 8582 triangles | emplacements : vintage_grandfather_clock_01, vintage_grandfather_clock_01_glass
+fancy_picture_frame_01         mesuré 0.60 × 0.46 × 0.02 m | attendu 0.60 × 0.46 × 0.02 | échelle 1 | 938 triangles | emplacements : fancy_picture_frame_01, fancy_picture_frame_01_canvas
+postcard_set_01                mesuré 0.68 × 0.55 × 0.00 m | attendu 0.68 × 0.55 × 0.00 | échelle 1 | 2720 triangles | emplacements : postcard_set_01
+office_notepads                mesuré 1.10 × 0.02 × 0.66 m | attendu 1.10 × 0.02 × 0.66 | échelle 1 | 666 triangles | emplacements : office_notepads
+cigarette_case                 mesuré 0.32 × 0.02 × 0.10 m | attendu 0.32 × 0.02 × 0.10 | échelle 1 | 16912 triangles | emplacements : cigarette_case
+ceramic_vase_02                mesuré 0.22 × 0.31 × 0.22 m | attendu 0.22 × 0.31 × 0.22 | échelle 1 | redressé | 11128 triangles | emplacements : ceramic_vase_02
+wine_bottles_01                mesuré 0.68 × 0.33 × 0.08 m | attendu 0.68 × 0.33 × 0.08 | échelle 1 | 28848 triangles | emplacements : wine_bottles_01_clearwater, wine_bottles_01_ftero_vinea_01, wine_bottles_01_ftero_vinea_02, wine_bottles_01_glass_clear, wine_bottles_01_glass_green, wine_bottles_01_glass_orange, wine_bottles_01_glass_yellow, wine_bottles_01_intertwine, wine_bottles_01_seal_cork, wine_bottles_01_wine_clear, wine_bottles_01_wine_light_red, wine_bottles_01_wine_red
+book_encyclopedia_set_01       mesuré 0.55 × 0.24 × 0.16 m | attendu 0.55 × 0.24 × 0.16 | échelle 1 | 67282 triangles | emplacements : book_encyclopedia_set_01_cover, book_encyclopedia_set_01_paper
+cardboard_box_01               mesuré 0.39 × 0.34 × 0.52 m | attendu 0.39 × 0.34 × 0.52 | échelle 1 | redressé | 16952 triangles | emplacements : cardboard_box_01
+plastic_crate_03               mesuré 0.48 × 0.26 × 0.27 m | attendu 0.48 × 0.27 × 0.27 | échelle 1 | 21740 triangles | emplacements : plastic_crate_03
+wooden_ladder                  mesuré 0.96 × 1.33 × 0.50 m | attendu 0.96 × 1.34 × 0.50 | échelle 1 | 8492 triangles | emplacements : wooden_ladder
+metal_tool_chest               mesuré 0.69 × 0.65 × 0.41 m | attendu 0.69 × 0.65 × 0.41 | échelle 1 | 13360 triangles | emplacements : metal_tool_chest
+power_box_01                   mesuré 0.35 × 0.50 × 0.11 m | attendu 0.38 × 0.50 × 0.42 | échelle 1 | 21272 triangles | emplacements : power_box_01
+plastic_bottle_gallon          mesuré 0.17 × 0.27 × 0.13 m | attendu 0.17 × 0.27 × 0.13 | échelle 1 | redressé | 13728 triangles | emplacements : plastic_bottle_gallon
+street_lamp_02                 mesuré 0.39 × 1.68 × 0.81 m | attendu 0.39 × 1.68 × 0.81 | échelle 1 | redressé | 20338 triangles | emplacements : street_lamp_02, street_lamp_02_bulb, street_lamp_02_glass
+old_bed_frame                  mesuré 0.90 × 1.20 × 2.00 m | attendu 0.91 × 1.20 × 2.00 | échelle 1 | redressé | 49990 triangles | emplacements : old_bed_frame
+steel_frame_shelves_01         mesuré 1.10 × 2.14 × 0.50 m | attendu 1.10 × 2.14 × 0.50 | échelle 1 | redressé | 4348 triangles | emplacements : steel_frame_shelves_01
+wooden_bookshelf_worn          mesuré 1.37 × 2.06 × 0.58 m | attendu 1.37 × 2.06 × 0.58 | échelle 1 | redressé | 10106 triangles | emplacements : wooden_bookshelf_worn
+modern_arm_chair_01            mesuré 0.82 × 1.02 × 0.99 m | attendu 0.82 × 1.02 × 0.99 | échelle 1 | redressé | 8916 triangles | emplacements : modern_arm_chair_01_legs, modern_arm_chair_01_pillow
+potted_plant_04                mesuré 0.17 × 0.27 × 0.18 m | attendu 0.17 × 0.27 × 0.19 | échelle 1 | 8929 triangles | emplacements : potted_plant_04
+wall_clock                     mesuré 0.32 × 0.32 × 0.05 m | attendu 0.32 × 0.32 × 0.05 | échelle 1 | 3658 triangles | emplacements : wall_clock, wall_clock_glass
+korean_public_payphone_01      mesuré 0.40 × 0.74 × 0.30 m | attendu 0.40 × 0.74 × 0.30 | échelle 1 | redressé | 48132 triangles | emplacements : korean_public_payphone_01
+boombox                        mesuré 0.72 × 0.47 × 0.19 m | attendu 0.72 × 0.47 × 0.19 | échelle 1 | redressé | 10168 triangles | emplacements : boombox, boombox_speakers
+classic_laptop                 mesuré 0.65 × 0.54 × 0.49 m | attendu 0.65 × 0.54 × 0.49 | échelle 1 | 14448 triangles | emplacements : classic_laptop, classic_laptop_screen
+drawer_cabinet                 mesuré 1.14 × 1.88 × 0.49 m | attendu 1.14 × 1.88 × 0.49 | échelle 1 | 26406 triangles | emplacements : drawer_cabinet
+painted_wooden_chair_01        mesuré 0.43 × 0.96 × 0.54 m | attendu 0.43 × 0.96 × 0.54 | échelle 1 | redressé | 724 triangles | emplacements : painted_wooden_chair_01
+brass_vase_03                  mesuré 0.08 × 0.20 × 0.08 m | attendu 0.08 × 0.20 × 0.08 | échelle 1 | redressé | 2616 triangles | emplacements : brass_vase_03
+ceramic_vase_01                mesuré 0.20 × 0.40 × 0.20 m | attendu 0.21 × 0.40 × 0.21 | échelle 1 | redressé | 10296 triangles | emplacements : ceramic_vase_01
+concrete_cat_statue            mesuré 0.15 × 0.28 × 0.25 m | attendu 0.15 × 0.28 × 0.25 | échelle 1 | redressé | 11950 triangles | emplacements : concrete_cat_statue
+horse_statue_01                mesuré 0.16 × 0.22 × 0.11 m | attendu 0.16 × 0.22 × 0.11 | échelle 1 | redressé | 22388 triangles | emplacements : horse_statue_01, horse_statue_01_base
+marble_bust_01                 mesuré 0.27 × 0.51 × 0.30 m | attendu 0.27 × 0.52 × 0.30 | échelle 1 | redressé | 17456 triangles | emplacements : marble_bust_01
+lion_head                      mesuré 0.32 × 0.44 × 0.21 m | attendu 0.32 × 0.44 × 0.21 | échelle 1 | redressé | 47214 triangles | emplacements : lion_head
+magnifying_glass_01            mesuré 0.13 × 0.27 × 0.03 m | attendu 0.13 × 0.27 × 0.03 | échelle 1 | redressé | 7240 triangles | emplacements : magnifying_glass_01, magnifying_glass_01_lense
+binder_notebook                mesuré 0.58 × 0.03 × 0.20 m | attendu 0.58 × 0.03 × 0.20 | échelle 1 | 18077 triangles | emplacements : binder_notebook
+standing_picture_frame_01      mesuré 0.20 × 0.25 × 0.10 m | attendu 0.20 × 0.25 × 0.10 | échelle 1 | redressé | 1634 triangles | emplacements : standing_picture_frame_01, standing_picture_frame_01_artwork, standing_picture_frame_01_glass
+hanging_picture_frame_01       mesuré 0.59 × 0.84 × 0.02 m | attendu 0.59 × 0.84 × 0.02 | échelle 1 | redressé | 2586 triangles | emplacements : hanging_picture_frame_01, hanging_picture_frame_01_artwork, hanging_picture_frame_01_glass
