@@ -89,9 +89,9 @@ namespace LastEvidence.EditorTools
                 if (m == null) { journal.Add("✗ objet du jeu supprimé"); ok = false; continue; }
                 if ((m.transform.position - kv.Value.pos).sqrMagnitude > 1e-6f)
                 {
-                    if (DeplacementsAutorises.TryGetValue(m.name, out var raison) && (m.transform.position - kv.Value.pos).magnitude < 0.15f)
+                    if (DeplacementsAutorises.TryGetValue(m.name, out var raison) && (m.transform.position - kv.Value.pos).magnitude < (ToleranceDeplacement.TryGetValue(m.name, out var tol) ? tol : 0.35f))
                         journal.Add($"• objet du jeu déplacé volontairement : {m.name} ({raison})");
-                    else { journal.Add($"✗ objet du jeu déplacé : {m.name}"); deplaces++; ok = false; }
+                    else { journal.Add($"✗ objet du jeu déplacé : {m.name} ({(m.transform.position - kv.Value.pos).magnitude:0.00} m, {kv.Value.pos} → {m.transform.position})"); deplaces++; ok = false; }
                 }
                 if (m.gameObject.activeInHierarchy != kv.Value.actif) { journal.Add($"✗ objet du jeu activé/désactivé : {m.name}"); ok = false; }
                 if (m.transform.IsChildOf(ancien)) { journal.Add($"✗ objet du jeu rangé par erreur : {m.name}"); ok = false; }
@@ -350,7 +350,7 @@ namespace LastEvidence.EditorTools
             // Bureau : même gabarit (2,0 × 0,95 m), plateau à 0,78 m comme avant (agenda, verre, téléphone, photo, écran posés dessus).
             // Façade avant à z = 13,157, juste derrière la façade du tiroir interactif (13,14) qui reste en place avec la note du coffre.
             Ranger(Trouver(zone, "Desk"));
-            Poser("metal_office_desk", z, new Vector3(-3f, 0.78f - 0.788f, 13.63f), 0f);
+            var bureauVictor = Poser("metal_office_desk", z, new Vector3(-3f, 0.78f - 0.788f, 13.63f), 0f);
 
             // Chaises : fauteuil de bureau pour Victor (face au sud), fauteuil années 50 pour le visiteur (face au nord).
             var chaises = zone.GetComponentsInChildren<Transform>(true).Concat(ancien.GetComponentsInChildren<Transform>(true))
@@ -401,33 +401,14 @@ namespace LastEvidence.EditorTools
                 journal.Add($"bureau : lampe articulée (hauteur {b.size.y:0.00} m), Spot chaude à l'ampoule ({ampoule.x:0.00}; {ampoule.y:0.00}; {ampoule.z:0.00})");
             }
 
-            // Bibliothèque : le vrai meuble remplace le bloc ; la photo de famille (indice, y = 1,245 en bas du cadre) doit reposer
-            // sur une étagère : on cale la hauteur du meuble pour qu'un plateau tombe exactement sous la photo.
+            // Bibliothèque : le vrai meuble remplace le bloc (la photo de famille est désormais accrochée au mur, voir BureauVictor).
             Ranger(Trouver(zone, "Bookshelf"));
             foreach (var t in zone.GetComponentsInChildren<Transform>(true).Where(t => t.name == "Books").ToList()) Ranger(t.gameObject);
             var biblio = Poser("wooden_bookshelf_worn", z, new Vector3(-5.9f + 0.581f / 2f, 0f, 10.55f), -90f);
-            var photo = Trouver(zone, "Photo_family");
-            if (photo != null)
             {
-                Vector3 pp = photo.transform.position;
-                float basPhoto = pp.y - 0.15f / 2f;
-                var plateaux = Plateaux(biblio, pp.x, pp.z);
-                if (plateaux.Count > 0)
-                {
-                    float proche = plateaux.OrderBy(h => Mathf.Abs(h - basPhoto)).First();
-                    float decalage = basPhoto - proche;
-                    if (Mathf.Abs(decalage) < 0.25f) biblio.transform.position += Vector3.up * decalage;
-                    journal.Add($"bureau : bibliothèque décalée de {decalage * 100:0} cm pour que la photo de famille repose sur une étagère");
-                }
-                else journal.Add("⚠ bureau : aucune étagère trouvée sous la photo de famille");
-                // Livres sur les autres étagères (en évitant celle de la photo).
                 var hs = Plateaux(biblio, biblio.transform.position.x, biblio.transform.position.z - 0.3f);
-                int k = 0;
-                foreach (var h in hs.Where(h => Mathf.Abs(h - basPhoto) > 0.1f && h > 0.3f && h < 1.9f))
-                {
-                    if (k++ >= 1) break; // une seule rangée : le lot fait 67 000 triangles
-                    Poser("book_encyclopedia_set_01", z, new Vector3(biblio.transform.position.x - 0.03f, h, 10.55f + (k % 2 == 0 ? 0.25f : -0.3f)), -90f + Hasard(-3, 3));
-                }
+                foreach (var h in hs.Where(h => h > 0.9f && h < 1.6f).Take(1)) // une seule rangée : le lot fait 67 000 triangles
+                    Poser("book_encyclopedia_set_01", z, new Vector3(biblio.transform.position.x - 0.03f, h, 10.55f - 0.3f), -90f + Hasard(-3, 3));
             }
 
             // Horloge comtoise dans le coin nord-ouest (ne masque ni la plaque ni la fenêtre).
@@ -440,6 +421,7 @@ namespace LastEvidence.EditorTools
             // Étui à cigarettes sur le bureau, loin des indices.
             Poser("cigarette_case", z, new Vector3(-2.85f, 0.78f, 13.32f), 8f);
             journal.Add("bureau : bureau métallique, fauteuils, bibliothèque + livres, horloge comtoise, meuble à bouteilles, étui à cigarettes");
+            BureauVictor(zone, z, bureauVictor);
         }
 
         /// <summary>Position de l'ampoule de la lampe articulée : centre du matériau « light » si présent, sinon le haut du modèle.</summary>

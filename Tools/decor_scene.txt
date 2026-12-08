@@ -9,7 +9,7 @@ salon : étagères cubiques garnies (buste, statuettes, vases)
 salon : meuble télé (2 tiroirs) et télévision, table basse, fauteuil, pouf ; table à manger et 4 chaises ; bibliothèque et étagères (3 tiroirs) remplies
 ✓ salon : 16 meubles, chevauchements : 0
 ✓ salon : 18 objets posés, en l'air : 0
-salon : tiroir de la commode « vintage_wooden_drawer_01_drawer02 » fusionné avec le tiroir de l'indice (carte de visite)
+salon : tiroir « vintage_wooden_drawer_01_drawer02 » fusionné avec le tiroir d'indice « Drawer_reception » (contenu posé au fond)
 salon : horloge wall_clock décrochable (aiguilles à l'heure réelle), clé du bureau sur un clou derrière ; ancienne horloge masquée
 salon : 19 objets saisissables (3 vases cassables), 7 meubles déplaçables (frottement), 11 tiroirs, interrupteur du lustre
 salon : souris (street_rat, 15 cm) qui traverse toutes les 45 à 75 s à 2,6 m/s, sans collider, bruit de pas
@@ -23,8 +23,12 @@ salon : télévision (photo du détective, bandeau, lueur, voix du détective JR
 salon : Mesh LOD forcé sur 66 rendus (petits objets, livres), biais sur 14 ; triangles du salon 669,470 → 405,649 au plus près
 habillé : DeskLamp → desk_lamp_arm_01
 bureau : lampe articulée (hauteur 0.92 m), Spot chaude à l'ampoule (-2.19; 1.62; 13.96)
-bureau : bibliothèque décalée de 10 cm pour que la photo de famille repose sur une étagère
 bureau : bureau métallique, fauteuils, bibliothèque + livres, horloge comtoise, meuble à bouteilles, étui à cigarettes
+bureau : tiroir « metal_office_desk_drawer_01 » fusionné avec le tiroir d'indice « Drawer_office_desk » (contenu posé au fond)
+bureau : 6 tiroirs ouvrables ; la note du coffre est dans « metal_office_desk_drawer_01 »
+bureau : photo de Victor et Rex (image) sur chevalet, verso « Rex - été 2009 »
+bureau : photo « Les 20 ans de Lemaire Capital » (image) accrochée au mur ouest
+bureau : 3 objets saisissables, 2 fauteuils déplaçables
 archives : 4 rayonnages, 14 cartons, 2 caisses, escabeau, cartes postales (classeurs à tiroirs conservés)
 habillé : Monitor_Cameras → Television_01
 habillé : Monitor_Feed2 → Television_01
@@ -35,6 +39,9 @@ habillé : Monitor_Feed4 → Television_01
 habillé : FuseBox → power_box_01
 surveillance : 6 télés cathodiques (écrans du jeu replacés), coffret électrique, chaises, bidon, servante
 pièce secrète : vieux lit, tableau, vase
+• objet du jeu déplacé volontairement : Doc_card (indice rangé au fond du vrai tiroir « vintage_wooden_drawer_01_drawer02 »)
+• objet du jeu déplacé volontairement : Doc_safe_hint (indice rangé au fond du vrai tiroir « metal_office_desk_drawer_01 »)
+• objet du jeu déplacé volontairement : Photo_family (photo de famille accrochée au mur ouest (elle reposait sur la bibliothèque))
 ✓ 53 objets interactifs (indices, tiroirs, portes, terminaux) : aucun déplacé ni désactivé
 ✓ matériaux manquants ou roses : 0
-triangles ajoutés par le décor (toute la maison) : 1,262,703
+triangles ajoutés par le décor (toute la maison) : 1,262,427

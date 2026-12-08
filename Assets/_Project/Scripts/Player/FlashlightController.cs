@@ -6,7 +6,8 @@ namespace LastEvidence
     /// Lampe torche à la ceinture.
     /// - Bureau : F la sort (main droite, visible en bas de l'image) ou la range ; clic droit l'allume ou l'éteint.
     /// - VR : main gauche près de la hanche + poignée gauche pour la sortir ou la ranger ; gâchette gauche pour l'allumer.
-    /// Rangée, elle est éteinte et pend à la ceinture (visible en baissant les yeux). Le faisceau part du bout de la torche.
+    /// Rangée, elle est éteinte et invisible : on ne la voit que sortie. Le faisceau part du bout de la torche, avec un léger
+    /// halo autour de la lentille qui éclaire la pièce proche.
     /// </summary>
     public class FlashlightController : MonoBehaviour
     {
@@ -24,9 +25,15 @@ namespace LastEvidence
         private bool vr;
         private float blend;               // 0 = à la ceinture, 1 = en main
         private bool gripDown;
+        private Renderer[] torchRenderers;
+        private Light halo;                // lumière diffuse douce au bout (allumée avec le faisceau)
+        private const float HiddenBelow = 0.05f;
 
         public bool IsOut { get; private set; }
         public bool IsOn => spotLight != null && spotLight.enabled;
+        /// <summary>Vrai quand le modèle de la torche est affiché (sortie ou en mouvement).</summary>
+        public bool IsVisible => torchRenderers != null && torchRenderers.Length > 0 && torchRenderers[0].enabled;
+        public Light Halo => halo;
         public Transform Torch => torch;
         public Light Beam => spotLight;
         /// <summary>Vrai quand la torche occupe la main gauche (VR) : la main gauche ne saisit plus d'objets.</summary>
@@ -51,6 +58,18 @@ namespace LastEvidence
             light.transform.localPosition = Vector3.zero;
             light.transform.localRotation = Quaternion.identity;
             light.enabled = false;
+            var haloGo = new GameObject("Halo");
+            haloGo.transform.SetParent(light.transform, false);
+            haloGo.transform.localPosition = new Vector3(0f, 0f, 0.25f);
+            halo = haloGo.AddComponent<Light>();
+            halo.type = LightType.Point;
+            halo.color = light.color;
+            halo.range = 4.5f;
+            halo.intensity = 0.9f;
+            halo.shadows = LightShadows.None;
+            halo.enabled = false;
+            torchRenderers = torch.GetComponentsInChildren<Renderer>(true);
+            foreach (var r in torchRenderers) r.enabled = false; // rangée : invisible
             IsOut = false; blend = 0f;
             PlaceTorch();
         }
@@ -122,6 +141,10 @@ namespace LastEvidence
             if (torch == null) return;
             blend = Mathf.MoveTowards(blend, IsOut ? 1f : 0f, Time.deltaTime / MoveTime);
             PlaceTorch();
+            bool show = blend > HiddenBelow;
+            if (torchRenderers != null && torchRenderers.Length > 0 && torchRenderers[0].enabled != show)
+                foreach (var r in torchRenderers) if (r != null) r.enabled = show;
+            if (halo != null) halo.enabled = spotLight != null && spotLight.enabled;
         }
 
         /// <summary>Sort ou range la torche. Rangée, elle s'éteint.</summary>

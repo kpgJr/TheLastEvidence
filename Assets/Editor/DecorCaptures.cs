@@ -140,6 +140,34 @@ namespace LastEvidence.EditorTools
             Object.DestroyImmediate(cam.gameObject);
         }
 
+        /// <summary>Bureau de Victor : photos (mur, bureau), tiroirs ; une vue avec le tiroir de la note ouvert (scène non enregistrée).</summary>
+        public static void BureauVictor()
+        {
+            Directory.CreateDirectory("Captures/BureauVictor");
+            EditorSceneManager.OpenScene("Assets/_Project/Scenes/Investigation.unity", OpenSceneMode.Single);
+            var cam = new GameObject("CamCapture").AddComponent<Camera>();
+            cam.fieldOfView = 70; cam.nearClipPlane = 0.02f;
+            cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = Color.black;
+            void Vue(string nom, Vector3 pos, Vector3 cible)
+            {
+                cam.transform.position = pos; cam.transform.LookAt(cible);
+                var t = Photo(cam);
+                File.WriteAllBytes($"Captures/BureauVictor/{nom}.png", t.EncodeToPNG());
+                Object.DestroyImmediate(t);
+            }
+            Vue("Mur_Ouest", new Vector3(-2.2f, 1.6f, 12.0f), new Vector3(-5.9f, 1.3f, 11.6f));
+            Vue("Photo_Famille", new Vector3(-5.0f, 1.55f, 12.0f), new Vector3(-5.9f, 1.55f, 11.99f));
+            Vue("Photo_Chien", new Vector3(-3.75f, 1.05f, 13.25f), new Vector3(-3.75f, 0.86f, 13.8f));
+            Vue("Bureau_Face", new Vector3(-3f, 1.45f, 11.9f), new Vector3(-3f, 0.6f, 13.6f));
+            var tiroir = GameObject.Find("Drawer_office_desk");
+            if (tiroir != null)
+            {
+                tiroir.transform.position += new Vector3(0, 0, -0.3f);
+                Vue("Tiroir_Note_Ouvert", new Vector3(-2.3f, 1.35f, 12.45f), new Vector3(-2.4f, 0.6f, 12.95f));
+            }
+            Object.DestroyImmediate(cam.gameObject);
+        }
+
         public static void PiecesAvant() => Pieces("Avant");
         public static void PiecesApres() => Pieces("Apres");
 

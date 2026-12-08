@@ -83,10 +83,10 @@ namespace LastEvidence
             go.transform.localPosition = localPos;
             var light = go.AddComponent<Light>();
             light.type = LightType.Spot;
-            light.range = 14f;
-            light.spotAngle = 52f;
-            light.innerSpotAngle = 25f;
-            light.intensity = 6f;
+            light.range = 16f;
+            light.spotAngle = 70f;
+            light.innerSpotAngle = 38f;
+            light.intensity = 9f;
             light.color = new Color(1f, 0.93f, 0.8f);
             light.shadows = LightShadows.None;
             light.enabled = false;

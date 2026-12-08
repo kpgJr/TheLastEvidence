@@ -148,6 +148,15 @@ La rue de nuit derrière les fenêtres (`Assets/Art/Decor/Ciels/Fenetre_Rue_Est.
 
 Clé du bureau (maillage généré), télécommande, interrupteur du lustre, ombres portées des tableaux (`Ombre_Cadre.png`), châssis des fenêtres : générés par l'outil d'éditeur, sans asset tiers. La photo à l'écran de la télé est un recadrage de `Affiche.png`.
 
+### Bureau de Victor : photos encadrées (`Assets/Art/Decor/Photos/`)
+
+| Fichier | Contenu | Source | Licence |
+|---|---|---|---|
+| `Photo_Victor_Rex.jpg` | Victor et son chien Rex au bord d'un lac, à contre-jour | Recadrage de l'HDRI [Bell Park Pier](https://polyhaven.com/a/bell_park_pier) (Poly Haven), avec des silhouettes vectorielles dessinées pour le projet, un étalonnage chaud, du vignettage et du grain | CC0 (HDRI) ; silhouettes créées pour le projet |
+| `Photo_20ans_LemaireCapital.jpg` | Fête des 20 ans de Lemaire Capital (bannière, trois silhouettes qui trinquent) | Illustration vectorielle créée pour le projet (SVG rendu avec `rsvg-convert` et ImageMagick) | Créée pour le projet |
+
+Aucune personne réelle n'est représentée : ce sont des silhouettes.
+
 ## Polices (branche `menu-affiche`)
 
 | Police | Auteur(s) | Licence |

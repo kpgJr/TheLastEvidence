@@ -546,6 +546,8 @@ namespace LastEvidence.EditorTools
             { "ceramic_vase_02", (1f, ImpactMaterial.Ceramic, true, "Vase en céramique") },
             { "binder_notebook", (0.4f, ImpactMaterial.Soft, false, "Classeurs") },
             { "potted_plant_04", (0.9f, ImpactMaterial.Ceramic, false, "Plante en pot") },
+            { "cigarette_case", (0.25f, ImpactMaterial.Metal, false, "Étui à cigarettes") },
+            { "wine_bottles_01", (4.5f, ImpactMaterial.Ceramic, false, "Bouteilles de vin") },
         };
 
         private static void SalonInteractions(Transform zone, Transform z)
@@ -581,20 +583,10 @@ namespace LastEvidence.EditorTools
                 var m = mobilierSalon.FirstOrDefault(g => g != null && g.name == nomObjet);
                 if (m == null) continue;
                 foreach (var c in m.GetComponentsInChildren<Collider>()) Object.DestroyImmediate(c);
-                var b = DecorAssets.BoundsDe(m);
                 // Une boîte : du sol au dessus (pour la table basse, au plateau mesuré, où l'on pose le vase).
+                var b = DecorAssets.BoundsDe(m);
                 float haut = nomObjet == "TableBasse" ? Plateaux(m, b.center.x, b.center.z).DefaultIfEmpty(b.max.y).Max() : b.max.y;
-                var col = m.AddComponent<BoxCollider>();
-                col.center = m.transform.InverseTransformPoint(new Vector3(b.center.x, (b.min.y + haut) / 2f, b.center.z));
-                col.size = Abs(Quaternion.Inverse(m.transform.rotation) * new Vector3(b.size.x, haut - b.min.y, b.size.z));
-                RendreMobile(m);
-                var rb = Composant<Rigidbody>(m);
-                rb.mass = masse;
-                rb.interpolation = RigidbodyInterpolation.Interpolate;
-                var g = InteractifSalon<GrabbableObject>(m, $"salon_meuble_{nomObjet.ToLowerInvariant()}");
-                g.Configure(nom, true);
-                m.AddComponent<ImpactSound>().Configure(matiere, 0.8f, 2f);
-                m.AddComponent<ScrapeSound>().Configure(1.2f, 0.7f, nomObjet.StartsWith("Chaise") ? 1.1f : 0.85f);
+                MeubleDeplacable(m, nom, masse, matiere, $"salon_meuble_{nomObjet.ToLowerInvariant()}", nomObjet.StartsWith("Chaise") ? 1.1f : 0.85f, haut);
                 meubles++;
             }
 
@@ -717,18 +709,8 @@ namespace LastEvidence.EditorTools
                     var b = t.GetComponent<Renderer>().bounds;
                     if (t == fusionne)
                     {
-                        // Le vrai tiroir suit le tiroir de l'indice ; les pièces en primitives de l'indice deviennent invisibles.
-                        var racineIndice = indice.transform.parent; // Drawer_reception (déplacé par le DrawerController)
-                        t.SetParent(racineIndice, true);
-                        foreach (var r in racineIndice.GetComponentsInChildren<Renderer>(true))
-                            if (!r.transform.IsChildOf(t) && r.GetComponent<TMPro.TMP_Text>() == null && !r.transform.IsChildOf(racineIndice.Find("Contents"))) r.enabled = false;
-                        // La face cliquable couvre la façade du vrai tiroir (sans bouger l'objet du jeu).
-                        var bc = (BoxCollider)indice.GetComponent<Collider>();
-                        var it = indice.transform;
-                        bc.center = it.InverseTransformPoint(new Vector3(b.center.x, b.center.y, b.min.z + 0.015f));
-                        bc.size = Abs(Vector3.Scale(new Vector3(b.size.x, b.size.y, 0.03f), new Vector3(1f / it.lossyScale.x, 1f / it.lossyScale.y, 1f / it.lossyScale.z)));
+                        FusionnerTiroirIndice(indice, t, "salon");
                         indice.SoundPitch = hauteurs[n % hauteurs.Length];
-                        journal.Add($"salon : tiroir de la commode « {t.name} » fusionné avec le tiroir de l'indice (carte de visite)");
                     }
                     else
                     {

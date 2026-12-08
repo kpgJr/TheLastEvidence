@@ -305,20 +305,25 @@ namespace LastEvidence.Tests
             var torch = rig.GetComponent<FlashlightController>();
             Assert.IsNotNull(torch); Assert.IsNotNull(torch.Torch, "Modèle de torche.");
             Assert.IsFalse(torch.IsOut); Assert.IsFalse(torch.IsOn);
+            Assert.IsFalse(torch.IsVisible, "Rangée, la torche est invisible.");
             torch.Toggle();
             Assert.IsFalse(torch.IsOn, "Rangée, elle ne s'allume pas.");
             torch.SetOut(true);
             yield return Seconds(0.6f);
             var cam = rig.ViewCamera;
             Vector3 vp = cam.WorldToViewportPoint(torch.Torch.position);
+            Assert.IsTrue(torch.IsVisible, "Sortie, elle est visible.");
             Assert.IsTrue(vp.z > 0.1f && vp.x > 0.5f && vp.x < 1f && vp.y > 0f && vp.y < 0.5f, $"Visible en bas à droite (viewport {vp}).");
             for (int i = 0; i < 3; i++) { torch.Toggle(); yield return null; Assert.AreEqual(i % 2 == 0, torch.IsOn); }
             Assert.IsTrue(torch.IsOn);
             Assert.Less(Vector3.Distance(torch.Beam.transform.position, torch.Torch.position), 0.2f, "Le faisceau part du bout de la torche.");
+            Assert.GreaterOrEqual(torch.Beam.spotAngle, 65f, "Faisceau large.");
+            Assert.IsNotNull(torch.Halo); Assert.IsTrue(torch.Halo.enabled, "Halo diffus allumé avec le faisceau.");
             torch.SetOut(false);
             yield return Seconds(0.6f);
             Assert.IsFalse(torch.IsOn, "Rangée, elle s'éteint.");
-            Assert.Less(cam.WorldToViewportPoint(torch.Torch.position).y, 0f, "Rangée à la ceinture, hors du regard.");
+            Assert.IsFalse(torch.IsVisible, "Rangée, elle disparaît.");
+            Assert.IsFalse(torch.Halo.enabled);
         }
 
         // ------------------------------------------------------------------ Caméra de surveillance
