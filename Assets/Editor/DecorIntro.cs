@@ -65,6 +65,8 @@ namespace LastEvidence.EditorTools
                 VoiturePolice();
                 Vestibule(scene);
 
+                foreach (var racine in scene.GetRootGameObjects())
+                    journal.Add($"batching statique ({racine.name}) : {OptimisationQuest.MarquerStatique(racine.transform, "Pivot", "WiperPivot")} rendus marqués");
                 ok = Verifier(scene);
                 EditorSceneManager.MarkSceneDirty(scene);
                 EditorSceneManager.SaveScene(scene);

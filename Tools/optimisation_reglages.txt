@@ -1,0 +1,2 @@
+textures réglées (ASTC, 2048 px au plus, 1024 pour les petits objets, 512 pour les palettes Kenney, non lisibles, mipmaps) : 185
+modèles réglés (compression de maillage moyenne, non lisibles) : 42

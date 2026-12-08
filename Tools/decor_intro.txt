@@ -15,6 +15,15 @@ retiré de Set_Facade (12) : PoliceCar, Stripe, Cabin, Wheel, LightBar, LensRed,
   nœud wheel-front-right : (0.57, 0.36, 1.23) (0.38, 0.72, 0.91)
 voiture de police : Kenney Car Kit police (CC0), 1.90 × 1.55 × 4.70 m, 8 triangles de vitres transparentes, intérieur, « POLICE » × 3, 2 gyrophares alternés (portée 18 m)
 vestibule : hall de la scène Investigation recopié derrière la porte (57 objets dont 0 cuits, 34,891 triangles, 3 lumières)
+batching statique (Systems) : 0 rendus marqués
+batching statique (Global Volume) : 0 rendus marqués
+batching statique (UI) : 0 rendus marqués
+batching statique (PlayerSpawn) : 0 rendus marqués
+batching statique (Set_Office) : 36 rendus marqués
+batching statique (Set_Car) : 32 rendus marqués
+batching statique (Set_Facade) : 46 rendus marqués
+batching statique (IntroDirector) : 0 rendus marqués
+batching statique (CielDeNuit) : 0 rendus marqués
 ✓ IntroDirector présent
 ✓ gouttes sur le pare-brise
 ✓ ciel HDRI

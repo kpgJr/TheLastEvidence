@@ -58,6 +58,7 @@ namespace LastEvidence.EditorTools
             Plafonnier();
             ClairDeLune();
             Office(telephone, cles, radio);
+            journal.Add($"batching statique : {OptimisationQuest.MarquerStatique(env)} rendus marqués");
 
             File.WriteAllLines("Tools/decor_menu.txt", journal);
             Debug.Log("[DecorMenu] Bureau du détective aménagé.\n" + string.Join("\n", journal));
@@ -152,9 +153,10 @@ namespace LastEvidence.EditorTools
         {
             Object.DestroyImmediate(meuble.GetComponent<BoxCollider>());
             var noeudCorps = meuble.GetComponentsInChildren<MeshFilter>().First(m => m.name == corps);
-            noeudCorps.gameObject.AddComponent<MeshCollider>().sharedMesh = noeudCorps.sharedMesh;
+            var tiroirs = meuble.GetComponentsInChildren<Transform>().Where(t => t.name.StartsWith(prefixeTiroir)).OrderBy(t => t.name).ToList();
+            CollidersSimples(meuble, noeudCorps.GetComponent<Renderer>().bounds, tiroirs.Select(t => t.GetComponent<Renderer>().bounds).ToList());
             int i = 0;
-            foreach (var t in meuble.GetComponentsInChildren<Transform>().Where(t => t.name.StartsWith(prefixeTiroir)).OrderBy(t => t.name).ToList())
+            foreach (var t in tiroirs)
             {
                 i++;
                 NonStatique(t.gameObject);
@@ -165,7 +167,72 @@ namespace LastEvidence.EditorTools
                 var d = Interactif<DrawerController>(t.gameObject, $"{idBase}_{i}");
                 d.Configure(t, new Vector3(0, 0, -course), Vector3.zero, "Ouvrir le tiroir", "Fermer le tiroir", true, false, true, SfxType.Drawer);
             }
-            journal.Add($"{meuble.name} : {i} tiroirs (course {course:0.00} m), corps en MeshCollider");
+            journal.Add($"{meuble.name} : {i} tiroirs (course {course:0.00} m)");
+        }
+
+        /// <summary>
+        /// Colliders simples (boîtes) d'un meuble posé à l'origine, sans rotation (façades des tiroirs vers −Z) :
+        ///  - une boîte par colonne de tiroirs, derrière les façades (le rayon de visée touche toujours la façade du tiroir) ;
+        ///  - une dalle par plateau mesuré au-dessus des tiroirs (dessus du bureau, étagères), pour poser les objets ;
+        ///  - s'il y a des étagères ouvertes, un fond et deux côtés.
+        /// Remplace le MeshCollider non convexe du corps (coûteux, déconseillé sur Quest).
+        /// </summary>
+        private static void CollidersSimples(GameObject meuble, Bounds corps, List<Bounds> tiroirs)
+        {
+            var racine = new GameObject("Colliders").transform;
+            racine.SetParent(meuble.transform, false);
+            int n = 0;
+            void Boite(string nom, Vector3 min, Vector3 max)
+            {
+                var go = new GameObject(nom);
+                go.transform.SetParent(racine, false);
+                var c = go.AddComponent<BoxCollider>();
+                c.center = meuble.transform.InverseTransformPoint((min + max) / 2f);
+                c.size = max - min;
+                n++;
+            }
+
+            // Colonnes : tiroirs qui se recouvrent en X.
+            var colonnes = new List<List<Bounds>>();
+            foreach (var t in tiroirs.OrderBy(t => t.min.x))
+            {
+                var col = colonnes.FirstOrDefault(c => c.Any(o => o.min.x < t.max.x - 0.01f && t.min.x < o.max.x - 0.01f));
+                if (col == null) colonnes.Add(col = new List<Bounds>());
+                col.Add(t);
+            }
+            float hautTiroirs = corps.min.y;
+            foreach (var col in colonnes)
+            {
+                float x0 = Mathf.Max(corps.min.x, col.Min(t => t.min.x) - 0.015f), x1 = Mathf.Min(corps.max.x, col.Max(t => t.max.x) + 0.015f);
+                float y0 = col.Min(t => t.min.y), y1 = col.Max(t => t.max.y);
+                if (y0 - corps.min.y < 0.15f) y0 = corps.min.y; // caisson posé au sol
+                float z0 = col.Min(t => t.min.z) + 0.035f;         // derrière les façades
+                // Coque creuse (dessus, dessous, fond, côtés) : comme le vrai meuble, la cavité des tiroirs reste libre,
+                // donc un objet rangé dans un tiroir ouvert reste visible et saisissable.
+                const float e = 0.02f;
+                Boite("Caisson_Dessus", new Vector3(x0, y1 - e, z0), new Vector3(x1, y1, corps.max.z));
+                Boite("Caisson_Dessous", new Vector3(x0, y0, z0), new Vector3(x1, y0 + e, corps.max.z));
+                Boite("Caisson_Fond", new Vector3(x0, y0, corps.max.z - e), new Vector3(x1, y1, corps.max.z));
+                Boite("Caisson_Cote", new Vector3(x0, y0, z0), new Vector3(x0 + e, y1, corps.max.z));
+                Boite("Caisson_Cote", new Vector3(x1 - e, y0, z0), new Vector3(x1, y1, corps.max.z));
+                hautTiroirs = Mathf.Max(hautTiroirs, y1);
+            }
+
+            // Plateaux (dessus, étagères) mesurés par des rayons verticaux sur le modèle.
+            var c0 = corps.center;
+            var plateaux = DecorScene.Plateaux(meuble, c0.x, c0.z).Concat(DecorScene.Plateaux(meuble, c0.x - corps.extents.x * 0.6f, c0.z))
+                .Where(h => h > hautTiroirs + 0.02f).Select(h => Mathf.Round(h * 100f) / 100f).Distinct().OrderBy(h => h).ToList();
+            if (plateaux.Count == 0) plateaux.Add(corps.max.y);
+            foreach (var h in plateaux)
+                Boite("Plateau", new Vector3(corps.min.x, h - 0.025f, corps.min.z), new Vector3(corps.max.x, h, corps.max.z));
+            if (plateaux.Count > 1)
+            {
+                float y0 = hautTiroirs, y1 = corps.max.y;
+                Boite("Fond", new Vector3(corps.min.x, y0, corps.max.z - 0.02f), new Vector3(corps.max.x, y1, corps.max.z));
+                Boite("Cote", new Vector3(corps.min.x, y0, corps.min.z), new Vector3(corps.min.x + 0.02f, y1, corps.max.z));
+                Boite("Cote", new Vector3(corps.max.x - 0.02f, y0, corps.min.z), new Vector3(corps.max.x, y1, corps.max.z));
+            }
+            journal.Add($"{meuble.name} : {n} colliders en boîtes ({colonnes.Count} caissons, plateaux à {string.Join(", ", plateaux.Select(h => h.ToString("0.00")))} m)");
         }
 
         private static TextMeshPro Texte(Transform parent, string texte, Vector3 localPos, Quaternion localRot, Vector2 taille, float corps, Color couleur, TMP_FontAsset police = null)

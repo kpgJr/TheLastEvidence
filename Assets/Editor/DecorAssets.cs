@@ -140,7 +140,8 @@ namespace LastEvidence.EditorTools
 
                     Set(ti.textureType, normal ? TextureImporterType.NormalMap : TextureImporterType.Default, v => ti.textureType = v);
                     Set(ti.sRGBTexture, !normal && !donnee, v => ti.sRGBTexture = v);
-                    Set(ti.isReadable, donnee || nom.Contains("_diff"), v => ti.isReadable = v); // lues pour fabriquer les maps combinées
+                    // Jamais lisibles (pas de copie CPU dans le build) : les maps combinées lisent les fichiers sources (Redimensionner).
+                    Set(ti.isReadable, false, v => ti.isReadable = v);
                     Set(ti.mipmapEnabled, true, v => ti.mipmapEnabled = v);
                     Set(ti.maxTextureSize, Petits.Contains(id) ? 1024 : 2048, v => ti.maxTextureSize = v);
                     Set(ti.textureCompression, TextureImporterCompression.Compressed, v => ti.textureCompression = v);
@@ -216,15 +217,24 @@ namespace LastEvidence.EditorTools
             return AssetDatabase.LoadAssetAtPath<Texture2D>(chemin);
         }
 
-        /// <summary>Lit une texture (importée « lisible ») à la taille n × n, par échantillonnage bilinéaire.</summary>
+        /// <summary>
+        /// Lit le fichier source d'une texture (valeurs brutes, sans conversion de couleur) à la taille n × n, par échantillonnage
+        /// bilinéaire. Indépendant des réglages d'import : les textures restent non lisibles dans le build.
+        /// </summary>
         private static Color[] Redimensionner(Texture2D t, int n)
         {
-            if (t.width == n && t.height == n) return t.GetPixels();
-            var px = new Color[n * n];
-            for (int y = 0; y < n; y++)
-                for (int x = 0; x < n; x++)
-                    px[y * n + x] = t.GetPixelBilinear((x + 0.5f) / n, (y + 0.5f) / n);
-            return px;
+            var brute = new Texture2D(2, 2, TextureFormat.RGBA32, false, true);
+            brute.LoadImage(File.ReadAllBytes(AssetDatabase.GetAssetPath(t)));
+            try
+            {
+                if (brute.width == n && brute.height == n) return brute.GetPixels();
+                var px = new Color[n * n];
+                for (int y = 0; y < n; y++)
+                    for (int x = 0; x < n; x++)
+                        px[y * n + x] = brute.GetPixelBilinear((x + 0.5f) / n, (y + 0.5f) / n);
+                return px;
+            }
+            finally { Object.DestroyImmediate(brute); }
         }
 
         // ------------------------------------------------------------------ Matériaux

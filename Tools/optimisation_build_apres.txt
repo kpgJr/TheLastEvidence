@@ -1,0 +1,39 @@
+# Build Android (apres), 2026-12-08 03:31
+
+- résultat : Succeeded, durée 0.9 min, erreurs 0
+- APK : 273.7 Mo (Builds/Android/TheLastEvidence_apres.apk)
+- données des scènes et assets (non compressées dans l'APK) : 335.7 Mo
+- par type :
+     293.8 Mo  Texture2D
+      22.8 Mo  Mesh
+      12.1 Mo  Shader
+       3.7 Mo  AudioClip
+       1.0 Mo  Font
+       0.5 Mo  Cubemap
+       0.3 Mo  ComputeShader
+       0.3 Mo  MonoScript
+       0.2 Mo  Material
+       0.2 Mo  MonoBehaviour
+       0.2 Mo  MeshRenderer
+       0.1 Mo  Transform
+- les 20 assets les plus lourds :
+     13.80 Mo  Assets/_Project/Scenes/Investigation.unity
+      6.58 Mo  Packages/com.unity.render-pipelines.universal/Shaders/Lit.shader
+      4.08 Mo  Packages/com.unity.render-pipelines.universal/Shaders/PostProcessing/UberPost.shader
+      2.67 Mo  Built-in Texture2D: Splash Screen Unity Logo
+      2.38 Mo  Assets/Art/Decor/Modeles/fancy_picture_frame_01/textures/fancy_picture_frame_01_canvas_nor_gl_2k.png
+      2.38 Mo  Assets/Art/Decor/Modeles/fancy_picture_frame_01/textures/fancy_picture_frame_01_canvas_diff_2k.png
+      2.38 Mo  Assets/Materials/Decor/Textures/vintage_grandfather_clock_01_BaseAlpha.png
+      2.38 Mo  Assets/Materials/Decor/Textures/plastic_monobloc_chair_01_MetalSmooth.png
+      2.38 Mo  Assets/Art/Decor/Modeles/vintage_grandfather_clock_01/textures/vintage_grandfather_clock_01_nor_gl_2k.png
+      2.38 Mo  Assets/Materials/Decor/Textures/modern_arm_chair_01_pillow_MetalSmooth.png
+      2.38 Mo  Assets/Materials/Decor/Textures/vintage_grandfather_clock_01_MetalSmooth.png
+      2.38 Mo  Assets/Art/Decor/Modeles/korean_public_payphone_01/textures/korean_public_payphone_01_diff_2k.jpg
+      2.38 Mo  Assets/Art/Decor/Modeles/korean_public_payphone_01/textures/korean_public_payphone_01_nor_gl_2k.png
+      2.38 Mo  Assets/Art/Decor/Modeles/painted_wooden_chair_01/textures/painted_wooden_chair_01_nor_gl_2k.png
+      2.38 Mo  Assets/Materials/Decor/Textures/painted_wooden_cabinet_MetalSmooth.png
+      2.38 Mo  Assets/Materials/Decor/Textures/hanging_picture_frame_01_MetalSmooth.png
+      2.38 Mo  Assets/Materials/Decor/Textures/painted_wooden_chair_01_MetalSmooth.png
+      2.38 Mo  Assets/Art/Decor/Modeles/hanging_picture_frame_01/textures/hanging_picture_frame_01_nor_gl_2k.png
+      2.38 Mo  Assets/Materials/Decor/Textures/hanging_picture_frame_01_BaseAlpha.png
+      2.38 Mo  Assets/Materials/Decor/Textures/vintage_wooden_drawer_01_MetalSmooth.png

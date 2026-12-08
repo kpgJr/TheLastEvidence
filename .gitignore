@@ -30,3 +30,6 @@ sysinfo.txt
 # Synthèse vocale (Tools/generate_voices.py)
 .venv-voices/
 Tools/voices/
+
+# APK de test (OptimisationQuest.ConstruireApk)
+/Builds/

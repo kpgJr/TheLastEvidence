@@ -1,0 +1,39 @@
+# Build Android (avant), 2026-12-08 02:52
+
+- résultat : Succeeded, durée 4.4 min, erreurs 1
+- APK : 251.0 Mo (Builds/Android/TheLastEvidence_avant.apk)
+- données des scènes et assets (non compressées dans l'APK) : 458.2 Mo
+- par type :
+     412.0 Mo  Texture2D
+      27.2 Mo  Mesh
+      12.1 Mo  Shader
+       3.7 Mo  AudioClip
+       1.0 Mo  Font
+       0.5 Mo  Cubemap
+       0.3 Mo  ComputeShader
+       0.3 Mo  MonoScript
+       0.2 Mo  Material
+       0.2 Mo  MonoBehaviour
+       0.2 Mo  MeshRenderer
+       0.1 Mo  Transform
+- les 20 assets les plus lourds :
+     13.80 Mo  Assets/_Project/Scenes/Investigation.unity
+      6.58 Mo  Packages/com.unity.render-pipelines.universal/Shaders/Lit.shader
+      5.33 Mo  Assets/Materials/Decor/Textures/vintage_grandfather_clock_01_BaseAlpha.png
+      5.33 Mo  Assets/Materials/Decor/Textures/plastic_monobloc_chair_01_MetalSmooth.png
+      5.33 Mo  Assets/Materials/Decor/Textures/modern_arm_chair_01_pillow_MetalSmooth.png
+      5.33 Mo  Assets/Materials/Decor/Textures/vintage_grandfather_clock_01_MetalSmooth.png
+      5.33 Mo  Assets/Materials/Decor/Textures/painted_wooden_cabinet_MetalSmooth.png
+      5.33 Mo  Assets/Materials/Decor/Textures/hanging_picture_frame_01_MetalSmooth.png
+      5.33 Mo  Assets/Materials/Decor/Textures/painted_wooden_chair_01_MetalSmooth.png
+      5.33 Mo  Assets/Materials/Decor/Textures/hanging_picture_frame_01_BaseAlpha.png
+      5.33 Mo  Assets/Materials/Decor/Textures/vintage_wooden_drawer_01_MetalSmooth.png
+      5.33 Mo  Assets/Materials/Decor/Textures/modern_arm_chair_01_legs_MetalSmooth.png
+      5.33 Mo  Assets/Materials/Decor/Textures/mid_century_lounge_chair_MetalSmooth.png
+      5.33 Mo  Assets/Materials/Decor/Textures/wooden_bookshelf_worn_MetalSmooth.png
+      5.33 Mo  Assets/Materials/Decor/Textures/steel_frame_shelves_01_MetalSmooth.png
+      5.33 Mo  Assets/Materials/Decor/Textures/concrete_floor_worn_001_MetalSmooth.png
+      5.33 Mo  Assets/Materials/Decor/Textures/dark_paneled_wood_MetalSmooth.png
+      5.33 Mo  Assets/Materials/Decor/Textures/metal_office_desk_MetalSmooth.png
+      5.33 Mo  Assets/Materials/Decor/Textures/decrepit_wallpaper_MetalSmooth.png
+      5.33 Mo  Assets/Materials/Decor/Textures/plank_flooring_02_MetalSmooth.png
