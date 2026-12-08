@@ -53,7 +53,7 @@ namespace LastEvidence
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void Reinitialiser() => DejaJoue = false;
 
-        private enum Etape { Titre, Invitation, Trajet, Menu }
+        private enum Etape { Titre, Invitation, Trajet, Menu, Recul, Termine }
 
         private Etape etape;
         private PostItMenu menu;
@@ -67,6 +67,17 @@ namespace LastEvidence
         private Vector3 deplacement;
         private float progressionPrecedente;
         private bool placementDirect;
+
+        // Recul vers le bureau (mode histoire)
+        private Vector3[] cheminRecul;   // points de la courbe (positions des yeux, y ignoré), à intervalles égaux
+        private float dureeRecul;
+        private System.Action finRecul;
+
+        /// <summary>Vrai quand le joueur est devant le tableau et que le menu est affiché.</summary>
+        public bool AuTableau => etape == Etape.Menu;
+
+        /// <summary>Vrai pendant le recul vers le bureau.</summary>
+        public bool EnRecul => etape == Etape.Recul;
 
         private void Start()
         {
@@ -109,6 +120,10 @@ namespace LastEvidence
                 case Etape.Trajet:
                     if (placementDirect) { MettreAJourPlacementDirect(maintenant); break; }
                     MettreAJourTrajet(maintenant);
+                    break;
+
+                case Etape.Recul:
+                    MettreAJourRecul(maintenant);
                     break;
             }
         }
@@ -191,6 +206,113 @@ namespace LastEvidence
             if (groupeTitre != null) Destroy(groupeTitre.gameObject);
             menu?.Afficher();
             UIRoot.Instance?.RecenterModal(); // Les fenêtres Paramètres / Crédits s'ouvriront devant le tableau.
+        }
+
+        // ------------------------------------------------------------------ Recul vers le bureau (mode histoire)
+
+        /// <summary>
+        /// Mouvement d'arrivée joué à l'envers : le joueur recule depuis le tableau, avec la même courbe
+        /// (vitesse nulle au départ et à l'arrivée) et la même vignette de confort, puis glisse jusqu'à
+        /// « cibleYeux » (position des yeux devant le bureau). Le trajet suit une courbe de Bézier qui
+        /// recule d'abord en ligne droite puis contourne le coin du bureau : le décor est dégagé sur ce couloir.
+        /// La tête n'est jamais tournée (confort VR).
+        /// </summary>
+        public void Reculer(Vector3 cibleYeux, System.Action fin)
+        {
+            if (cam == null || rig == null) { fin?.Invoke(); return; }
+            if (vignette == null) vignette = ComfortVignette.Creer(cam);
+            if (groupeTitre != null) Destroy(groupeTitre.gameObject);
+
+            Vector3 depart = cam.transform.position; depart.y = 0f;
+            Vector3 arrivee = cibleYeux; arrivee.y = 0f;
+            // Point de contrôle : recul droit (axe du tableau) jusqu'à la profondeur de l'arrivée.
+            // Le +Z du tableau pointe vers la pièce : reculer, c'est suivre son axe avant.
+            Vector3 recul = tableau != null ? tableau.forward : -cam.transform.forward; recul.y = 0f; recul.Normalize();
+            float profondeur = Mathf.Max(0f, Vector3.Dot(arrivee - depart, recul));
+            Vector3 coin = depart + recul * profondeur;
+            cheminRecul = EchantillonnerBezier(depart, coin, arrivee, 64);
+            float longueur = 0f;
+            for (int i = 1; i < cheminRecul.Length; i++) longueur += Vector3.Distance(cheminRecul[i - 1], cheminRecul[i]);
+            // Même vitesse moyenne que l'avancée vers le tableau (environ 1,1 m/s), entre 3 et 5 s.
+            dureeRecul = Mathf.Clamp(longueur / 1.1f, dureeTrajet, 5f);
+            finRecul = fin;
+            progressionPrecedente = 0f;
+            debutEtape = Time.unscaledTime;
+            etape = Etape.Recul;
+        }
+
+        /// <summary>Courbe de Bézier quadratique ré-échantillonnée à intervalles de longueur égaux (vitesse uniforme).</summary>
+        private static Vector3[] EchantillonnerBezier(Vector3 a, Vector3 b, Vector3 c, int n)
+        {
+            const int fin = 256;
+            var brut = new Vector3[fin + 1];
+            var cumul = new float[fin + 1];
+            for (int i = 0; i <= fin; i++)
+            {
+                float t = i / (float)fin;
+                brut[i] = (1 - t) * (1 - t) * a + 2 * t * (1 - t) * b + t * t * c;
+                if (i > 0) cumul[i] = cumul[i - 1] + Vector3.Distance(brut[i - 1], brut[i]);
+            }
+            var points = new Vector3[n + 1];
+            int k = 0;
+            for (int i = 0; i <= n; i++)
+            {
+                float d = cumul[fin] * i / n;
+                while (k < fin - 1 && cumul[k + 1] < d) k++;
+                float seg = cumul[k + 1] - cumul[k];
+                points[i] = Vector3.Lerp(brut[k], brut[k + 1], seg > 1e-6f ? (d - cumul[k]) / seg : 0f);
+            }
+            return points;
+        }
+
+        private static Vector3 PointSurChemin(Vector3[] chemin, float s)
+        {
+            float x = Mathf.Clamp01(s) * (chemin.Length - 1);
+            int i = Mathf.Min(Mathf.FloorToInt(x), chemin.Length - 2);
+            return Vector3.Lerp(chemin[i], chemin[i + 1], x - i);
+        }
+
+        private void MettreAJourRecul(float maintenant)
+        {
+            if (confort == ModeConfort.FonduAuNoir)
+            {
+                // Comme l'avancée : fondu au noir, déplacement dans le noir, retour de l'image.
+                const float fondu = 0.45f;
+                float t = maintenant - debutEtape;
+                float noir = t < fondu ? t / fondu : 1f - Mathf.Clamp01((t - fondu - 0.15f) / fondu);
+                vignette.Regler(0f, noir);
+                if (t >= fondu && progressionPrecedente < 1f)
+                {
+                    Deplacer(cheminRecul[cheminRecul.Length - 1] - cheminRecul[0]);
+                    progressionPrecedente = 1f;
+                }
+                if (t < 2f * fondu + 0.15f) return;
+                TerminerRecul();
+                return;
+            }
+
+            float p = Mathf.Clamp01((maintenant - debutEtape) / dureeRecul);
+            float s = p * p * p * (p * (p * 6f - 15f) + 10f); // même courbe que l'avancée
+            Vector3 avant = PointSurChemin(cheminRecul, progressionPrecedente);
+            Vector3 apres = PointSurChemin(cheminRecul, s);
+            Deplacer(apres - avant);
+            progressionPrecedente = s;
+            if (confort == ModeConfort.Vignette)
+            {
+                float rampe = Mathf.Min(1f, p / 0.12f, (1f - p) / 0.12f);
+                vignette.Regler(intensiteVignette * Mathf.SmoothStep(0f, 1f, rampe), 0f);
+            }
+            if (p < 1f) return;
+            TerminerRecul();
+        }
+
+        private void TerminerRecul()
+        {
+            vignette.Regler(0f, 0f);
+            etape = Etape.Termine;
+            var fin = finRecul;
+            finRecul = null;
+            fin?.Invoke();
         }
 
         // ------------------------------------------------------------------ N'importe quel bouton

@@ -205,6 +205,29 @@ namespace LastEvidence
             return anim;
         }
 
+        // ------------------------------------------------------------------ Verrouillage (mode histoire)
+
+        /// <summary>Vrai pendant le mode histoire : le menu reste affiché mais n'est plus cliquable.</summary>
+        public bool Verrouille { get; private set; }
+
+        /// <summary>
+        /// Grise le menu et le rend insensible à la souris et au laser des manettes (les rayons le traversent),
+        /// sans le cacher : il reste au mur, comme un vrai tableau d'enquête.
+        /// </summary>
+        public void Verrouiller(bool verrouiller)
+        {
+            Verrouille = verrouiller;
+            var groupe = couchePostIts.GetComponent<CanvasGroup>();
+            if (groupe == null) groupe = couchePostIts.gameObject.AddComponent<CanvasGroup>();
+            groupe.interactable = !verrouiller;
+            groupe.blocksRaycasts = !verrouiller;
+            groupe.alpha = verrouiller ? 0.5f : 1f;
+            foreach (var p in postIts) if (p != null) p.Survolable = !verrouiller && p.GetComponentInChildren<Button>() != null;
+            // Plus de rayon d'interface : le laser VR ne « s'accroche » plus au canvas.
+            var raycaster = Canvas.GetComponent<UnityEngine.EventSystems.BaseRaycaster>();
+            if (raycaster != null) raycaster.enabled = !verrouiller;
+        }
+
         // ------------------------------------------------------------------ Apparition
 
         /// <summary>Fait apparaître les post-its un par un (appelé à l'arrivée devant le tableau).</summary>

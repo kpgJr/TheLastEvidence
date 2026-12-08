@@ -68,7 +68,7 @@ namespace LastEvidence
         private PlayerRig rig;
         private AudioSource voice2D, officeRadioVoice, carRadioVoice, officerVoice, phoneRing, radioStatic;
         private bool radioPlaying, radioHeard;
-        private bool finishing, skipDialogOpen, blockedLastFrame;
+        private bool finishing, skipDialogOpen, blockedLastFrame, startAtDrive;
 
         public Phase CurrentPhase { get; private set; } = Phase.Starting;
         public IntroInteractable PhoneObject => setup.phone;
@@ -120,8 +120,18 @@ namespace LastEvidence
             if (setup.phone != null) setup.phone.Used += OnPhoneAnswered;
             if (setup.radio != null) setup.radio.Used += OnRadioUsed;
 
-            ShowSet(setup.officeSet);
-            PlaceRig(setup.officeSpot, 30f);
+            // Mode histoire : le bureau a été joué dans la pièce du menu, on commence au trajet en voiture.
+            startAtDrive = SceneLoader.IntroStartAtDrive;
+            if (startAtDrive)
+            {
+                ShowSet(setup.carSet);
+                PlaceRig(setup.carSpot, 0f);
+            }
+            else
+            {
+                ShowSet(setup.officeSet);
+                PlaceRig(setup.officeSpot, 30f);
+            }
             StartCoroutine(Run());
         }
 
@@ -142,6 +152,13 @@ namespace LastEvidence
         // ------------------------------------------------------------------ Déroulé
 
         private IEnumerator Run()
+        {
+            if (!startAtDrive) yield return RunOffice();
+            yield return RunFromDrive();
+        }
+
+        /// <summary>Étapes 1 et 2 : écran noir, voix off, puis le bureau (téléphone, dossier, radio, clés).</summary>
+        private IEnumerator RunOffice()
         {
             // 1. Noir : la pluie, l'orage, la voix off.
             CurrentPhase = Phase.Opening;
@@ -199,7 +216,11 @@ namespace LastEvidence
             // Une dernière pensée pendant le fondu vers la voiture.
             StartCoroutine(overlay.FadeTo(1f, 2.5f));
             yield return PlayLines(IntroScript.AfterBriefing, voice2D);
+        }
 
+        /// <summary>Étapes 3 à 5 : le trajet, la façade, la porte, puis la scène de crime.</summary>
+        private IEnumerator RunFromDrive()
+        {
             // 3. Le trajet.
             CurrentPhase = Phase.Drive;
             StopRadio();

@@ -20,6 +20,35 @@ namespace LastEvidence
             return vr ? CreateVR(position, yaw, gameplay) : CreateDesktop(position, yaw, gameplay);
         }
 
+        /// <summary>
+        /// Transforme un rig de menu (sans déplacement ni interaction) en rig de jeu, sans le recréer :
+        /// utilisé par le mode histoire, qui commence dans la pièce du menu. En VR, garder le même rig évite
+        /// tout saut de l'image et conserve le HUD accroché à la caméra.
+        /// </summary>
+        public static void ActiverGameplay(PlayerRig rig)
+        {
+            if (rig == null || rig.GetComponent<PlayerInteraction>() != null) return;
+            GameInput.EnsureCreated();
+            var interaction = rig.gameObject.AddComponent<PlayerInteraction>();
+            interaction.Init(rig);
+            var flashlight = rig.gameObject.AddComponent<FlashlightController>();
+            if (rig is VRPlayerController vr)
+            {
+                vr.LocomotionEnabled = true;
+                flashlight.Init(CreateFlashlight(vr.LeftController, new Vector3(0, 0, 0.05f)));
+                var pointer = rig.GetComponentInChildren<VRPointer>(true);
+                if (pointer != null) pointer.SetInteraction(interaction);
+            }
+            else
+            {
+                rig.enabled = true;
+                var look = rig.ViewCamera.GetComponent<PlayerCamera>();
+                if (look != null) look.enabled = true;
+                flashlight.Init(CreateFlashlight(rig.ViewCamera.transform, new Vector3(0.15f, -0.15f, 0.1f)));
+            }
+            rig.gameObject.AddComponent<FootstepController>();
+        }
+
         private static Camera CreateCamera(Transform parent, string name, float nearClip)
         {
             var camGo = new GameObject(name);

@@ -37,7 +37,7 @@ namespace LastEvidence
                 tableau.Construire(new[]
                 {
                     new PostItMenu.Option("Jouer", NewGame),
-                    new PostItMenu.Option("Mode histoire", null, false, "Bientôt"), // Emplacement prévu, non cliquable.
+                    new PostItMenu.Option("Mode histoire", StoryMode, true, StorySave.HasStoryInProgress() ? "reprendre" : null),
                     new PostItMenu.Option("Continuer", SceneLoader.ContinueGame, SaveManager.HasSave(),
                         SaveManager.HasSave() ? null : "aucune sauvegarde"),
                     new PostItMenu.Option("Options", () => SettingsUI.Instance?.Open()),
@@ -72,20 +72,29 @@ namespace LastEvidence
             AudioManager3D.EnsureExists().JouerMenu(menu.transform);
         }
 
-        private void NewGame()
+        /// <summary>
+        /// Nouvelle partie : lance le mode histoire depuis le début. Toute sauvegarde existante (enquête ou histoire)
+        /// est effacée, après confirmation.
+        /// </summary>
+        private static void NewGame()
         {
-            if (SaveManager.HasSave())
+            if (SaveManager.HasSave() || StorySave.HasStoryInProgress())
                 ConfirmDialog.Instance?.Show("Commencer une nouvelle partie ?\nLa sauvegarde existante sera effacée.",
-                    "Nouvelle partie", "Annuler", AskIntro, null);
-            else AskIntro();
+                    "Nouvelle partie", "Annuler", () => StoryDirector.Demarrer(true), null);
+            else StoryDirector.Demarrer(true);
         }
 
-        /// <summary>Propose de voir ou de passer l'introduction cinématique avant l'enquête.</summary>
-        private static void AskIntro()
+        /// <summary>
+        /// Mode histoire : reprend l'histoire en cours ; sinon la commence. Une enquête sauvegardée serait
+        /// recommencée à la fin de l'histoire : on prévient le joueur avant d'effacer sa sauvegarde.
+        /// </summary>
+        private static void StoryMode()
         {
-            ConfirmDialog.Instance?.Show("Voir l'introduction de l'affaire ?\n<size=80%><color=#9C9384>Elle peut aussi être passée à tout moment " +
-                                         "ou revue depuis le menu principal.</color></size>",
-                "Voir l'introduction", "Passer l'introduction", SceneLoader.NewGame, SceneLoader.NewGameSkipIntro);
+            if (StorySave.HasStoryInProgress()) StoryDirector.Demarrer(false);
+            else if (SaveManager.HasSave())
+                ConfirmDialog.Instance?.Show("Rejouer le mode histoire ?\nL'enquête recommencera : la sauvegarde existante sera effacée.",
+                    "Mode histoire", "Annuler", () => StoryDirector.Demarrer(true), null);
+            else StoryDirector.Demarrer(true);
         }
 
         private static void Quit()

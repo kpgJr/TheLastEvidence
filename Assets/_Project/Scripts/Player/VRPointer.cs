@@ -19,6 +19,9 @@ namespace LastEvidence
             rayInteractor = ray; interaction = inter; reticle = reticleTransform;
         }
 
+        /// <summary>Branche l'interaction avec les objets (rig de menu devenu rig de jeu).</summary>
+        public void SetInteraction(PlayerInteraction inter) => interaction = inter;
+
         private void Awake()
         {
             line = GetComponent<LineRenderer>();
