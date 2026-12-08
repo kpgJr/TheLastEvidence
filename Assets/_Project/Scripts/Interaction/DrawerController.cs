@@ -21,11 +21,14 @@ namespace LastEvidence
         [SerializeField] private SfxType sound = SfxType.Drawer;
         [SerializeField] private string flagOnOpen;
         [SerializeField] private string messageOnAutoOpen;
+        [Tooltip("Pièces qui glissent avec le tiroir (ex. tiroir d'un meuble 3D qui sert de visuel au tiroir du jeu).")]
+        [SerializeField] private Transform[] followers = new Transform[0];
 
         private Vector3 closedPos;
         private Quaternion closedRot;
         private bool isOpen;
         private Coroutine anim;
+        private Vector3[] followersClosed = new Vector3[0];
 
         public bool IsOpen => isOpen;
 
@@ -42,6 +45,18 @@ namespace LastEvidence
             if (movingPart == null) movingPart = transform;
             closedPos = movingPart.localPosition;
             closedRot = movingPart.localRotation;
+            followersClosed = new Vector3[followers.Length];
+            for (int i = 0; i < followers.Length; i++)
+                if (followers[i] != null) followersClosed[i] = followers[i].localPosition;
+        }
+
+        /// <summary>Position d'une pièce entraînée : même déplacement, dans le monde, que la partie mobile.</summary>
+        private Vector3 FollowerTarget(int i, bool open)
+        {
+            if (!open) return followersClosed[i];
+            Vector3 world = movingPart.parent != null ? movingPart.parent.TransformVector(openLocalOffset) : openLocalOffset;
+            var parent = followers[i].parent;
+            return followersClosed[i] + (parent != null ? parent.InverseTransformVector(world) : world);
         }
 
         private void OnEnable()
@@ -95,25 +110,35 @@ namespace LastEvidence
             {
                 movingPart.localPosition = targetPos;
                 movingPart.localRotation = targetRot;
+                for (int i = 0; i < followers.Length; i++)
+                    if (followers[i] != null) followers[i].localPosition = FollowerTarget(i, open);
                 return;
             }
             AudioManager.Instance?.PlaySfxAt(sound, transform.position);
-            anim = StartCoroutine(Animate(targetPos, targetRot));
+            anim = StartCoroutine(Animate(targetPos, targetRot, open));
         }
 
-        private IEnumerator Animate(Vector3 pos, Quaternion rot)
+        private IEnumerator Animate(Vector3 pos, Quaternion rot, bool open)
         {
             Vector3 p0 = movingPart.localPosition;
             Quaternion r0 = movingPart.localRotation;
+            var f0 = new Vector3[followers.Length];
+            var f1 = new Vector3[followers.Length];
+            for (int i = 0; i < followers.Length; i++)
+                if (followers[i] != null) { f0[i] = followers[i].localPosition; f1[i] = FollowerTarget(i, open); }
             for (float t = 0; t < 1f; t += Time.deltaTime / duration)
             {
                 float k = Mathf.SmoothStep(0, 1, t);
                 movingPart.localPosition = Vector3.Lerp(p0, pos, k);
                 movingPart.localRotation = Quaternion.Slerp(r0, rot, k);
+                for (int i = 0; i < followers.Length; i++)
+                    if (followers[i] != null) followers[i].localPosition = Vector3.Lerp(f0[i], f1[i], k);
                 yield return null;
             }
             movingPart.localPosition = pos;
             movingPart.localRotation = rot;
+            for (int i = 0; i < followers.Length; i++)
+                if (followers[i] != null) followers[i].localPosition = f1[i];
             anim = null;
         }
 

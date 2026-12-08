@@ -354,6 +354,83 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1274588792854387132, guid: 2f18de87f9873ca45beeee1c4ae7e223, type: 3}
   m_PrefabInstance: {fileID: 7271300}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &10944359
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1763291168}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5cee5c13a44b5eaf872c6549a85f644, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.DrawerController
+  availableWhen:
+    requiredFlags: []
+  unavailablePrompt: Inutilisable pour le moment
+  unavailableMessage: 
+  movingPart: {fileID: 1763291167}
+  openLocalOffset: {x: 0, y: 0, z: -0.65}
+  openLocalEuler: {x: 0, y: 0, z: 0}
+  duration: 0.5
+  openPrompt: Ouvrir le tiroir
+  closePrompt: Fermer le tiroir
+  canClose: 1
+  openAutomaticallyWhenAvailable: 0
+  interactable: 1
+  sound: 9
+  flagOnOpen: 
+  messageOnAutoOpen: 
+  followers: []
+--- !u!114 &10944360
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1763291168}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e8d71f2c98818830bbb9c1aef6162d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
+  highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
+--- !u!114 &10944361
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1763291168}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cde876e3f1a74b47e998f6e50b7d3f6f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.PersistentObject
+  persistentId: drawer.decor.vintage_wooden_drawer_01_drawer06
+--- !u!65 &10944362
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1763291168}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.0050991075, y: 0.008863907, z: 0.004272123}
+  m_Center: {x: 0.005517783, y: -0.00031085112, z: -0.003456267}
 --- !u!1 &19213445
 GameObject:
   m_ObjectHideFlags: 0
@@ -853,7 +930,7 @@ MonoBehaviour:
   unavailablePrompt: Inutilisable pour le moment
   unavailableMessage: 
   movingPart: {fileID: 620257821}
-  openLocalOffset: {x: 0, y: 0, z: -0.4}
+  openLocalOffset: {x: 0, y: 0, z: -0.55}
   openLocalEuler: {x: 0, y: 0, z: 0}
   duration: 0.5
   openPrompt: Ouvrir le tiroir
@@ -864,6 +941,8 @@ MonoBehaviour:
   sound: 9
   flagOnOpen: 
   messageOnAutoOpen: 
+  followers:
+  - {fileID: 577268978}
 --- !u!114 &40406860
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -877,6 +956,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers:
+  - {fileID: 577268979}
 --- !u!114 &40406861
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -897,7 +978,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 40406857}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -958,8 +1039,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 0.8226659, y: 1.3494002, z: 2}
+  m_Center: {x: 0.23580599, y: -0.22253545, z: 1.2131374}
 --- !u!33 &40406864
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -1153,6 +1234,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
 --- !u!23 &71573103
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -2105,6 +2187,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
 --- !u!114 &144268995
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3195,6 +3278,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
 --- !u!23 &175860243
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -3322,6 +3406,7 @@ MonoBehaviour:
   maxDistance: 6
   playOnStart: 1
   requiredFlag: 
+  pluiePleinVolume: 0
 --- !u!1 &179514655
 GameObject:
   m_ObjectHideFlags: 0
@@ -3390,6 +3475,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
 --- !u!114 &179514659
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3811,6 +3897,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
 --- !u!23 &211271842
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -5097,6 +5184,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
 --- !u!23 &261826768
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -5982,6 +6070,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
 --- !u!65 &290233630
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -6245,6 +6334,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
 --- !u!23 &294983908
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -6458,6 +6548,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
 --- !u!23 &318345467
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -6678,6 +6769,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
 --- !u!23 &324162868
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -7072,7 +7164,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 339023342}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -7504,6 +7596,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
 --- !u!23 &362069727
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -7682,6 +7775,7 @@ MonoBehaviour:
   sound: 9
   flagOnOpen: 
   messageOnAutoOpen: 
+  followers: []
 --- !u!114 &369453616
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7695,6 +7789,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
 --- !u!114 &369453617
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7852,6 +7947,7 @@ MonoBehaviour:
   sound: 9
   flagOnOpen: 
   messageOnAutoOpen: 
+  followers: []
 --- !u!114 &375828510
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7865,6 +7961,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
 --- !u!114 &375828511
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8322,6 +8419,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
 --- !u!114 &387918261
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10094,6 +10192,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
 --- !u!23 &451918539
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -10446,6 +10545,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
 --- !u!23 &492486488
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -10889,6 +10989,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
 --- !u!23 &508635461
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -11617,6 +11718,7 @@ MonoBehaviour:
   sound: 9
   flagOnOpen: 
   messageOnAutoOpen: 
+  followers: []
 --- !u!114 &554487208
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11630,6 +11732,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
 --- !u!114 &554487209
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11795,6 +11898,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
 --- !u!114 &567961251
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12016,6 +12120,34 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1542452059}
     m_Modifications:
+    - target: {fileID: 92033445783935920, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.000000059604645
+      objectReference: {fileID: 0}
+    - target: {fileID: 501329790268019884, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.00000059604645
+      objectReference: {fileID: 0}
+    - target: {fileID: 501329790268019884, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.000000059604645
+      objectReference: {fileID: 0}
+    - target: {fileID: 1204968409533909515, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.00000059604645
+      objectReference: {fileID: 0}
+    - target: {fileID: 1204968409533909515, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.000000059604645
+      objectReference: {fileID: 0}
+    - target: {fileID: 1625764130594749651, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1973031238699617468, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.000000059604645
+      objectReference: {fileID: 0}
     - target: {fileID: 2820715331936971438, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
       propertyPath: m_LocalPosition.x
       value: -3
@@ -12056,20 +12188,253 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3324065074518350613, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.000000059604645
+      objectReference: {fileID: 0}
+    - target: {fileID: 3970582964633540808, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4956192293011700768, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.000000059604645
+      objectReference: {fileID: 0}
     - target: {fileID: 5029007419909850361, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
       propertyPath: m_Name
       value: metal_office_desk
       objectReference: {fileID: 0}
+    - target: {fileID: 5293698272600511132, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6044972335210111616, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6568310589159158194, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6718978017036873146, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
+      propertyPath: m_Size.z
+      value: 0.91265655
+      objectReference: {fileID: 0}
+    - target: {fileID: 6718978017036873146, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
+      propertyPath: m_Center.z
+      value: 0.017278552
+      objectReference: {fileID: 0}
+    - target: {fileID: 7590639020628531563, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1625764130594749651, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1046376953}
+    - targetCorrespondingSourceObject: {fileID: 1625764130594749651, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1046376952}
+    - targetCorrespondingSourceObject: {fileID: 1625764130594749651, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1046376951}
+    - targetCorrespondingSourceObject: {fileID: 1625764130594749651, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1046376950}
+    - targetCorrespondingSourceObject: {fileID: 3970582964633540808, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 577268983}
+    - targetCorrespondingSourceObject: {fileID: 3970582964633540808, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 577268982}
+    - targetCorrespondingSourceObject: {fileID: 3970582964633540808, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 577268981}
+    - targetCorrespondingSourceObject: {fileID: 3970582964633540808, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 577268980}
+    - targetCorrespondingSourceObject: {fileID: 6568310589159158194, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1630983528}
+    - targetCorrespondingSourceObject: {fileID: 6568310589159158194, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1630983527}
+    - targetCorrespondingSourceObject: {fileID: 6568310589159158194, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1630983526}
+    - targetCorrespondingSourceObject: {fileID: 6568310589159158194, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1630983525}
+    - targetCorrespondingSourceObject: {fileID: 7590639020628531563, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1382358035}
+    - targetCorrespondingSourceObject: {fileID: 7590639020628531563, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1382358034}
+    - targetCorrespondingSourceObject: {fileID: 7590639020628531563, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1382358033}
+    - targetCorrespondingSourceObject: {fileID: 7590639020628531563, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1382358032}
+    - targetCorrespondingSourceObject: {fileID: 5293698272600511132, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1778055048}
+    - targetCorrespondingSourceObject: {fileID: 5293698272600511132, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1778055047}
+    - targetCorrespondingSourceObject: {fileID: 5293698272600511132, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1778055046}
+    - targetCorrespondingSourceObject: {fileID: 5293698272600511132, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1778055045}
   m_SourcePrefab: {fileID: 100100000, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
 --- !u!4 &577268967 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2820715331936971438, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
   m_PrefabInstance: {fileID: 577268966}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &577268968 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 92033445783935920, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
+  m_PrefabInstance: {fileID: 577268966}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &577268969 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5293698272600511132, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
+  m_PrefabInstance: {fileID: 577268966}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &577268970 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3324065074518350613, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
+  m_PrefabInstance: {fileID: 577268966}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &577268971 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7590639020628531563, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
+  m_PrefabInstance: {fileID: 577268966}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &577268972 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4956192293011700768, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
+  m_PrefabInstance: {fileID: 577268966}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &577268973 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6568310589159158194, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
+  m_PrefabInstance: {fileID: 577268966}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &577268974 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1973031238699617468, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
+  m_PrefabInstance: {fileID: 577268966}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &577268975 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3970582964633540808, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
+  m_PrefabInstance: {fileID: 577268966}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &577268976 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1204968409533909515, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
+  m_PrefabInstance: {fileID: 577268966}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &577268977 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1625764130594749651, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
+  m_PrefabInstance: {fileID: 577268966}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &577268978 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 501329790268019884, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
+  m_PrefabInstance: {fileID: 577268966}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &577268979 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 4938288994787169206, guid: a067f7ae7b6b44a4b941664d98d4043a, type: 3}
+  m_PrefabInstance: {fileID: 577268966}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &577268980
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 577268975}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5cee5c13a44b5eaf872c6549a85f644, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.DrawerController
+  availableWhen:
+    requiredFlags: []
+  unavailablePrompt: Inutilisable pour le moment
+  unavailableMessage: 
+  movingPart: {fileID: 577268974}
+  openLocalOffset: {x: 0, y: 0, z: -0.55}
+  openLocalEuler: {x: 0, y: 0, z: 0}
+  duration: 0.5
+  openPrompt: Ouvrir le tiroir
+  closePrompt: Fermer le tiroir
+  canClose: 1
+  openAutomaticallyWhenAvailable: 0
+  interactable: 1
+  sound: 9
+  flagOnOpen: 
+  messageOnAutoOpen: 
+  followers: []
+--- !u!114 &577268981
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 577268975}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e8d71f2c98818830bbb9c1aef6162d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
+  highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
+--- !u!114 &577268982
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 577268975}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cde876e3f1a74b47e998f6e50b7d3f6f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.PersistentObject
+  persistentId: drawer.decor.metal_office_desk_drawer_03
+--- !u!65 &577268983
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 577268975}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.004113329, y: 0.007786854, z: 0.0016192797}
+  m_Center: {x: 0.0071778614, y: -0.0008420485, z: -0.003027885}
 --- !u!1001 &578411398
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12653,6 +13018,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
 --- !u!114 &607917542
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12927,6 +13293,7 @@ MonoBehaviour:
   sound: 9
   flagOnOpen: 
   messageOnAutoOpen: 
+  followers: []
 --- !u!114 &622538102
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12940,6 +13307,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
 --- !u!114 &622538103
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13245,7 +13613,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 654015163}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -14131,6 +14499,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
 --- !u!114 &698410662
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14748,7 +15117,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 719061319}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -14865,6 +15234,7 @@ MonoBehaviour:
   sound: 7
   flagOnOpen: 
   messageOnAutoOpen: Le coffre-fort s'ouvre.
+  followers: []
 --- !u!114 &723286386
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14878,6 +15248,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
 --- !u!114 &723286387
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15610,6 +15981,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
 --- !u!23 &753371810
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -15688,6 +16060,83 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 753371806}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &756259132
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1763291172}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5cee5c13a44b5eaf872c6549a85f644, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.DrawerController
+  availableWhen:
+    requiredFlags: []
+  unavailablePrompt: Inutilisable pour le moment
+  unavailableMessage: 
+  movingPart: {fileID: 1763291171}
+  openLocalOffset: {x: 0, y: 0, z: -0.65}
+  openLocalEuler: {x: 0, y: 0, z: 0}
+  duration: 0.5
+  openPrompt: Ouvrir le tiroir
+  closePrompt: Fermer le tiroir
+  canClose: 1
+  openAutomaticallyWhenAvailable: 0
+  interactable: 1
+  sound: 9
+  flagOnOpen: 
+  messageOnAutoOpen: 
+  followers: []
+--- !u!114 &756259133
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1763291172}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e8d71f2c98818830bbb9c1aef6162d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
+  highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
+--- !u!114 &756259134
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1763291172}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cde876e3f1a74b47e998f6e50b7d3f6f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.PersistentObject
+  persistentId: drawer.decor.vintage_wooden_drawer_01_drawer04
+--- !u!65 &756259135
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1763291172}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.0050991075, y: 0.008863906, z: 0.004272123}
+  m_Center: {x: -0.005531019, y: -0.00029862212, z: -0.0034561348}
 --- !u!1001 &766856740
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15750,6 +16199,83 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5708555912008234385, guid: cccdfe3eb3412af449ca5ad10da3f2c5, type: 3}
   m_PrefabInstance: {fileID: 766856740}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &768499514
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1436852326}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5cee5c13a44b5eaf872c6549a85f644, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.DrawerController
+  availableWhen:
+    requiredFlags: []
+  unavailablePrompt: Inutilisable pour le moment
+  unavailableMessage: 
+  movingPart: {fileID: 1436852325}
+  openLocalOffset: {x: 0, y: 0, z: 0}
+  openLocalEuler: {x: -0.0000014404179, y: 0.000001208654, z: 100.00001}
+  duration: 0.5
+  openPrompt: Ouvrir la porte
+  closePrompt: Fermer la porte
+  canClose: 1
+  openAutomaticallyWhenAvailable: 0
+  interactable: 1
+  sound: 9
+  flagOnOpen: 
+  messageOnAutoOpen: 
+  followers: []
+--- !u!114 &768499515
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1436852326}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e8d71f2c98818830bbb9c1aef6162d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
+  highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
+--- !u!114 &768499516
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1436852326}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cde876e3f1a74b47e998f6e50b7d3f6f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.PersistentObject
+  persistentId: drawer.decor.painted_wooden_cabinet_door_02
+--- !u!65 &768499517
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1436852326}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.005591747, y: 0.0005237185, z: 0.007256492}
+  m_Center: {x: -0.002835218, y: -0.00023561144, z: 0.00016601845}
 --- !u!1 &772421585
 GameObject:
   m_ObjectHideFlags: 0
@@ -16453,6 +16979,7 @@ MonoBehaviour:
   maxDistance: 6
   playOnStart: 1
   requiredFlag: puzzle.power
+  pluiePleinVolume: 0
 --- !u!1001 &797626885
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16904,6 +17431,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
 --- !u!23 &817844694
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -18365,6 +18893,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
 --- !u!23 &891791257
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -18716,6 +19245,7 @@ MonoBehaviour:
   maxDistance: 8
   playOnStart: 1
   requiredFlag: 
+  pluiePleinVolume: 0
 --- !u!1 &917754572
 GameObject:
   m_ObjectHideFlags: 0
@@ -18949,6 +19479,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
 --- !u!23 &920105328
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -19991,6 +20522,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
 --- !u!114 &971904039
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20719,6 +21251,7 @@ MonoBehaviour:
   sound: 9
   flagOnOpen: 
   messageOnAutoOpen: 
+  followers: []
 --- !u!114 &1015294078
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20732,6 +21265,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
 --- !u!114 &1015294079
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20984,6 +21518,7 @@ MonoBehaviour:
   maxDistance: 12
   playOnStart: 1
   requiredFlag: 
+  pluiePleinVolume: 0
 --- !u!1 &1041151215
 GameObject:
   m_ObjectHideFlags: 0
@@ -21165,6 +21700,83 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &1046376950
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 577268977}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5cee5c13a44b5eaf872c6549a85f644, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.DrawerController
+  availableWhen:
+    requiredFlags: []
+  unavailablePrompt: Inutilisable pour le moment
+  unavailableMessage: 
+  movingPart: {fileID: 577268976}
+  openLocalOffset: {x: 0, y: 0, z: -0.55}
+  openLocalEuler: {x: 0, y: 0, z: 0}
+  duration: 0.5
+  openPrompt: Ouvrir le tiroir
+  closePrompt: Fermer le tiroir
+  canClose: 1
+  openAutomaticallyWhenAvailable: 0
+  interactable: 1
+  sound: 9
+  flagOnOpen: 
+  messageOnAutoOpen: 
+  followers: []
+--- !u!114 &1046376951
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 577268977}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e8d71f2c98818830bbb9c1aef6162d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
+  highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
+--- !u!114 &1046376952
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 577268977}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cde876e3f1a74b47e998f6e50b7d3f6f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.PersistentObject
+  persistentId: drawer.decor.metal_office_desk_drawer_02
+--- !u!65 &1046376953
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 577268977}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.00411333, y: 0.007786854, z: 0.0016192795}
+  m_Center: {x: 0.007189329, y: -0.000871088, z: -0.004678713}
 --- !u!1 &1048556295
 GameObject:
   m_ObjectHideFlags: 0
@@ -21739,6 +22351,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
 --- !u!114 &1064535855
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21870,7 +22483,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1068044425}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -23150,7 +23763,7 @@ Transform:
   m_GameObject: {fileID: 1152140099}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.03, z: 0.25}
+  m_LocalPosition: {x: 0.117902994, y: -0.09235066, z: 0.38639355}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -25371,6 +25984,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
 --- !u!23 &1222173147
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -25708,6 +26322,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
 --- !u!23 &1234144748
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -28063,6 +28678,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
 --- !u!23 &1352473522
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -28214,6 +28830,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
 --- !u!23 &1352692533
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -28747,6 +29364,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
 --- !u!23 &1370590390
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -29096,6 +29714,83 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1381536048}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1382358032
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 577268971}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5cee5c13a44b5eaf872c6549a85f644, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.DrawerController
+  availableWhen:
+    requiredFlags: []
+  unavailablePrompt: Inutilisable pour le moment
+  unavailableMessage: 
+  movingPart: {fileID: 577268970}
+  openLocalOffset: {x: 0, y: 0, z: -0.55}
+  openLocalEuler: {x: 0, y: 0, z: 0}
+  duration: 0.5
+  openPrompt: Ouvrir le tiroir
+  closePrompt: Fermer le tiroir
+  canClose: 1
+  openAutomaticallyWhenAvailable: 0
+  interactable: 1
+  sound: 9
+  flagOnOpen: 
+  messageOnAutoOpen: 
+  followers: []
+--- !u!114 &1382358033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 577268971}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e8d71f2c98818830bbb9c1aef6162d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
+  highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
+--- !u!114 &1382358034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 577268971}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cde876e3f1a74b47e998f6e50b7d3f6f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.PersistentObject
+  persistentId: drawer.decor.metal_office_desk_drawer_05
+--- !u!65 &1382358035
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 577268971}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.0041133296, y: 0.007786854, z: 0.0016192795}
+  m_Center: {x: -0.007177119, y: -0.0008420535, z: -0.004652303}
 --- !u!1 &1393757005
 GameObject:
   m_ObjectHideFlags: 0
@@ -29693,6 +30388,84 @@ MonoBehaviour:
   maxDistance: 14
   playOnStart: 1
   requiredFlag: 
+  pluiePleinVolume: 0
+--- !u!114 &1417470858
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1436852322}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5cee5c13a44b5eaf872c6549a85f644, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.DrawerController
+  availableWhen:
+    requiredFlags: []
+  unavailablePrompt: Inutilisable pour le moment
+  unavailableMessage: 
+  movingPart: {fileID: 1436852321}
+  openLocalOffset: {x: 0, y: 0, z: -0.25}
+  openLocalEuler: {x: 0, y: 0, z: 0}
+  duration: 0.5
+  openPrompt: Ouvrir le tiroir
+  closePrompt: Fermer le tiroir
+  canClose: 1
+  openAutomaticallyWhenAvailable: 0
+  interactable: 1
+  sound: 9
+  flagOnOpen: 
+  messageOnAutoOpen: 
+  followers: []
+--- !u!114 &1417470859
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1436852322}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e8d71f2c98818830bbb9c1aef6162d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
+  highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
+--- !u!114 &1417470860
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1436852322}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cde876e3f1a74b47e998f6e50b7d3f6f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.PersistentObject
+  persistentId: drawer.decor.painted_wooden_cabinet_drawer_02
+--- !u!65 &1417470861
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1436852322}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.0051036025, y: 0.0042253565, z: 0.0021890095}
+  m_Center: {x: -0.000007551862, y: 0.0016861964, z: 0.00024163967}
 --- !u!1 &1424891707
 GameObject:
   m_ObjectHideFlags: 0
@@ -29925,6 +30698,42 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1542452059}
     m_Modifications:
+    - target: {fileID: 817974343625215392, guid: 595020224a3a7f84aab44837d29c8f2c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 904884128724662987, guid: 595020224a3a7f84aab44837d29c8f2c, type: 3}
+      propertyPath: m_Size.z
+      value: 0.506871
+      objectReference: {fileID: 0}
+    - target: {fileID: 904884128724662987, guid: 595020224a3a7f84aab44837d29c8f2c, type: 3}
+      propertyPath: m_Center.z
+      value: 0.054882407
+      objectReference: {fileID: 0}
+    - target: {fileID: 1025625842997045900, guid: 595020224a3a7f84aab44837d29c8f2c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.2802988
+      objectReference: {fileID: 0}
+    - target: {fileID: 1025625842997045900, guid: 595020224a3a7f84aab44837d29c8f2c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.0465043
+      objectReference: {fileID: 0}
+    - target: {fileID: 1025625842997045900, guid: 595020224a3a7f84aab44837d29c8f2c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.23514819
+      objectReference: {fileID: 0}
+    - target: {fileID: 1122820392596229801, guid: 595020224a3a7f84aab44837d29c8f2c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.27456704
+      objectReference: {fileID: 0}
+    - target: {fileID: 1122820392596229801, guid: 595020224a3a7f84aab44837d29c8f2c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.0465043
+      objectReference: {fileID: 0}
+    - target: {fileID: 1122820392596229801, guid: 595020224a3a7f84aab44837d29c8f2c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.23514813
+      objectReference: {fileID: 0}
     - target: {fileID: 1812897632759115451, guid: 595020224a3a7f84aab44837d29c8f2c, type: 3}
       propertyPath: m_LocalPosition.x
       value: -5
@@ -29965,20 +30774,274 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3798854083020203219, guid: 595020224a3a7f84aab44837d29c8f2c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3948288414287069931, guid: 595020224a3a7f84aab44837d29c8f2c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5030511396725422320, guid: 595020224a3a7f84aab44837d29c8f2c, type: 3}
       propertyPath: m_Name
       value: painted_wooden_cabinet
       objectReference: {fileID: 0}
+    - target: {fileID: 6519160440286000813, guid: 595020224a3a7f84aab44837d29c8f2c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3948288414287069931, guid: 595020224a3a7f84aab44837d29c8f2c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1436852336}
+    - targetCorrespondingSourceObject: {fileID: 3948288414287069931, guid: 595020224a3a7f84aab44837d29c8f2c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1436852335}
+    - targetCorrespondingSourceObject: {fileID: 3948288414287069931, guid: 595020224a3a7f84aab44837d29c8f2c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1436852334}
+    - targetCorrespondingSourceObject: {fileID: 3948288414287069931, guid: 595020224a3a7f84aab44837d29c8f2c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1436852333}
+    - targetCorrespondingSourceObject: {fileID: 817974343625215392, guid: 595020224a3a7f84aab44837d29c8f2c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 768499517}
+    - targetCorrespondingSourceObject: {fileID: 817974343625215392, guid: 595020224a3a7f84aab44837d29c8f2c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 768499516}
+    - targetCorrespondingSourceObject: {fileID: 817974343625215392, guid: 595020224a3a7f84aab44837d29c8f2c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 768499515}
+    - targetCorrespondingSourceObject: {fileID: 817974343625215392, guid: 595020224a3a7f84aab44837d29c8f2c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 768499514}
+    - targetCorrespondingSourceObject: {fileID: 3798854083020203219, guid: 595020224a3a7f84aab44837d29c8f2c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1436852332}
+    - targetCorrespondingSourceObject: {fileID: 3798854083020203219, guid: 595020224a3a7f84aab44837d29c8f2c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1436852331}
+    - targetCorrespondingSourceObject: {fileID: 3798854083020203219, guid: 595020224a3a7f84aab44837d29c8f2c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1436852330}
+    - targetCorrespondingSourceObject: {fileID: 3798854083020203219, guid: 595020224a3a7f84aab44837d29c8f2c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1436852329}
+    - targetCorrespondingSourceObject: {fileID: 6519160440286000813, guid: 595020224a3a7f84aab44837d29c8f2c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1417470861}
+    - targetCorrespondingSourceObject: {fileID: 6519160440286000813, guid: 595020224a3a7f84aab44837d29c8f2c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1417470860}
+    - targetCorrespondingSourceObject: {fileID: 6519160440286000813, guid: 595020224a3a7f84aab44837d29c8f2c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1417470859}
+    - targetCorrespondingSourceObject: {fileID: 6519160440286000813, guid: 595020224a3a7f84aab44837d29c8f2c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1417470858}
   m_SourcePrefab: {fileID: 100100000, guid: 595020224a3a7f84aab44837d29c8f2c, type: 3}
 --- !u!4 &1436852320 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1812897632759115451, guid: 595020224a3a7f84aab44837d29c8f2c, type: 3}
   m_PrefabInstance: {fileID: 1436852319}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &1436852321 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1122820392596229801, guid: 595020224a3a7f84aab44837d29c8f2c, type: 3}
+  m_PrefabInstance: {fileID: 1436852319}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1436852322 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6519160440286000813, guid: 595020224a3a7f84aab44837d29c8f2c, type: 3}
+  m_PrefabInstance: {fileID: 1436852319}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1436852323 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1025625842997045900, guid: 595020224a3a7f84aab44837d29c8f2c, type: 3}
+  m_PrefabInstance: {fileID: 1436852319}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1436852324 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3798854083020203219, guid: 595020224a3a7f84aab44837d29c8f2c, type: 3}
+  m_PrefabInstance: {fileID: 1436852319}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1436852325 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 9195288353250346476, guid: 595020224a3a7f84aab44837d29c8f2c, type: 3}
+  m_PrefabInstance: {fileID: 1436852319}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1436852326 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 817974343625215392, guid: 595020224a3a7f84aab44837d29c8f2c, type: 3}
+  m_PrefabInstance: {fileID: 1436852319}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1436852327 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8107338682393658908, guid: 595020224a3a7f84aab44837d29c8f2c, type: 3}
+  m_PrefabInstance: {fileID: 1436852319}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1436852328 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3948288414287069931, guid: 595020224a3a7f84aab44837d29c8f2c, type: 3}
+  m_PrefabInstance: {fileID: 1436852319}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1436852329
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1436852324}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5cee5c13a44b5eaf872c6549a85f644, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.DrawerController
+  availableWhen:
+    requiredFlags: []
+  unavailablePrompt: Inutilisable pour le moment
+  unavailableMessage: 
+  movingPart: {fileID: 1436852323}
+  openLocalOffset: {x: 0, y: 0, z: -0.25}
+  openLocalEuler: {x: 0, y: 0, z: 0}
+  duration: 0.5
+  openPrompt: Ouvrir le tiroir
+  closePrompt: Fermer le tiroir
+  canClose: 1
+  openAutomaticallyWhenAvailable: 0
+  interactable: 1
+  sound: 9
+  flagOnOpen: 
+  messageOnAutoOpen: 
+  followers: []
+--- !u!114 &1436852330
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1436852324}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e8d71f2c98818830bbb9c1aef6162d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
+  highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
+--- !u!114 &1436852331
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1436852324}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cde876e3f1a74b47e998f6e50b7d3f6f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.PersistentObject
+  persistentId: drawer.decor.painted_wooden_cabinet_drawer_01
+--- !u!65 &1436852332
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1436852324}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.005103603, y: 0.004225357, z: 0.0021890095}
+  m_Center: {x: 0.000041676918, y: 0.001686182, z: 0.00024163967}
+--- !u!114 &1436852333
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1436852328}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5cee5c13a44b5eaf872c6549a85f644, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.DrawerController
+  availableWhen:
+    requiredFlags: []
+  unavailablePrompt: Inutilisable pour le moment
+  unavailableMessage: 
+  movingPart: {fileID: 1436852327}
+  openLocalOffset: {x: 0, y: 0, z: 0}
+  openLocalEuler: {x: 0.0000042807383, y: 0.0000038054086, z: 260}
+  duration: 0.5
+  openPrompt: Ouvrir la porte
+  closePrompt: Fermer la porte
+  canClose: 1
+  openAutomaticallyWhenAvailable: 0
+  interactable: 1
+  sound: 9
+  flagOnOpen: 
+  messageOnAutoOpen: 
+  followers: []
+--- !u!114 &1436852334
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1436852328}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e8d71f2c98818830bbb9c1aef6162d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
+  highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
+--- !u!114 &1436852335
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1436852328}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cde876e3f1a74b47e998f6e50b7d3f6f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.PersistentObject
+  persistentId: drawer.decor.painted_wooden_cabinet_door_01
+--- !u!65 &1436852336
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1436852328}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.0056581832, y: 0.00024174753, z: 0.00725649}
+  m_Center: {x: 0.0028782263, y: -0.00009461852, z: 0.00015629502}
 --- !u!1 &1437538959
 GameObject:
   m_ObjectHideFlags: 0
@@ -30158,6 +31221,7 @@ MonoBehaviour:
   sound: 9
   flagOnOpen: 
   messageOnAutoOpen: 
+  followers: []
 --- !u!114 &1444043625
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30171,6 +31235,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
 --- !u!114 &1444043626
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30511,6 +31576,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
 --- !u!23 &1451595837
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -31498,6 +32564,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
 --- !u!23 &1494548668
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -32197,6 +33264,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
 --- !u!23 &1557042065
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -33527,6 +34595,83 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1630983525
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 577268973}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5cee5c13a44b5eaf872c6549a85f644, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.DrawerController
+  availableWhen:
+    requiredFlags: []
+  unavailablePrompt: Inutilisable pour le moment
+  unavailableMessage: 
+  movingPart: {fileID: 577268972}
+  openLocalOffset: {x: 0, y: 0, z: -0.55}
+  openLocalEuler: {x: 0, y: 0, z: 0}
+  duration: 0.5
+  openPrompt: Ouvrir le tiroir
+  closePrompt: Fermer le tiroir
+  canClose: 1
+  openAutomaticallyWhenAvailable: 0
+  interactable: 1
+  sound: 9
+  flagOnOpen: 
+  messageOnAutoOpen: 
+  followers: []
+--- !u!114 &1630983526
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 577268973}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e8d71f2c98818830bbb9c1aef6162d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
+  highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
+--- !u!114 &1630983527
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 577268973}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cde876e3f1a74b47e998f6e50b7d3f6f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.PersistentObject
+  persistentId: drawer.decor.metal_office_desk_drawer_04
+--- !u!65 &1630983528
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 577268973}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.004113329, y: 0.007786856, z: 0.0016192797}
+  m_Center: {x: -0.0071778744, y: -0.0008687236, z: -0.0062826374}
 --- !u!1001 &1632123866
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -33702,6 +34847,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
 --- !u!23 &1638925327
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -35424,6 +36570,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
 --- !u!23 &1737328558
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -35811,6 +36958,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
 --- !u!114 &1755665795
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36000,6 +37148,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 283926194}
     m_Modifications:
+    - target: {fileID: 309768006594705971, guid: 9009e5f33bb87c848a6523192358dade, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 798984237008690351, guid: 9009e5f33bb87c848a6523192358dade, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.00000011920929
+      objectReference: {fileID: 0}
+    - target: {fileID: 950156244540364626, guid: 9009e5f33bb87c848a6523192358dade, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.00000011920929
+      objectReference: {fileID: 0}
     - target: {fileID: 1617713249410791077, guid: 9009e5f33bb87c848a6523192358dade, type: 3}
       propertyPath: m_LocalPosition.x
       value: -3
@@ -36040,20 +37200,415 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1657686067773335557, guid: 9009e5f33bb87c848a6523192358dade, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2919498129115894990, guid: 9009e5f33bb87c848a6523192358dade, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3680560767741429978, guid: 9009e5f33bb87c848a6523192358dade, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.00000011920929
+      objectReference: {fileID: 0}
+    - target: {fileID: 4019841392080735134, guid: 9009e5f33bb87c848a6523192358dade, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4078246039178268142, guid: 9009e5f33bb87c848a6523192358dade, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.00000011920929
+      objectReference: {fileID: 0}
+    - target: {fileID: 4456541987165294277, guid: 9009e5f33bb87c848a6523192358dade, type: 3}
+      propertyPath: m_Size.z
+      value: 0.87898815
+      objectReference: {fileID: 0}
+    - target: {fileID: 4456541987165294277, guid: 9009e5f33bb87c848a6523192358dade, type: 3}
+      propertyPath: m_Center.z
+      value: 0.0639624
+      objectReference: {fileID: 0}
+    - target: {fileID: 4465843900829390288, guid: 9009e5f33bb87c848a6523192358dade, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4732412448109745038, guid: 9009e5f33bb87c848a6523192358dade, type: 3}
       propertyPath: m_Name
       value: vintage_wooden_drawer_01
       objectReference: {fileID: 0}
+    - target: {fileID: 5716116121767305351, guid: 9009e5f33bb87c848a6523192358dade, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.00000011920929
+      objectReference: {fileID: 0}
+    - target: {fileID: 6105418184286064211, guid: 9009e5f33bb87c848a6523192358dade, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8889772018288699614, guid: 9009e5f33bb87c848a6523192358dade, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.00000011920929
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4465843900829390288, guid: 9009e5f33bb87c848a6523192358dade, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1763291186}
+    - targetCorrespondingSourceObject: {fileID: 4465843900829390288, guid: 9009e5f33bb87c848a6523192358dade, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1763291185}
+    - targetCorrespondingSourceObject: {fileID: 4465843900829390288, guid: 9009e5f33bb87c848a6523192358dade, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1763291184}
+    - targetCorrespondingSourceObject: {fileID: 4465843900829390288, guid: 9009e5f33bb87c848a6523192358dade, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1763291183}
+    - targetCorrespondingSourceObject: {fileID: 4019841392080735134, guid: 9009e5f33bb87c848a6523192358dade, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1763291182}
+    - targetCorrespondingSourceObject: {fileID: 4019841392080735134, guid: 9009e5f33bb87c848a6523192358dade, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1763291181}
+    - targetCorrespondingSourceObject: {fileID: 4019841392080735134, guid: 9009e5f33bb87c848a6523192358dade, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1763291180}
+    - targetCorrespondingSourceObject: {fileID: 4019841392080735134, guid: 9009e5f33bb87c848a6523192358dade, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1763291179}
+    - targetCorrespondingSourceObject: {fileID: 1657686067773335557, guid: 9009e5f33bb87c848a6523192358dade, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 756259135}
+    - targetCorrespondingSourceObject: {fileID: 1657686067773335557, guid: 9009e5f33bb87c848a6523192358dade, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 756259134}
+    - targetCorrespondingSourceObject: {fileID: 1657686067773335557, guid: 9009e5f33bb87c848a6523192358dade, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 756259133}
+    - targetCorrespondingSourceObject: {fileID: 1657686067773335557, guid: 9009e5f33bb87c848a6523192358dade, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 756259132}
+    - targetCorrespondingSourceObject: {fileID: 2919498129115894990, guid: 9009e5f33bb87c848a6523192358dade, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2061100802}
+    - targetCorrespondingSourceObject: {fileID: 2919498129115894990, guid: 9009e5f33bb87c848a6523192358dade, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2061100801}
+    - targetCorrespondingSourceObject: {fileID: 2919498129115894990, guid: 9009e5f33bb87c848a6523192358dade, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2061100800}
+    - targetCorrespondingSourceObject: {fileID: 2919498129115894990, guid: 9009e5f33bb87c848a6523192358dade, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2061100799}
+    - targetCorrespondingSourceObject: {fileID: 6105418184286064211, guid: 9009e5f33bb87c848a6523192358dade, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 10944362}
+    - targetCorrespondingSourceObject: {fileID: 6105418184286064211, guid: 9009e5f33bb87c848a6523192358dade, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 10944361}
+    - targetCorrespondingSourceObject: {fileID: 6105418184286064211, guid: 9009e5f33bb87c848a6523192358dade, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 10944360}
+    - targetCorrespondingSourceObject: {fileID: 6105418184286064211, guid: 9009e5f33bb87c848a6523192358dade, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 10944359}
   m_SourcePrefab: {fileID: 100100000, guid: 9009e5f33bb87c848a6523192358dade, type: 3}
 --- !u!4 &1763291166 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1617713249410791077, guid: 9009e5f33bb87c848a6523192358dade, type: 3}
   m_PrefabInstance: {fileID: 1763291165}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &1763291167 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 798984237008690351, guid: 9009e5f33bb87c848a6523192358dade, type: 3}
+  m_PrefabInstance: {fileID: 1763291165}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1763291168 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6105418184286064211, guid: 9009e5f33bb87c848a6523192358dade, type: 3}
+  m_PrefabInstance: {fileID: 1763291165}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1763291169 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3680560767741429978, guid: 9009e5f33bb87c848a6523192358dade, type: 3}
+  m_PrefabInstance: {fileID: 1763291165}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1763291170 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2919498129115894990, guid: 9009e5f33bb87c848a6523192358dade, type: 3}
+  m_PrefabInstance: {fileID: 1763291165}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1763291171 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5716116121767305351, guid: 9009e5f33bb87c848a6523192358dade, type: 3}
+  m_PrefabInstance: {fileID: 1763291165}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1763291172 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1657686067773335557, guid: 9009e5f33bb87c848a6523192358dade, type: 3}
+  m_PrefabInstance: {fileID: 1763291165}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1763291173 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8889772018288699614, guid: 9009e5f33bb87c848a6523192358dade, type: 3}
+  m_PrefabInstance: {fileID: 1763291165}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1763291174 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4019841392080735134, guid: 9009e5f33bb87c848a6523192358dade, type: 3}
+  m_PrefabInstance: {fileID: 1763291165}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1763291175 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 950156244540364626, guid: 9009e5f33bb87c848a6523192358dade, type: 3}
+  m_PrefabInstance: {fileID: 1763291165}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &1763291176 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 3374377927836118537, guid: 9009e5f33bb87c848a6523192358dade, type: 3}
+  m_PrefabInstance: {fileID: 1763291165}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1763291177 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4078246039178268142, guid: 9009e5f33bb87c848a6523192358dade, type: 3}
+  m_PrefabInstance: {fileID: 1763291165}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1763291178 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4465843900829390288, guid: 9009e5f33bb87c848a6523192358dade, type: 3}
+  m_PrefabInstance: {fileID: 1763291165}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1763291179
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1763291174}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5cee5c13a44b5eaf872c6549a85f644, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.DrawerController
+  availableWhen:
+    requiredFlags: []
+  unavailablePrompt: Inutilisable pour le moment
+  unavailableMessage: 
+  movingPart: {fileID: 1763291173}
+  openLocalOffset: {x: 0, y: 0, z: -0.65}
+  openLocalEuler: {x: 0, y: 0, z: 0}
+  duration: 0.5
+  openPrompt: Ouvrir le tiroir
+  closePrompt: Fermer le tiroir
+  canClose: 1
+  openAutomaticallyWhenAvailable: 0
+  interactable: 1
+  sound: 9
+  flagOnOpen: 
+  messageOnAutoOpen: 
+  followers: []
+--- !u!114 &1763291180
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1763291174}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e8d71f2c98818830bbb9c1aef6162d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
+  highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
+--- !u!114 &1763291181
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1763291174}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cde876e3f1a74b47e998f6e50b7d3f6f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.PersistentObject
+  persistentId: drawer.decor.vintage_wooden_drawer_01_drawer03
+--- !u!65 &1763291182
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1763291174}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.0050991075, y: 0.008863906, z: 0.0042721224}
+  m_Center: {x: 0.0055240397, y: -0.0002796059, z: -0.0077478634}
+--- !u!114 &1763291183
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1763291178}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5cee5c13a44b5eaf872c6549a85f644, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.DrawerController
+  availableWhen:
+    requiredFlags: []
+  unavailablePrompt: Inutilisable pour le moment
+  unavailableMessage: 
+  movingPart: {fileID: 1763291177}
+  openLocalOffset: {x: 0, y: 0, z: -0.65}
+  openLocalEuler: {x: 0, y: 0, z: 0}
+  duration: 0.5
+  openPrompt: Ouvrir le tiroir
+  closePrompt: Fermer le tiroir
+  canClose: 1
+  openAutomaticallyWhenAvailable: 0
+  interactable: 1
+  sound: 9
+  flagOnOpen: 
+  messageOnAutoOpen: 
+  followers: []
+--- !u!114 &1763291184
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1763291178}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e8d71f2c98818830bbb9c1aef6162d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
+  highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
+--- !u!114 &1763291185
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1763291178}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cde876e3f1a74b47e998f6e50b7d3f6f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.PersistentObject
+  persistentId: drawer.decor.vintage_wooden_drawer_01_drawer01
+--- !u!65 &1763291186
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1763291178}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.0050991075, y: 0.008863905, z: 0.0042721224}
+  m_Center: {x: -0.005530393, y: -0.00027960568, z: -0.0077565955}
+--- !u!114 &1778055045
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 577268969}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5cee5c13a44b5eaf872c6549a85f644, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.DrawerController
+  availableWhen:
+    requiredFlags: []
+  unavailablePrompt: Inutilisable pour le moment
+  unavailableMessage: 
+  movingPart: {fileID: 577268968}
+  openLocalOffset: {x: 0, y: 0, z: -0.55}
+  openLocalEuler: {x: 0, y: 0, z: 0}
+  duration: 0.5
+  openPrompt: Ouvrir le tiroir
+  closePrompt: Fermer le tiroir
+  canClose: 1
+  openAutomaticallyWhenAvailable: 0
+  interactable: 1
+  sound: 9
+  flagOnOpen: 
+  messageOnAutoOpen: 
+  followers: []
+--- !u!114 &1778055046
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 577268969}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e8d71f2c98818830bbb9c1aef6162d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
+  highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
+--- !u!114 &1778055047
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 577268969}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cde876e3f1a74b47e998f6e50b7d3f6f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.PersistentObject
+  persistentId: drawer.decor.metal_office_desk_drawer_06
+--- !u!65 &1778055048
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 577268969}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.004113329, y: 0.007786854, z: 0.0016192797}
+  m_Center: {x: -0.0071778744, y: -0.00084205327, z: -0.003027885}
 --- !u!1 &1798647211
 GameObject:
   m_ObjectHideFlags: 0
@@ -36196,6 +37751,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
 --- !u!23 &1817966469
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -36378,6 +37934,7 @@ MonoBehaviour:
   sound: 9
   flagOnOpen: 
   messageOnAutoOpen: 
+  followers: []
 --- !u!114 &1826650917
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36391,6 +37948,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
 --- !u!114 &1826650918
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36915,6 +38473,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
 --- !u!23 &1881355226
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -37066,6 +38625,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
 --- !u!23 &1884386814
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -37646,6 +39206,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
 --- !u!23 &1909767874
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -38040,6 +39601,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
 --- !u!23 &1918289311
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -39347,6 +40909,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
 --- !u!23 &1989568702
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -39498,6 +41061,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
 --- !u!23 &1995397183
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -39654,6 +41218,7 @@ MonoBehaviour:
   sound: 7
   flagOnOpen: 
   messageOnAutoOpen: Un passage secret s'est ouvert dans le mur nord !
+  followers: []
 --- !u!23 &2013479901
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -40074,6 +41639,83 @@ Transform:
   - {fileID: 567961248}
   m_Father: {fileID: 319077222}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2061100799
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1763291170}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5cee5c13a44b5eaf872c6549a85f644, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.DrawerController
+  availableWhen:
+    requiredFlags: []
+  unavailablePrompt: Inutilisable pour le moment
+  unavailableMessage: 
+  movingPart: {fileID: 1763291169}
+  openLocalOffset: {x: 0, y: 0, z: -0.65}
+  openLocalEuler: {x: 0, y: 0, z: 0}
+  duration: 0.5
+  openPrompt: Ouvrir le tiroir
+  closePrompt: Fermer le tiroir
+  canClose: 1
+  openAutomaticallyWhenAvailable: 0
+  interactable: 1
+  sound: 9
+  flagOnOpen: 
+  messageOnAutoOpen: 
+  followers: []
+--- !u!114 &2061100800
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1763291170}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e8d71f2c98818830bbb9c1aef6162d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
+  highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers: []
+--- !u!114 &2061100801
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1763291170}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cde876e3f1a74b47e998f6e50b7d3f6f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.PersistentObject
+  persistentId: drawer.decor.vintage_wooden_drawer_01_drawer05
+--- !u!65 &2061100802
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1763291170}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.005099108, y: 0.008863906, z: 0.004272123}
+  m_Center: {x: 0, y: -0.00025463203, z: -0.0034561348}
 --- !u!1 &2061913902
 GameObject:
   m_ObjectHideFlags: 0
@@ -41276,7 +42918,7 @@ MonoBehaviour:
   unavailablePrompt: Inutilisable pour le moment
   unavailableMessage: 
   movingPart: {fileID: 1237942363}
-  openLocalOffset: {x: 0, y: 0, z: -0.4}
+  openLocalOffset: {x: 0, y: 0, z: -0.65}
   openLocalEuler: {x: 0, y: 0, z: 0}
   duration: 0.5
   openPrompt: Ouvrir le tiroir
@@ -41287,6 +42929,8 @@ MonoBehaviour:
   sound: 9
   flagOnOpen: 
   messageOnAutoOpen: 
+  followers:
+  - {fileID: 1763291175}
 --- !u!114 &2125036527
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41300,6 +42944,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastEvidence.Runtime::LastEvidence.InteractableHighlight
   highlightColor: {r: 0.32, g: 0.22, b: 0.1, a: 1}
+  extraRenderers:
+  - {fileID: 1763291176}
 --- !u!114 &2125036528
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41320,7 +42966,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2125036524}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -41381,8 +43027,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 1.0198216, y: 3.051517, z: 2}
+  m_Center: {x: 0.0000009536743, y: -0.1737816, z: 4.5715175}
 --- !u!33 &2125036531
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -41416,7 +43062,7 @@ Transform:
   m_GameObject: {fileID: 2127115216}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.04, z: 0.2}
+  m_LocalPosition: {x: 0.00000047683716, y: -0.21402174, z: 0.61714554}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:

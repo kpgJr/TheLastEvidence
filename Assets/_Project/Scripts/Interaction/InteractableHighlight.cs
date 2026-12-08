@@ -7,13 +7,18 @@ namespace LastEvidence
     {
         private static readonly int EmissionColor = Shader.PropertyToID("_EmissionColor");
         [SerializeField] private Color highlightColor = new Color(0.32f, 0.22f, 0.1f);
+        [Tooltip("Rendus éclairés en plus de ceux de l'objet (ex. tiroir d'un meuble 3D servant de visuel).")]
+        [SerializeField] private Renderer[] extraRenderers = new Renderer[0];
 
         private Renderer[] renderers;
         private MaterialPropertyBlock block;
 
         private void Awake()
         {
-            renderers = GetComponentsInChildren<Renderer>();
+            var own = GetComponentsInChildren<Renderer>();
+            renderers = new Renderer[own.Length + extraRenderers.Length];
+            own.CopyTo(renderers, 0);
+            extraRenderers.CopyTo(renderers, own.Length);
             block = new MaterialPropertyBlock();
         }
 

@@ -62,6 +62,8 @@ namespace LastEvidence.EditorTools
             PieceSecrete();
 
             bool ok = Verifier(scene, reference);
+            // Tiroirs et portes des meubles rendus interactifs (après la vérification : l'indice est posé dans le tiroir du modèle).
+            journal.AddRange(DecorTiroirs.Appliquer(scene));
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
             File.WriteAllLines("Tools/decor_scene.txt", journal);
