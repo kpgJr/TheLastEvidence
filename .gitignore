@@ -33,3 +33,11 @@ Tools/voices/
 
 # APK de test (OptimisationQuest.ConstruireApk)
 /Builds/
+
+# Fichiers personnels ou temporaires : jamais dans le dépôt
+*.zip
+.~*
+~$*
+# Captures de vérification générées (seule Captures/Comparaison est versionnée)
+/Captures/*
+!/Captures/Comparaison/
